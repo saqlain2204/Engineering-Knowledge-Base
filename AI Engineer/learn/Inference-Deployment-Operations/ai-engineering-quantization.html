@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -87,6 +88,11 @@
     <h2>1. Why Quantize at All</h2>
     <p>A model is mostly a huge list of numbers called <strong>weights</strong>. Each weight is usually stored in 16 bits (2 bytes). Memory needed for the weights is simply:</p>
     <p>\[ \text{memory} = \text{number of weights} \times \text{bytes per weight} \]</p>
+    <dl class="math-legend">
+      <div><dt>memory</dt><dd>the bytes needed to hold the weights, not counting the KV cache or activations</dd></div>
+      <div><dt>number of weights</dt><dd>the parameter count, for example 8 billion</dd></div>
+      <div><dt>bytes per weight</dt><dd>2 for 16-bit, 1 for 8-bit, 0.5 for 4-bit</dd></div>
+    </dl>
     <table>
       <thead><tr><th>Format</th><th>Bytes per weight</th><th>8B-parameter model</th><th>70B-parameter model</th></tr></thead>
       <tbody>
@@ -134,6 +140,14 @@
       <li>To use the numbers again, multiply the integers by the scale. This is <strong>dequantization</strong>.</li>
     </ol>
     <p>\[ s = \frac{\max |w|}{127} \qquad q = \text{round}\!\left(\frac{w}{s}\right) \qquad \hat{w} = q \times s \]</p>
+    <dl class="math-legend">
+      <div><dt>\(w\)</dt><dd>one original weight, a real number</dd></div>
+      <div><dt>\(\max |w|\)</dt><dd>the largest weight size in the group, ignoring the sign</dd></div>
+      <div><dt>\(127\)</dt><dd>the largest positive INT8 value</dd></div>
+      <div><dt>\(s\)</dt><dd>the scale: how much one integer step is worth</dd></div>
+      <div><dt>\(q\)</dt><dd>the stored integer, between \(-127\) and 127</dd></div>
+      <div><dt>\(\hat{w}\)</dt><dd>the dequantized weight, close to \(w\); the gap is the rounding error</dd></div>
+    </dl>
 
     <h3>Worked example (INT8)</h3>
     <p>Six weights: <code>[0.12, -0.50, 0.33, 0.05, -0.91, 0.70]</code>.</p>
@@ -233,6 +247,14 @@ per-group:    one scale per block of g numbers in each row (g = 32, 64, 128)
     <p>Symmetric quantization puts 0 in the middle of the range. That wastes levels when the values are lopsided, for example activations after a ReLU-like function are mostly positive.</p>
     <p><strong>Asymmetric</strong> quantization maps the real minimum to integer 0 and the real maximum to 255, using an extra number called the <strong>zero point</strong> (z):</p>
     <p>\[ s = \frac{\max - \min}{255} \qquad q = \text{round}\!\left(\frac{x}{s}\right) + z \qquad \hat{x} = (q - z) \times s \]</p>
+    <dl class="math-legend">
+      <div><dt>\(\max, \min\)</dt><dd>the largest and smallest values in the group</dd></div>
+      <div><dt>\(255\)</dt><dd>the number of steps from 0 to 255, the range of an unsigned 8-bit integer</dd></div>
+      <div><dt>\(s\)</dt><dd>the scale</dd></div>
+      <div><dt>\(z\)</dt><dd>the zero point: the integer that stands for the real number 0</dd></div>
+      <div><dt>\(q\)</dt><dd>the stored integer, from 0 to 255</dd></div>
+      <div><dt>\(\hat{x}\)</dt><dd>the dequantized value, close to the original \(x\)</dd></div>
+    </dl>
     <p>Real run on <code>[-0.5, 0.4, 1.1, 2.3, 3.0, 0.7]</code>:</p>
     <pre><code>asymmetric: scale 0.013725  zero point 36
   q   [  0  65 116 204 255  87]
@@ -399,6 +421,7 @@ python convert_hf_to_gguf.py ./your-model --outfile model-f16.gguf
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -192,6 +193,14 @@ GPU "ridge point":               989e12 / 3.35e12  = ~295 FLOP/byte</code></pre>
 \text{KV bytes per token} &amp;= 2\;(K \text{ and } V) \times n_{\text{layers}} \times n_{\text{kv heads}} \times d_{\text{head}} \times \text{bytes per element} \\
 \text{KV bytes per sequence} &amp;= \text{KV bytes per token} \times \text{sequence length}
 \end{aligned} \]</div>
+<dl class="math-legend">
+  <div><dt>2</dt><dd>one copy for the keys (K) and one for the values (V)</dd></div>
+  <div><dt>\(n_{\text{layers}}\)</dt><dd>the number of transformer layers; each layer keeps its own cache</dd></div>
+  <div><dt>\(n_{\text{kv heads}}\)</dt><dd>the number of key/value heads; with grouped-query attention (GQA) it is smaller than the number of query heads</dd></div>
+  <div><dt>\(d_{\text{head}}\)</dt><dd>the length of each head's key and value vectors</dd></div>
+  <div><dt>bytes per element</dt><dd>2 for BF16 or FP16, 1 for FP8</dd></div>
+  <div><dt>sequence length</dt><dd>the prompt tokens plus every token generated so far</dd></div>
+</dl>
     <h3>Worked examples</h3>
     <table>
       <thead><tr><th>Model</th><th>Layers</th><th>KV heads</th><th>Head dim</th><th>Per token (BF16)</th><th>8K-token sequence</th></tr></thead>
@@ -259,6 +268,13 @@ slot 3:   C    C    C    C    C    F    F       (C done at 5, F joins at 6)</cod
     <p>If each draft token is accepted with probability \(a\) (independently) and the draft proposes \(k\) tokens, the expected tokens produced per target pass are:</p>
     <div class="equation">\[ \mathbb{E}[\text{tokens per pass}] = \frac{1 - a^{k+1}}{1 - a} \]</div>
     <div class="equation">\[ a = 0.8,\; k = 4: \qquad \frac{1 - 0.8^{5}}{1 - 0.8} = \frac{1 - 0.328}{0.2} \approx 3.36 \text{ tokens per pass} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\mathbb{E}[\cdot]\)</dt><dd>the expected (average) value</dd></div>
+      <div><dt>\(a\)</dt><dd>the chance that the target model accepts one draft token</dd></div>
+      <div><dt>\(k\)</dt><dd>how many tokens the draft model proposes in each round</dd></div>
+      <div><dt>\(a^{k+1}\)</dt><dd>\(a\) multiplied by itself \(k + 1\) times</dd></div>
+      <div><dt>\(3.36\)</dt><dd>with \(a = 0.8\) and \(k = 4\), each expensive target pass yields about 3.36 tokens instead of 1</dd></div>
+    </dl>
     <p>Minus the draft's own cost, real speedups are typically 2 to 3 times on predictable text (code, structured output) and less on creative text. It helps most at <strong>small batch sizes</strong>; at large batches the GPU is already busy, so the extra verification work competes with other users.</p>
   </section>
 
@@ -402,6 +418,7 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct \
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

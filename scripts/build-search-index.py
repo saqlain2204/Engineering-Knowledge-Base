@@ -25,6 +25,7 @@ TITLE_SUFFIXES = [
     r"\s*\|\s*Interactive Labs\s*$",
     r"\s*\|\s*AI Engineer Interview Guide\s*$",
     r"\s*\|\s*Interview Guide\s*$",
+    r"\s*\|\s*Roadmaps\s*$",
     r"\s*\|\s*Engineering Knowledge Base\s*$",
 ]
 
@@ -36,6 +37,11 @@ HUB_PATTERNS = [
 
 # Extra search keywords for pages whose path matches a pattern.
 KEYWORDS = [
+    (r"^roadmaps/", ["roadmap", "learning path", "study plan", "what to learn", "learning order", "career path",
+                     "progress tracker", "from zero"]),
+    (r"^roadmaps/ai-engineer", ["AI engineer roadmap", "AI engineering roadmap", "how to become an AI engineer",
+                                "LLM engineer roadmap", "machine learning roadmap", "NLP", "computer vision", "speech",
+                                "multimodal", "MLOps", "AI safety", "RAG", "agents", "MCP", "context engineering"]),
     (r"^Interactive Labs/llm-memory", ["GPU memory", "VRAM", "KV cache calculator", "will it fit", "context length",
                                        "quantization", "LLM memory"]),
     (r"^interview-guide/", ["interview", "interview prep", "interview questions", "AI engineer interview",
@@ -79,6 +85,9 @@ KEYWORDS = [
     (r"^Math-for-ML/.*symmetric-positive", ["positive definite", "positive semidefinite", "PSD", "quadratic form", "Hessian",
                                             "convexity", "condition number", "Cholesky", "Mahalanobis", "covariance",
                                             "Gaussian splatting", "Shampoo"]),
+    (r"^Math-for-ML/.*math-pca", ["PCA", "principal component analysis", "principal components", "covariance matrix",
+                                  "explained variance", "dimensionality reduction", "Rayleigh quotient", "scree plot",
+                                  "whitening", "randomized SVD", "steering vector", "difference of means", "RepE"]),
     (r"^Math-for-ML/.*svd", ["SVD", "singular value decomposition", "singular values", "low-rank approximation",
                              "Eckart-Young", "pseudo-inverse", "polar decomposition", "LoRA", "PiSSA", "DoRA",
                              "GaLore", "MLA", "Muon", "image compression"]),
@@ -206,6 +215,8 @@ def page_entry(path: Path) -> dict:
         page_type = "research"
     elif rel.startswith("interview-guide/") and not rel.endswith("index.html"):
         page_type = "interview"
+    elif rel.startswith("roadmaps/") and not rel.endswith("index.html"):
+        page_type = "roadmap"
     elif any(re.search(p, rel) for p in HUB_PATTERNS):
         page_type = "hub"
     else:
@@ -290,8 +301,9 @@ def write_sitemap_and_robots(pages: list) -> None:
 
 
 LLMS_SECTIONS = [
-    ("Start here", lambda r: r in ("index.html", "Interactive Labs/index.html", "interview-guide/index.html") or r.endswith(("ai-engineering.html", "cs-fundamentals.html", "docker-kubernetes.html", "graph-ml.html", "math-for-ml.html"))),
+    ("Start here", lambda r: r in ("index.html", "Interactive Labs/index.html", "interview-guide/index.html", "roadmaps/index.html") or r.endswith(("ai-engineering.html", "cs-fundamentals.html", "docker-kubernetes.html", "graph-ml.html", "math-for-ml.html"))),
     ("Interactive labs", lambda r: r.startswith("Interactive Labs/")),
+    ("Roadmaps", lambda r: r.startswith("roadmaps/")),
     ("Interview Guide", lambda r: r.startswith("interview-guide/")),
     ("AI Engineering", lambda r: r.startswith("AI Engineer/") and "/research/" not in r),
     ("Research and books", lambda r: "/research/" in r),
@@ -314,8 +326,9 @@ def write_llms_txt(pages: list) -> None:
     out = [
         "# Engineering Knowledge Base",
         "",
-        "> Free, beginner-friendly guides to AI engineering, computer science fundamentals, "
-        "Docker and Kubernetes, and graph machine learning. Every page explains ideas in plain "
+        "> Free, beginner-friendly guides to AI engineering, math for machine learning, computer science "
+        "fundamentals, Docker and Kubernetes, and graph machine learning, plus interview prep packs and "
+        "interactive learning roadmaps. Every page explains ideas in plain "
         "words, works examples by hand, and links to in-browser interactive labs. "
         "Written and maintained by Mohammed Saqlain (https://github.com/saqlain2204).",
         "",

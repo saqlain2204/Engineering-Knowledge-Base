@@ -299,6 +299,7 @@
     if (type === 'hub') return 'Hub';
     if (type === 'lab') return 'Lab';
     if (type === 'interview') return 'Interview';
+    if (type === 'roadmap') return 'Roadmap';
     return 'Page';
   }
 

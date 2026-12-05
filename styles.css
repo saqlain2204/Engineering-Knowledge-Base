@@ -299,7 +299,7 @@ svg {
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .topbar-inner {
     flex-wrap: wrap;
     gap: 0.6rem;

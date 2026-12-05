@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -102,6 +103,13 @@ print(len(tokens))                     # billable / context length</code></pre>
     <h3>WordPiece</h3>
     <p>WordPiece, introduced for Google's speech and translation systems and later used in BERT, differs from BPE in the merge criterion. Instead of merging the most frequent adjacent pair, WordPiece merges the pair that maximizes the likelihood of the training corpus under a unigram language model built from the resulting vocabulary. Concretely, for candidate pair \((a, b)\) forming a merged token <code>ab</code>, WordPiece scores the merge as approximately:</p>
     <div class="equation">\[ \text{score}(a, b) = \frac{\operatorname{count}(ab)}{\operatorname{count}(a) \times \operatorname{count}(b)} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(a, b\)</dt><dd>two tokens that sit next to each other in the training text</dd></div>
+      <div><dt>\(ab\)</dt><dd>the new token made by merging them</dd></div>
+      <div><dt>\(\operatorname{count}(ab)\)</dt><dd>how often the pair appears together</dd></div>
+      <div><dt>\(\operatorname{count}(a), \operatorname{count}(b)\)</dt><dd>how often each piece appears in total</dd></div>
+      <div><dt>\(\text{score}(a, b)\)</dt><dd>high when the pair appears together more often than the two pieces' own counts would suggest</dd></div>
+    </dl>
     <p>This normalizes raw frequency by the frequency of the constituent pieces, so it favors merges where the combined unit is disproportionately common relative to its parts appearing independently - effectively a pointwise mutual information criterion. This tends to produce vocabularies that are slightly more linguistically motivated than raw-frequency BPE, at the cost of a more expensive training procedure since the likelihood must be recomputed (or approximated) at each merge step. At inference time, WordPiece typically applies a longest-match-first greedy segmentation within each whitespace-delimited word, marking non-initial pieces with a continuation marker (BERT uses the <code>##</code> prefix, e.g., <code>tokenization</code> &rarr; <code>token ##ization</code>).</p>
 
     <h3>Unigram Language Model Tokenization</h3>
@@ -257,6 +265,7 @@ prompt = tokenizer.apply_chat_template(
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

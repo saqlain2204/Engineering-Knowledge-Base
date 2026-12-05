@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -218,7 +219,17 @@ size=10 overlap=3
     <p>For a query word \(t\), with \(N\) chunks, of which \(n_t\) contain the word:</p>
     <p>\[ \text{IDF}(t) = \ln\!\left(\frac{N - n_t + 0.5}{n_t + 0.5} + 1\right) \]</p>
     <p>\[ \text{score} = \sum_{t \in \text{query}} \text{IDF}(t)\cdot\frac{f_t\,(k_1 + 1)}{f_t + k_1\left(1 - b + b\,\frac{\text{len}}{\text{avglen}}\right)} \]</p>
-    <p>\(f_t\) is how many times the word appears in this chunk. \(k_1\) (usually 1.2 to 2) controls the diminishing returns. \(b\) (usually 0.75) controls the length adjustment. We used \(k_1 = 1.5, b = 0.75\).</p>
+    <dl class="math-legend">
+      <div><dt>\(t\)</dt><dd>one word of the query</dd></div>
+      <div><dt>\(N\)</dt><dd>the number of chunks in the collection</dd></div>
+      <div><dt>\(n_t\)</dt><dd>how many chunks contain the word \(t\)</dd></div>
+      <div><dt>\(\text{IDF}(t)\)</dt><dd>inverse document frequency: large for rare words, small for common ones</dd></div>
+      <div><dt>\(f_t\)</dt><dd>how many times the word appears in this chunk</dd></div>
+      <div><dt>\(k_1\)</dt><dd>usually 1.2 to 2; it controls the diminishing returns, so the tenth repeat counts less than the first</dd></div>
+      <div><dt>\(b\)</dt><dd>usually 0.75; it controls how much long chunks are penalized</dd></div>
+      <div><dt>\(\text{len}, \text{avglen}\)</dt><dd>this chunk's length and the average chunk length</dd></div>
+    </dl>
+    <p>We used \(k_1 = 1.5, b = 0.75\).</p>
     <h3>Worked IDF numbers from our experiment</h3>
     <p>Our corpus has \(N = 12\) chunks (listed in section 6).</p>
     <ul>
@@ -323,6 +334,12 @@ def ranking(scores):                             # drop chunks with no match at 
     <h2>7. Hybrid Search and Reciprocal Rank Fusion</h2>
     <p>Keyword and dense search fail in different ways, so production systems often run both and merge the lists. This is <strong>hybrid search</strong>. The scores are on different scales (BM25 6.4 versus cosine 0.67), so instead of adding scores, a simple and popular method merges <em>ranks</em>: <strong>Reciprocal Rank Fusion (RRF)</strong>.</p>
     <p>\[ \text{RRF}(d) = \sum_{\text{each list}} \frac{1}{k + \text{rank of } d \text{ in that list}} \qquad (k = 60 \text{ is the usual choice}) \]</p>
+    <dl class="math-legend">
+      <div><dt>\(d\)</dt><dd>one document (chunk)</dd></div>
+      <div><dt>each list</dt><dd>each ranked result list being merged, for example BM25 and dense search; a list that misses \(d\) adds nothing</dd></div>
+      <div><dt>rank of \(d\)</dt><dd>its position in that list (1 for the top)</dd></div>
+      <div><dt>\(k\)</dt><dd>a constant, usually 60, that stops the top few ranks from dominating</dd></div>
+    </dl>
     <pre><code>def rrf(rankings, k=60):
     out = {d: 0.0 for d in ids}
     for r in rankings:
@@ -527,6 +544,7 @@ how do I stop paying for the service</code></pre>
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

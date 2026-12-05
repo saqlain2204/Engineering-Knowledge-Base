@@ -48,6 +48,9 @@ jobs:
       - name: Math for ML diagrams are valid and up to date
         run: python3 scripts/diagrams_math.py --check
 
+      - name: Roadmap data is valid and the generated roadmap files are up to date
+        run: python3 scripts/build-roadmaps.py --check
+
       - name: Reading-order links are up to date
         run: python3 scripts/update-prev-next.py --check
 

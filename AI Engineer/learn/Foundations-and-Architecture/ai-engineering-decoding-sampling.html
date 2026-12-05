@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -188,6 +189,12 @@
       <li>Divide each by the total, so they add to 1.</li>
     </ol>
     <div class="equation">\[ P(\text{token}_i) = \frac{e^{z_i}}{\sum_{j} e^{z_j}} \qquad \text{(sum over every token } j \text{ in the vocabulary)} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(P(\text{token}_i)\)</dt><dd>the probability the model gives to token \(i\) as the next token</dd></div>
+      <div><dt>\(z_i\)</dt><dd>the logit of token \(i\): the raw score the model outputs before softmax</dd></div>
+      <div><dt>\(e^{z_i}\)</dt><dd>e (about 2.718) to the power \(z_i\); always positive, and it grows fast as the logit grows</dd></div>
+      <div><dt>\(\sum_j e^{z_j}\)</dt><dd>the same quantity added up over every token in the vocabulary, so the probabilities add up to 1</dd></div>
+    </dl>
     <table>
       <thead><tr><th>Token</th><th>\(z\)</th><th>\(e^{z}\)</th><th>Probability \(= e^{z} / 306.66\)</th></tr></thead>
       <tbody>
@@ -221,6 +228,12 @@
     <h2>5. Temperature</h2>
     <p>Temperature \(T\) divides every logit before softmax:</p>
     <div class="equation">\[ P(\text{token}_i) = \operatorname{softmax}\!\left(\frac{z}{T}\right)_i = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(z\)</dt><dd>the list of logits, one per vocabulary token</dd></div>
+      <div><dt>\(T\)</dt><dd>the temperature, a positive number; \(T = 1\) leaves the logits unchanged</dd></div>
+      <div><dt>\(z_i / T\)</dt><dd>logit \(i\) divided by the temperature before softmax</dd></div>
+      <div><dt>\(\operatorname{softmax}(\cdot)_i\)</dt><dd>entry \(i\) of softmax: it turns the scaled logits into probabilities that add up to 1</dd></div>
+    </dl>
     <ul>
       <li><strong>\(T &lt; 1\)</strong> makes the gaps between logits bigger, so the top token gets even more likely. The distribution gets <em>sharper</em>.</li>
       <li><strong>\(T &gt; 1\)</strong> makes the gaps smaller, so rare tokens get more chances. The distribution gets <em>flatter</em>.</li>
@@ -295,7 +308,15 @@
     <h3>Frequency and presence penalties (subtractive)</h3>
     <p>Used by OpenAI-style APIs:</p>
     <div class="equation">\[ z'_i = z_i - c_i \cdot \alpha_{\text{frequency}} - \mathbb{1}[c_i &gt; 0] \cdot \alpha_{\text{presence}} \]</div>
-    <p>Here \(c_i\) is how many times token \(i\) has appeared so far, and \(\mathbb{1}[c_i &gt; 0]\) is 1 if it has appeared at all, else 0. Example: \"mat\" appeared 3 times, frequency_penalty \(= 0.5\), presence_penalty \(= 0.4\). New logit \(= 5.0 - 3 \times 0.5 - 0.4 = \mathbf{3.1}\). The frequency penalty grows with each repeat; the presence penalty is a flat "you have used this before" push toward new topics.</p>
+    <dl class="math-legend">
+      <div><dt>\(z'_i\)</dt><dd>the new logit of token \(i\) after the penalties</dd></div>
+      <div><dt>\(z_i\)</dt><dd>the original logit</dd></div>
+      <div><dt>\(c_i\)</dt><dd>how many times token \(i\) has appeared so far</dd></div>
+      <div><dt>\(\alpha_{\text{frequency}}\)</dt><dd>the frequency penalty: subtracted once for every earlier use</dd></div>
+      <div><dt>\(\mathbb{1}[c_i &gt; 0]\)</dt><dd>1 if the token has appeared at all, else 0</dd></div>
+      <div><dt>\(\alpha_{\text{presence}}\)</dt><dd>the presence penalty: subtracted once if the token has appeared</dd></div>
+    </dl>
+    <p>Example: "mat" appeared 3 times, frequency_penalty \(= 0.5\), presence_penalty \(= 0.4\). New logit \(= 5.0 - 3 \times 0.5 - 0.4 = \mathbf{3.1}\). The frequency penalty grows with each repeat; the presence penalty is a flat "you have used this before" push toward new topics.</p>
   </section>
 
   <section id="beam">
@@ -507,7 +528,12 @@ print({t: draws.count(i) for i, t in enumerate(tokens)})   # roof and moon: 0</c
     <details>
       <summary>Solution</summary>
       <p>\(e^2 = 7.389\), \(e^1 = 2.718\), \(e^0 = 1\). Total \(= 11.107\). Probabilities:</p>
-      <div class=\"equation\">\[ \frac{7.389}{11.107} = \mathbf{0.665}, \qquad \frac{2.718}{11.107} = \mathbf{0.245}, \qquad \frac{1}{11.107} = \mathbf{0.090} \]</div>
+      <div class="equation">\[ \frac{7.389}{11.107} = \mathbf{0.665}, \qquad \frac{2.718}{11.107} = \mathbf{0.245}, \qquad \frac{1}{11.107} = \mathbf{0.090} \]</div>
+      <dl class="math-legend">
+        <div><dt>\(7.389,\ 2.718,\ 1\)</dt><dd>\(e^2\), \(e^1\) and \(e^0\), one for each logit</dd></div>
+        <div><dt>\(11.107\)</dt><dd>their sum: the softmax denominator</dd></div>
+        <div><dt>bold numbers</dt><dd>the three probabilities; they add up to 1</dd></div>
+      </dl>
     </details>
     <h3>Problem 2: temperature</h3>
     <p>Same logits (2, 1, 0), temperature 0.5. What is the new probability of the first token?</p>
@@ -569,6 +595,7 @@ print({t: draws.count(i) for i, t in enumerate(tokens)})   # roof and moon: 0</c
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

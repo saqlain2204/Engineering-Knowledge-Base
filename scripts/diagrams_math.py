@@ -1123,13 +1123,115 @@ def lora_shapes():
     return f, SV, "LoRA learns a thin d × r matrix and a short r × k matrix; their product is a rank-r change to the frozen weight."
 
 
+PCA = LA + "math-pca.html"
+
+
+def pca_projection():
+    pts = [(1, 1), (3, 1), (4, 4), (6, 3), (6, 6)]
+    mx, my = 4, 3
+    f = Figure("m-pca-projection", 690, 400, "Projecting five points onto the first principal component",
+               "Five points (1, 1), (3, 1), (4, 4), (6, 3) and (6, 6) with mean (4, 3). A solid teal line through the mean in the "
+               "direction (1, 1) is the first principal component; a dashed indigo line at a right angle is the second. Each point "
+               "drops along a short dashed segment, at a right angle, to its shadow on the teal line: (1.5, 0.5), (2.5, 1.5), "
+               "(4.5, 3.5), (5, 4) and (6.5, 5.5). The shadows are widely spread and the drops are short.")
+    a = f.axes((70, 20, 430, 330), (-0.4, 7.6), (-0.6, 6.6))
+    a.grid(1, ticks=False)
+    for k in range(1, 8):
+        X, Y = a.px(k, -0.6)
+        f.text(X, Y + 16, str(k), "dg-tick", check=False, tick=True)
+    for k in range(1, 7):
+        X, Y = a.px(-0.4, k)
+        f.text(X - 6, Y + 4, str(k), "dg-tick", anchor="end", check=False, tick=True)
+    a.seg((0.4, -0.6), (7.6, 6.6), "dg-plot", False)
+    a.seg((7.4, -0.4), (1.4, 5.6), "dg-v0", True)
+    feet = []
+    for (x, y) in pts:
+        t = ((x - mx) + (y - my)) / 2
+        fx, fy = mx + t, my + t
+        feet.append((fx, fy))
+        a.seg((x, y), (fx, fy), "dg-plot-3", False)
+    P, F = a.px(1, 1), a.px(1.5, 0.5)
+    right_angle(f, a.px(*feet[3]), (a.px(4.5, 3.5)[0] - a.px(5, 4)[0], a.px(4.5, 3.5)[1] - a.px(5, 4)[1]),
+                (a.px(6, 3)[0] - a.px(5, 4)[0], a.px(6, 3)[1] - a.px(5, 4)[1]), 9)
+    for p in pts:
+        a.dot(p, "dg-dot-2", 5)
+    for q in feet:
+        a.dot(q, "dg-dot", 3.5)
+    a.dot((mx, my), "dg-dot-1", 6)
+    a.label((1, 1), "(1, 1)", "dg-c2", "end", dx=-10, dy=-4)
+    a.label((3, 1), "(3, 1)", "dg-c2", "start", dx=10, dy=12)
+    a.label((4, 4), "(4, 4)", "dg-c2", "end", dx=-10, dy=-4)
+    a.label((6, 3), "(6, 3)", "dg-c2", "start", dx=10, dy=12)
+    a.label((6, 6), "(6, 6)", "dg-c2", "end", dx=-10, dy=-4)
+    a.label((4, 3), "mean (4, 3)", "dg-n", "end", dx=-14, dy=4)
+    f.text(515, 46, "PC1 (solid line):", "dg-c1", "start")
+    f.text(515, 66, "direction (1, 1)", "dg-c1", "start")
+    f.text(515, 86, "variance 8 (88.9%)", "dg-c1", "start")
+    f.text(515, 128, "PC2 (dashed line):", "dg-n", "start")
+    f.text(515, 148, "direction (−1, 1)", "dg-n", "start")
+    f.text(515, 168, "variance 1 (11.1%)", "dg-n", "start")
+    f.text(515, 210, "short dashed drops:", "dg-c3", "start")
+    f.text(515, 230, "what one number loses", "dg-c3", "start")
+    f.text(515, 272, "small dots on PC1:", "dg-c3", "start")
+    f.text(515, 292, "the shadows we keep", "dg-c3", "start")
+    f.text(345, 388, "The line with the most spread of shadows is also the line with the shortest drops.", "dg-s")
+    return f, PCA, "PCA keeps each point's shadow on the line through the mean where the shadows spread the most."
+
+
+def pca_variance_angle():
+    f = Figure("m-pca-variance-angle", 640, 330, "Score variance for every direction through the five points",
+               "A curve of the variance of the projected scores, 4.5 + 3.5 sin(2 theta), for directions at angle theta from 0 to "
+               "180 degrees. It starts at 4.5 at 0 degrees, rises to a maximum of 8 at 45 degrees, falls back to 4.5 at 90 degrees, "
+               "reaches a minimum of 1 at 135 degrees and returns to 4.5 at 180 degrees. The maximum is PC1 and the minimum is PC2.")
+    a = f.axes((70, 30, 520, 220), (0, 180), (0, 9))
+    for k in (0, 45, 90, 135, 180):
+        f.line(a.px(k, 0), a.px(k, 9), "dg-grid", guard=False, z=0)
+        X, Y = a.px(k, 0)
+        f.text(X, Y + 16, f"{k}°", "dg-tick", check=False, tick=True)
+    for k in (0, 2, 4, 6, 8):
+        f.line(a.px(0, k), a.px(180, k), "dg-grid", guard=False, z=0)
+        X, Y = a.px(0, k)
+        f.text(X - 8, Y + 4, str(k), "dg-tick", anchor="end", check=False, tick=True)
+    f.line(a.px(0, 0), a.px(180, 0), "dg-axis", guard=False, z=0)
+    f.line(a.px(0, 0), a.px(0, 9), "dg-axis", guard=False, z=0)
+    a.curve(lambda t: 4.5 + 3.5 * math.sin(math.radians(2 * t)), 0, 180, "dg-plot", n=180)
+    a.dot((45, 8), "dg-dot", 5)
+    a.dot((135, 1), "dg-dot-2", 5)
+    a.label((45, 8), "max 8 at 45°: PC1", "dg-c3", "start", dx=12, dy=-6)
+    a.label((135, 1), "min 1 at 135°: PC2", "dg-c2", "end", dx=-12, dy=14)
+    f.text(330, 292, "variance of the scores along (cos θ, sin θ)   =   4.5 + 3.5 sin 2θ", "dg-n")
+    f.text(330, 316, "Peaks and valleys sit at the eigenvectors of C; their heights are the eigenvalues 8 and 1.", "dg-s")
+    return f, PCA, "Turning the direction around the circle: the score variance is largest along PC1 and smallest along PC2."
+
+
+def pca_ratings():
+    f = Figure("m-pca-ratings", 640, 300, "Variance kept by each principal component of the centered ratings",
+               "Bar chart of the three eigenvalues of the covariance of the centered 4 by 3 ratings matrix: 17.665, 0.585 and 0. "
+               "PC1 keeps 96.8% of the total variance 18.25, PC2 keeps 3.2% and PC3 keeps nothing, because every user's ratings "
+               "of movies 1 and 3 add up to 5.")
+    base, top = 220, 40
+    scale = (base - top) / 18.0
+    f.line((70, base), (580, base), "dg-axis", guard=False)
+    vals = [(17.665, "λ₁ = 17.67", "PC1: 96.8%"), (0.585, "λ₂ = 0.585", "PC2: 3.2%"), (0.0, "λ₃ = 0", "PC3: 0%")]
+    for i, (v, lab, en) in enumerate(vals):
+        x = 110 + i * 160
+        if v > 0:
+            f.rect(x, base - v * scale, 100, v * scale, "dg-fill-1" if i == 0 else "dg-fill-3", rx=3)
+        f.text(x + 50, base - v * scale - 10, lab, "dg-n")
+        f.text(x + 50, base + 22, en, "dg-c1" if i == 0 else "dg-c3")
+    f.text(320, 266, "Total variance (the trace of C) = 17.665 + 0.585 + 0 = 18.25.", "dg-s")
+    f.text(320, 288, "PC3 is exactly zero: movie 1 + movie 3 = 5 for every user, so that direction never varies.", "dg-s")
+    return f, PCA, "After centering, one component keeps 96.8% of the ratings' variance and the third keeps none."
+
+
 DIAGRAMS = [venn, fmap, plots_explog, plots_act, compose,
             vec_arrow, vec_add, norm_balls, dot_proj, cos_cases,
             matmul_shapes, lin_map, rotation, order_matters,
             span_cases, col_null, row_col, three_cases, det_area, det_cases,
             proj_line, ls_geometry, ls_fit, gram_schmidt_fig,
             eigen_idea, eigen_cases, power_iter_fig,
-            quad_forms, pd_ellipse, gd_zigzag, svd_steps, svd_spectrum, lora_shapes]
+            quad_forms, pd_ellipse, gd_zigzag, svd_steps, svd_spectrum, lora_shapes,
+            pca_projection, pca_variance_angle, pca_ratings]
 
 
 def main():

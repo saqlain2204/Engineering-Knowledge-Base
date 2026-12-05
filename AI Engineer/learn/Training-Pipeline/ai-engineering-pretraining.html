@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -66,6 +67,14 @@
     <h2>1. Objective and Mathematical Formulation</h2>
     <p>Pretraining fits an autoregressive language model to a next-token prediction objective. Given a token sequence \(t_1, t_2, \ldots, t_n\) drawn from a corpus, the model parameterizes a conditional distribution \(P_\theta(t_i \mid t_1, \ldots, t_{i-1})\) and is trained to maximize the likelihood of the true continuation. The loss minimized is the average cross-entropy over the sequence:</p>
     <div class="equation">\[ L(\theta) = -\frac{1}{N} \sum_{i=1}^{N} \log P_\theta(t_i \mid t_1, \ldots, t_{i-1}) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(L(\theta)\)</dt><dd>the average cross-entropy loss for the model parameters \(\theta\)</dd></div>
+      <div><dt>\(\theta\)</dt><dd>all the model's weights (Greek "theta")</dd></div>
+      <div><dt>\(N\)</dt><dd>the number of tokens being scored</dd></div>
+      <div><dt>\(t_i\)</dt><dd>the \(i\)-th token of the sequence</dd></div>
+      <div><dt>\(P_\theta(t_i \mid t_1, \ldots, t_{i-1})\)</dt><dd>the probability the model gives to the true token \(t_i\) after seeing all earlier tokens</dd></div>
+      <div><dt>\(\log\)</dt><dd>the natural log; the minus sign turns "high probability" into "low loss"</dd></div>
+    </dl>
     <p>This is equivalent to minimizing the Kullback-Leibler divergence between the empirical data distribution and the model's distribution, and it is reported in practice as <strong>perplexity</strong>, \(\text{PPL} = \exp(L)\), the exponential of the average cross-entropy in nats (or \(2^{L}\) if the loss is in bits). Lower perplexity means the model assigns higher probability mass to the true next token on average. Perplexity is corpus-dependent and not directly comparable across tokenizers or domains, which is a common evaluation pitfall.</p>
     <p>Because every token in a sequence supplies a training signal (teacher forcing), a single forward pass produces N loss terms per sequence of length N, which is what makes next-token prediction so sample-efficient compared to objectives that only supervise a final output. This density of supervision, combined with the near-unlimited availability of unlabeled text, is the central reason self-supervised pretraining scales better than any purely supervised alternative.</p>
     <p>Pretraining is distinct from post-training in the objective, not just the data: pretraining has no notion of "correct answer" or "preference" - it purely models the statistics of the training distribution. This means a well-trained base model is a compressed simulator of its training corpus, not an agent aligned to a goal. All the instruction-following, refusal, and persona behavior seen in a deployed assistant is layered on afterward via supervised fine-tuning (SFT), reinforcement learning from human feedback (RLHF), or similar post-training procedures; pretraining sets the ceiling on world knowledge, linguistic competence, and latent reasoning circuitry that those later stages can only elicit and shape, not create from nothing.</p>
@@ -98,7 +107,15 @@
     <h3>3.1 Causal self-attention</h3>
     <p>For each layer, input representations \(X \in \mathbb{R}^{n \times d}\) are projected into queries \(Q\), keys \(K\), and values \(V\). Attention weights are computed as:</p>
     <div class="equation">\[ \operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_k}} + M\right) V \]</div>
-    <p>where \(M\) is a causal mask (entries above the diagonal set to \(-\infty\)) that prevents position \(i\) from attending to positions \(j &gt; i\), preserving the autoregressive property required for next-token prediction. Multi-head attention runs \(h\) parallel attention computations with independently learned projections of size \(d_k = d_{\text{model}} / h\), then concatenates and linearly projects the result, allowing different heads to specialize in different relational patterns (syntax, coreference, positional offsets, induction).</p>
+    <dl class="math-legend">
+      <div><dt>\(Q, K, V\)</dt><dd>the queries, keys and values: three learned projections of the input \(X\), one row per token</dd></div>
+      <div><dt>\(QK^{\top}\)</dt><dd>every query dotted with every key: how well each token matches each other token</dd></div>
+      <div><dt>\(d_k\)</dt><dd>the length of each key vector; dividing by \(\sqrt{d_k}\) keeps the scores from growing too large</dd></div>
+      <div><dt>\(M\)</dt><dd>the causal mask: 0 where looking is allowed and \(-\infty\) above the diagonal</dd></div>
+      <div><dt>\(\operatorname{softmax}\)</dt><dd>turns each row of scores into weights that add up to 1</dd></div>
+      <div><dt>\(V\) (at the end)</dt><dd>each output row is a weighted mix of the value rows</dd></div>
+    </dl>
+    <p>The causal mask \(M\) prevents position \(i\) from attending to positions \(j &gt; i\), preserving the autoregressive property required for next-token prediction. Multi-head attention runs \(h\) parallel attention computations with independently learned projections of size \(d_k = d_{\text{model}} / h\), then concatenates and linearly projects the result, allowing different heads to specialize in different relational patterns (syntax, coreference, positional offsets, induction).</p>
 
     <h3>3.2 Attention variants for efficiency</h3>
     <ul>
@@ -196,6 +213,18 @@ m_t &amp;= \beta_1 m_{t-1} + (1 - \beta_1)\, g_t \\
 v_t &amp;= \beta_2 v_{t-1} + (1 - \beta_2)\, g_t^2 \\
 \theta_t &amp;= \theta_{t-1} - \eta \left(\frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \varepsilon} + \lambda\, \theta_{t-1}\right), \qquad \hat{m}_t = \frac{m_t}{1 - \beta_1^{t}},\;\; \hat{v}_t = \frac{v_t}{1 - \beta_2^{t}}
 \end{aligned} \]</div>
+<dl class="math-legend">
+  <div><dt>\(t\)</dt><dd>the step number</dd></div>
+  <div><dt>\(g_t\)</dt><dd>the gradient at step \(t\)</dd></div>
+  <div><dt>\(m_t\)</dt><dd>a running average of the gradients (the first moment, or momentum)</dd></div>
+  <div><dt>\(v_t\)</dt><dd>a running average of the squared gradients (the second moment); it sets each parameter's step size</dd></div>
+  <div><dt>\(\beta_1, \beta_2\)</dt><dd>how much of the old average to keep each step, for example 0.9 and 0.95</dd></div>
+  <div><dt>\(\hat{m}_t, \hat{v}_t\)</dt><dd>the bias-corrected averages; they fix the fact that \(m\) and \(v\) start at 0</dd></div>
+  <div><dt>\(\theta_t\)</dt><dd>the parameters after step \(t\)</dd></div>
+  <div><dt>\(\eta\)</dt><dd>the learning rate (Greek "eta")</dd></div>
+  <div><dt>\(\varepsilon\)</dt><dd>a tiny number that avoids dividing by zero</dd></div>
+  <div><dt>\(\lambda\)</dt><dd>the weight decay strength: it shrinks the weights a little every step, separately from the gradient</dd></div>
+</dl>
     <p>Typical settings for large-scale runs: \(\beta_1 \approx 0.9\), \(\beta_2 \approx 0.95\) (lower than the default 0.999, which improves stability for LLM training by making the optimizer more responsive to recent gradient statistics), \(\varepsilon \approx 10^{-8}\) to \(10^{-5}\), and weight decay \(\lambda \approx 0.1\) applied only to matrix (non-bias, non-norm) parameters. AdamW's memory footprint (two extra states per parameter, in FP32) is itself a major systems constraint at scale - for a model with \(P\) parameters, optimizer state alone requires roughly \(8P\) bytes in naive FP32 Adam, which is why memory-efficient variants (8-bit Adam, Adafactor's factored second moments, or sharded optimizer states) are used at the largest scales.</p>
 
     <h3>5.2 Learning rate schedule</h3>
@@ -331,6 +360,7 @@ v_t &amp;= \beta_2 v_{t-1} + (1 - \beta_2)\, g_t^2 \\
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

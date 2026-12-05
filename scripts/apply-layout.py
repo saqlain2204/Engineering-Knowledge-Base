@@ -37,6 +37,7 @@ NAV = [
     ("Graph ML", "Graph ML/graph-ml.html", lambda r: r.startswith("Graph ML/") and "/research/" not in r),
     ("Math for ML", "Math-for-ML/math-for-ml.html", lambda r: r.startswith("Math-for-ML/")),
     ("Interview Guide", "interview-guide/index.html", lambda r: r.startswith("interview-guide/")),
+    ("Roadmaps", "roadmaps/index.html", lambda r: r.startswith("roadmaps/")),
     ("Labs", "Interactive Labs/index.html", lambda r: r.startswith("Interactive Labs/")),
     ("Research", "AI Engineer/research/research-hub.html", lambda r: "/research/" in r),
 ]
@@ -158,6 +159,7 @@ def head_block(page: Path, rel: str, text: str) -> str:
     is_article = "/learn/" in rel and page.parent.name != "learn" or "/research/" in rel and not rel.endswith("-hub.html") \
         or rel.startswith("Interactive Labs/") and page.name != "index.html" or "/cheatsheets/" in rel and not rel.endswith("cheatsheets.html") \
         or "/formulas/" in rel or rel.startswith("interview-guide/") and page.name != "index.html"
+    is_article = is_article or rel.startswith("roadmaps/") and page.name != "index.html"
     og_type = "article" if is_article else "website"
     lines += [
         f'  <link rel="canonical" href="{url}">',
@@ -179,12 +181,12 @@ def head_block(page: Path, rel: str, text: str) -> str:
         graph.append({"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/", "description": desc,
                       "inLanguage": "en", "author": AUTHOR})
     elif is_article:
-        kind = "LearningResource" if rel.startswith("Interactive Labs/") else "TechArticle"
+        kind = "LearningResource" if rel.startswith(("Interactive Labs/", "roadmaps/")) else "TechArticle"
         art = {"@type": kind, "headline": headline, "name": title, "description": desc, "url": url,
                "mainEntityOfPage": url, "inLanguage": "en", "image": OG_IMAGE, "author": AUTHOR,
                "publisher": AUTHOR, "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}}
         if kind == "LearningResource":
-            art["learningResourceType"] = "Interactive lab"
+            art["learningResourceType"] = "Learning roadmap" if rel.startswith("roadmaps/") else "Interactive lab"
             art["isAccessibleForFree"] = True
         graph.append(art)
     else:

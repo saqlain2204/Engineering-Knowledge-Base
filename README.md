@@ -30,6 +30,7 @@
 - **Five subjects:** AI Engineering, Math for ML and DL, CS Fundamentals, Docker and Kubernetes, and Graph Machine Learning
 - **11 interactive labs** that run in the browser, with no account and no libraries
 - **An AI Engineer interview pack** with an overview and 14 topic pages (complete), built from real interview reports
+- **Interactive roadmaps:** a clickable AI Engineer roadmap (70 topics, 9 stages, 7 specializations) with progress saved in your browser
 - Typeset formulas with a "where" line for each symbol, and SVG diagrams (not ASCII boxes)
 
 <p align="center">
@@ -130,7 +131,7 @@ Docker, Kubernetes (architecture, workloads, scheduling, autoscaling, networking
 | Track | Path | Pages |
 |-------|------|------:|
 | Hub (with the full syllabus) | [`Math-for-ML/math-for-ml.html`](Math-for-ML/math-for-ml.html) | 1 |
-| Learn | [`Math-for-ML/learn/`](Math-for-ML/learn/) | 11 |
+| Learn | [`Math-for-ML/learn/`](Math-for-ML/learn/) | 12 |
 
 The math of ML and deep learning from zero, grouped by part (`Foundations/`, `Linear-Algebra/`, and later `Calculus/`, `Probability/`, and so on). Every display formula has a "where" legend that explains each symbol. Diagrams live in `scripts/diagrams_math.py` (`python3 scripts/diagrams_math.py`, `--check` in CI).
 
@@ -145,6 +146,16 @@ Prep packs for technical interviews, one per role. Each pack has an overview (th
 | ML Engineer, Backend, MLOps, Research Engineer | planned | |
 
 To add a pack, follow [`interview-guide/ROLE-PACK-TEMPLATE.md`](interview-guide/ROLE-PACK-TEMPLATE.md). Pack diagrams live in `scripts/diagrams_interview.py` (`python3 scripts/diagrams_interview.py`, `--check` in CI), pack styles in `assets/interview-guide.css`, and `check-links.py` fails if a pack page is missing from its pack's `index.html`.
+
+### Roadmaps
+
+| Roadmap | Path | Topics |
+|---------|------|-------:|
+| Hub (ready and planned roadmaps) | [`roadmaps/index.html`](roadmaps/index.html) | |
+| AI Engineer (zero to advanced, 7 specializations) | [`roadmaps/ai-engineer.html`](roadmaps/ai-engineer.html) | 70 |
+| ML Engineer, MLOps, Backend and DevOps, Data Scientist, Research Engineer | planned | |
+
+Each roadmap is one JSON file in `roadmaps/data/` drawn by a shared renderer (`assets/roadmap.js`, `assets/roadmap.css`): stages down a main line, topics on both sides, specializations at the bottom, a side panel per topic (what it is, why it matters, what to learn, time, prerequisites, links) and progress checkboxes stored in `localStorage`. `python3 scripts/build-roadmaps.py` validates the JSON (every prerequisite and internal link must exist) and writes `roadmaps/data/<id>.js` and the plain-HTML topic list inside each roadmap page, so the content is indexed and readable without JavaScript; `--check` runs in CI. The format is described in [`docs/roadmap-format.md`](docs/roadmap-format.md).
 
 ### Interactive Labs
 
@@ -184,7 +195,9 @@ Engineering-Knowledge-Base/
 │   ├── search.js            # Fuzzy site search
 │   ├── search-index.js      # Generated index (commit with content changes)
 │   ├── search-index.json
-│   └── interview-guide.css  # Styles for the Interview Guide (Q&A blocks, checklists, tags)
+│   ├── interview-guide.css  # Styles for the Interview Guide (Q&A blocks, checklists, tags)
+│   ├── roadmap.js           # Shared roadmap renderer (graph, side panel, progress in localStorage)
+│   └── roadmap.css          # Roadmap styles
 ├── sitemap.xml             # Generated with the search index (https://engineering.msaqlain.com)
 ├── robots.txt              # Allows search engines and AI crawlers, points at sitemap.xml
 ├── llms.txt                # Site map for AI assistants (https://llmstxt.org), generated
@@ -198,8 +211,10 @@ Engineering-Knowledge-Base/
 │   ├── check-links.py          # Internal link and #anchor checker; also fails if a learn page is missing from its learn hub
 │   ├── check-pages.py          # Page basics: one title and h1, meta description, viewport, unique ids, no em dashes, balanced tags
 │   ├── update-prev-next.py     # Previous / Next links along a track's reading order
+│   ├── build-roadmaps.py       # Validates roadmaps/data/*.json and writes the roadmap data scripts and static topic lists
 │   └── diagrams_interview.py   # SVG diagrams for the Interview Guide pages (same checks as diagrams.py)
 ├── interview-guide/        # Interview Guide hub, ROLE-PACK-TEMPLATE.md, one folder per role pack
+├── roadmaps/               # Roadmaps hub, one page per roadmap, data/<id>.json (source) and data/<id>.js (generated)
 ├── Interactive Labs/       # Lab hub and one HTML file per lab
 └── AI Engineer/
     ├── ai-engineering.html

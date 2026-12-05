@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -559,6 +560,14 @@ limits: max_steps, max_tokens / budget, timeout, repeated-call detection</code><
 \text{pass}^k &amp;= P(\text{all } k \text{ runs succeed}) \approx p^{k} \\
 \text{pass@}k &amp;= P(\text{at least one of } k \text{ runs succeeds}) = 1 - (1 - p)^{k}
 \end{aligned} \]</div>
+<dl class="math-legend">
+  <div><dt>\(n\)</dt><dd>the number of steps the agent takes in one task</dd></div>
+  <div><dt>base</dt><dd>the tokens every step pays anyway: system prompt, tool list and the new message</dd></div>
+  <div><dt>step size</dt><dd>the tokens each step adds to the history, which every later step reads again</dd></div>
+  <div><dt>\(p\)</dt><dd>the chance that one step (or one whole run) succeeds; \(p^n\) assumes the steps fail independently</dd></div>
+  <div><dt>\(\text{pass}^k\)</dt><dd>the chance that all \(k\) runs of the same task succeed: a measure of reliability</dd></div>
+  <div><dt>\(\text{pass@}k\)</dt><dd>the chance that at least one of \(k\) runs succeeds: a measure of whether the agent can do the task at all</dd></div>
+</dl>
     <table>
       <thead><tr><th>Design question</th><th>Default answer</th></tr></thead>
       <tbody>
@@ -598,6 +607,7 @@ limits: max_steps, max_tokens / budget, timeout, repeated-call detection</code><
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

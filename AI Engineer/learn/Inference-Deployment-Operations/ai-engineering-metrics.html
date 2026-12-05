@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -175,8 +176,14 @@
 
     <h3>Regression detection</h3>
     <p>Store eval results keyed by <code>config_hash</code> (model + prompt + tools + retrieval settings). Alert when:</p>
-    \[|\text{score}_{\text{new}} - \text{score}_{\text{baseline}}| &gt; \delta\]
-    <p>for any stratified slice (language, task type, tenant). Aggregate averages hide regressions on minority slices that carry legal or revenue risk.</p>
+    <p>\[ |\text{score}_{\text{new}} - \text{score}_{\text{baseline}}| &gt; \delta \]</p>
+    <dl class="math-legend">
+      <div><dt>\(\text{score}_{\text{new}}\)</dt><dd>the eval score of the new configuration on one slice</dd></div>
+      <div><dt>\(\text{score}_{\text{baseline}}\)</dt><dd>the score of the current production configuration on the same slice</dd></div>
+      <div><dt>\(|\cdot|\)</dt><dd>the absolute value: the size of the change, up or down</dd></div>
+      <div><dt>\(\delta\)</dt><dd>the alert threshold (Greek "delta"), for example 2 points of accuracy</dd></div>
+    </dl>
+    <p>Check this for every slice (language, task type, tenant). Aggregate averages hide regressions on minority slices that carry legal or revenue risk.</p>
 
     <h3>Quality SLO examples</h3>
     <ul>
@@ -348,7 +355,14 @@
     </table>
 
     <h3>Cost estimation</h3>
-    \[C_{\text{request}} = \frac{N_{\text{in}} \cdot p_{\text{in}} + N_{\text{out}} \cdot p_{\text{out}}}{10^6} + C_{\text{embed}} + C_{\text{tools}}\]
+    <p>\[ C_{\text{request}} = \frac{N_{\text{in}} \cdot p_{\text{in}} + N_{\text{out}} \cdot p_{\text{out}}}{10^6} + C_{\text{embed}} + C_{\text{tools}} \]</p>
+    <dl class="math-legend">
+      <div><dt>\(C_{\text{request}}\)</dt><dd>the cost of one request in dollars</dd></div>
+      <div><dt>\(N_{\text{in}}, N_{\text{out}}\)</dt><dd>input (prompt) tokens and output (generated) tokens</dd></div>
+      <div><dt>\(p_{\text{in}}, p_{\text{out}}\)</dt><dd>the price per million input and per million output tokens</dd></div>
+      <div><dt>\(10^6\)</dt><dd>turns a price per million tokens into a price per token</dd></div>
+      <div><dt>\(C_{\text{embed}}, C_{\text{tools}}\)</dt><dd>the extra cost of embedding calls and of tool or API calls made for this request</dd></div>
+    </dl>
     <p>Store price tables per model version. Providers change rates; version your pricing config.</p>
 
     <h3>Efficiency ratios</h3>
@@ -534,7 +548,13 @@
 
     <h3>Population Stability Index (PSI)</h3>
     <p>Compare binned distributions of a feature (e.g., query length, retrieval score) between reference and current windows:</p>
-    \[\text{PSI} = \sum_i (A_i - E_i) \ln\frac{A_i}{E_i}\]
+    <p>\[ \text{PSI} = \sum_i (A_i - E_i) \ln\frac{A_i}{E_i} \]</p>
+    <dl class="math-legend">
+      <div><dt>\(i\)</dt><dd>one bin (bucket) of the feature, for example query lengths from 0 to 20 tokens</dd></div>
+      <div><dt>\(E_i\)</dt><dd>the share of reference-window values that fall in bin \(i\) (expected)</dd></div>
+      <div><dt>\(A_i\)</dt><dd>the share of current-window values in bin \(i\) (actual)</dd></div>
+      <div><dt>\(\ln\)</dt><dd>the natural logarithm; PSI is 0 when the two distributions match and grows as they drift apart</dd></div>
+    </dl>
     <p>PSI &lt; 0.1 stable; 0.1-0.25 moderate shift; &gt; 0.25 investigate.</p>
 
     <h3>Operational drift dashboard</h3>
@@ -1074,6 +1094,7 @@ if __name__ == "__main__":
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

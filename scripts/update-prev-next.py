@@ -101,6 +101,7 @@ TRACKS = {
         "Linear-Algebra/math-eigenvalues-eigenvectors.html",
         "Linear-Algebra/math-symmetric-positive-definite.html",
         "Linear-Algebra/math-svd-low-rank.html",
+        "Linear-Algebra/math-pca.html",
     ]),
     "interview-guide/ai-engineer": ("index.html", [
         "classic-ml.html",

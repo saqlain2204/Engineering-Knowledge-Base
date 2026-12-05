@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -148,6 +149,13 @@
     <h3>Formalizing the Routing Decision</h3>
     <p>Model routing can be framed as a constrained optimization problem: given a query \(q\), a set of available models \(\{m_1, \ldots, m_k\}\) with associated per-query costs \(c_i\) and expected quality \(Q_i(q)\) on that query, choose the cheapest model whose expected quality exceeds a task-appropriate acceptance threshold, i.e., pick the model \(i\) with the smallest cost \(c_i\) subject to \(Q_i(q) \ge Q_{\min}\):</p>
     <div class="equation">\[ i^* = \arg\min_{i} \; c_i \quad \text{subject to} \quad Q_i(q) \ge Q_{\min} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(i^*\)</dt><dd>the model the router picks</dd></div>
+      <div><dt>\(\arg\min_i\)</dt><dd>"the \(i\) with the smallest value of what follows"</dd></div>
+      <div><dt>\(c_i\)</dt><dd>the cost of answering this query with model \(i\)</dd></div>
+      <div><dt>\(Q_i(q)\)</dt><dd>the expected quality of model \(i\) on query \(q\)</dd></div>
+      <div><dt>\(Q_{\min}\)</dt><dd>the lowest quality the task accepts</dd></div>
+    </dl>
     <p> The central engineering difficulty is that \(Q_i(q)\) - how well a given model will actually perform on this specific, not-yet-seen query - is not directly observable before generation; router designs differ mainly in what proxy signal they use to estimate it in advance:</p>
     <ul>
       <li><strong>Rule-based routing</strong> uses hand-authored heuristics (keyword matches, regex patterns, query length, presence of code blocks, detected language) to route deterministically; cheap and fully interpretable, but brittle to phrasing not anticipated by the rule author and expensive to maintain as the query distribution shifts.</li>
@@ -191,6 +199,7 @@
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

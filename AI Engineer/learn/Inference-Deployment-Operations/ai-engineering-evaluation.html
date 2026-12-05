@@ -46,6 +46,7 @@
       <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
       <a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a>
       <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
       <a href="../../../Interactive Labs/index.html">Labs</a>
       <a href="../../../AI Engineer/research/research-hub.html">Research</a>
     </nav>
@@ -444,7 +445,14 @@ overlap = len(bench_ng &amp; train_ng) / max(len(bench_ng), 1)
 
     <h3>Text overlap metrics</h3>
     <p><strong>BLEU</strong> and <strong>ROUGE</strong> measure n-gram overlap against reference summaries. They are cheap and interpretable but correlate weakly with human judgment on open-ended generation. Use them as sanity checks, not primary quality signals.</p>
-    \[ \text{BLEU} = \text{BP} \cdot \exp\left(\sum_{n=1}^{N} w_n \log p_n\right) \]
+    <p>\[ \text{BLEU} = \text{BP} \cdot \exp\left(\sum_{n=1}^{N} w_n \log p_n\right) \]</p>
+    <dl class="math-legend">
+      <div><dt>\(\text{BLEU}\)</dt><dd>a score from 0 to 1 (often shown as 0 to 100) for how much the output's word sequences match a reference</dd></div>
+      <div><dt>\(p_n\)</dt><dd>n-gram precision: the share of the output's \(n\)-word sequences that also appear in the reference</dd></div>
+      <div><dt>\(w_n\)</dt><dd>the weight of each \(n\), usually \(1/N\)</dd></div>
+      <div><dt>\(N\)</dt><dd>the longest sequence length counted, usually 4</dd></div>
+      <div><dt>\(\text{BP}\)</dt><dd>the brevity penalty: 1 when the output is at least as long as the reference and smaller when it is shorter, so very short outputs cannot score high</dd></div>
+    </dl>
     <p>ROUGE-L measures longest common subsequence overlap. ROUGE-1/2 use unigram/bigram recall.</p>
 
     <h3>Semantic similarity metrics</h3>
@@ -569,8 +577,12 @@ def judge(query, response, reference=""):
         <tr><td>Hit rate</td><td>Any relevant doc retrieved (binary)</td><td>Relevance labels</td></tr>
       </tbody>
     </table>
-    \[ \text{MRR} = \frac{1}{|Q|} \sum_{q \in Q} \frac{1}{\text{rank}_q} \]
-    <p>where \(\text{rank}_q\) is the position of the first relevant document for query \(q\), or 0 if none found.</p>
+    <p>\[ \text{MRR} = \frac{1}{|Q|} \sum_{q \in Q} \frac{1}{\text{rank}_q} \]</p>
+    <dl class="math-legend">
+      <div><dt>\(Q\)</dt><dd>the set of test queries; \(|Q|\) is how many there are</dd></div>
+      <div><dt>\(\text{rank}_q\)</dt><dd>the position of the first relevant document for query \(q\) (1 for the top result)</dd></div>
+      <div><dt>\(1/\text{rank}_q\)</dt><dd>1 if it is first, 0.5 if second, and so on; it counts as 0 when no relevant document is found</dd></div>
+    </dl>
 
     <h3>Generation metrics</h3>
     <ul>
@@ -1412,6 +1424,7 @@ labels = KMeans(n_clusters=8, random_state=0).fit_predict(emb)
       <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
       <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
       <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
       <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
       <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
       <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>

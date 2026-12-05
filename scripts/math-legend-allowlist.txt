@@ -1,16 +1,6 @@
 # Legacy pages whose display formulas still need a "where" legend (see scripts/check-math.py, rule 6).
 # The daily PRs retrofit a batch at a time. Remove a page once every display formula on it has a legend;
 # check-math.py fails if a listed page no longer needs to be here, so this list only shrinks.
-AI Engineer/learn/Agents-and-Protocols/ai-engineering-agents.html
-AI Engineer/learn/Foundations-and-Architecture/ai-engineering-decoding-sampling.html
-AI Engineer/learn/Foundations-and-Architecture/ai-engineering-slms.html
-AI Engineer/learn/Foundations-and-Architecture/ai-engineering-tokenization.html
-AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-evaluation.html
-AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-inference-optimization.html
-AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-metrics.html
-AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-quantization.html
-AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-rag.html
-AI Engineer/learn/Training-Pipeline/ai-engineering-pretraining.html
 CS-Fundamentals/learn/Computer-Networks/cn-tcp-deep-dive.html
 CS-Fundamentals/learn/Operating-Systems/os-file-systems-io.html
 CS-Fundamentals/learn/Operating-Systems/os-virtual-memory-paging.html
