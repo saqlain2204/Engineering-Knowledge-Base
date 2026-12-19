@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+  <title>Expectation, Variance, Covariance and Correlation | Math for ML &amp; DL</title>
+  <meta name="description" content="Expectation, variance, covariance and correlation for machine learning from scratch: the centre of mass, linearity, indicator variables, the variance shortcut and scaling rules, sums of variables, the covariance matrix, Pearson correlation, why zero correlation is not independence, sample variance with n or n minus 1, error bars on LLM evals, calibration error and conformal prediction sets.">
+  <link rel="stylesheet" href="../../../styles.css">
+  <!-- layout:head:start -->
+  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('ekb-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t)})();</script>
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <link rel="preload" href="../../../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+  <script defer src="../../../assets/katex/katex.min.js"></script>
+  <script defer src="../../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../../assets/math.js"></script>
+  <link rel="canonical" href="https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-expectation-covariance.html">
+  <meta property="og:site_name" content="Engineering Knowledge Base">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Expectation, Variance, Covariance and Correlation | Math for ML &amp; DL">
+  <meta property="og:description" content="Expectation, variance, covariance and correlation for machine learning from scratch: the centre of mass, linearity, indicator variables, the variance shortcut and scaling rules, sums of variables, the covariance matrix, Pearson correlation, why zero correlation is not independence, sample variance with n or n minus 1, error bars on LLM evals, calibration error and conformal prediction sets.">
+  <meta property="og:url" content="https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-expectation-covariance.html">
+  <meta property="og:image" content="https://engineering.msaqlain.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Expectation, Variance, Covariance and Correlation | Math for ML &amp; DL">
+  <meta name="twitter:description" content="Expectation, variance, covariance and correlation for machine learning from scratch: the centre of mass, linearity, indicator variables, the variance shortcut and scaling rules, sums of variables, the covariance matrix, Pearson correlation, why zero correlation is not independence, sample variance with n or n minus 1, error bars on LLM evals, calibration error and conformal prediction sets.">
+  <meta name="twitter:image" content="https://engineering.msaqlain.com/assets/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Expectation, Variance, Covariance and Correlation","name":"Expectation, Variance, Covariance and Correlation | Math for ML & DL","description":"Expectation, variance, covariance and correlation for machine learning from scratch: the centre of mass, linearity, indicator variables, the variance shortcut and scaling rules, sums of variables, the covariance matrix, Pearson correlation, why zero correlation is not independence, sample variance with n or n minus 1, error bars on LLM evals, calibration error and conformal prediction sets.","url":"https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-expectation-covariance.html","mainEntityOfPage":"https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-expectation-covariance.html","inLanguage":"en","image":"https://engineering.msaqlain.com/assets/og-image.png","author":{"@type":"Person","name":"Mohammed Saqlain","url":"https://github.com/saqlain2204"},"publisher":{"@type":"Person","name":"Mohammed Saqlain","url":"https://github.com/saqlain2204"},"isPartOf":{"@type":"WebSite","name":"Engineering Knowledge Base","url":"https://engineering.msaqlain.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://engineering.msaqlain.com/"},{"@type":"ListItem","position":2,"name":"Math for ML & DL","item":"https://engineering.msaqlain.com/Math-for-ML/math-for-ml.html"},{"@type":"ListItem","position":3,"name":"Learn","item":"https://engineering.msaqlain.com/Math-for-ML/learn/math-for-ml-learn.html"},{"@type":"ListItem","position":4,"name":"Expectation, Variance, Covariance and Correlation","item":"https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-expectation-covariance.html"}]}]}</script>
+  <!-- layout:head:end -->
+</head>
+<body class="learn-page">
+<!-- layout:topbar:start -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="../../../index.html" aria-label="Engineering Knowledge Base home"><img src="../../../assets/logo.svg" alt="" width="30" height="30"><span>Engineering<b>KB</b></span></a>
+    <button class="icon-btn topbar-menu" type="button" aria-expanded="false" aria-controls="topbar-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="topbar-nav" id="topbar-nav" aria-label="Main">
+      <a href="../../../AI Engineer/ai-engineering.html">AI Engineering</a>
+      <a href="../../../CS-Fundamentals/cs-fundamentals.html">CS Fundamentals</a>
+      <a href="../../../Docker-Kubernetes/docker-kubernetes.html">Docker &amp; K8s</a>
+      <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
+      <a href="../../../Math-for-ML/math-for-ml.html" aria-current="true">Math for ML</a>
+      <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
+      <a href="../../../Interactive Labs/index.html">Labs</a>
+      <a href="../../../AI Engineer/research/research-hub.html">Research</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</div>
+<!-- layout:topbar:end -->
+
+<header>
+  <nav aria-label="Breadcrumb">
+    <p><a href="../../../index.html">Home</a> &rsaquo; <a href="../../math-for-ml.html">Math for ML &amp; DL</a> &rsaquo; <a href="../math-for-ml-learn.html">Learn</a> &rsaquo; Expectation, Variance, Covariance and Correlation</p>
+  </nav>
+  <h1>Expectation, Variance, Covariance and Correlation</h1>
+  <p>A distribution can be summarized by a few numbers: where its centre is, how spread out it is, and whether two variables move together. This page builds the expectation, variance, standard deviation, covariance and correlation from scratch, shows how to compute them from data, and uses them for error bars on LLM evals, calibration error and conformal prediction sets. Every number is checked by code.</p>
+</header>
+
+<nav class="article-toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#why">Why This Matters</a></li>
+    <li><a href="#words">Words You Need</a></li>
+    <li><a href="#expectation">Expectation: The Centre of Mass</a></li>
+    <li><a href="#variance">Variance and Standard Deviation: The Spread</a></li>
+    <li><a href="#covariance">Covariance: Do Two Variables Move Together?</a></li>
+    <li><a href="#correlation">Correlation: Covariance Without Units</a></li>
+    <li><a href="#samples">Computing Them From Data</a></li>
+    <li><a href="#lln-clt">Law of Large Numbers and Central Limit Theorem</a></li>
+    <li><a href="#monte-carlo">Sampling, Monte Carlo and Importance Sampling</a></li>
+    <li><a href="#ml">Where This Shows Up in ML</a></li>
+    <li><a href="#code">In Code</a></li>
+    <li><a href="#mistakes">Common Mistakes</a></li>
+    <li><a href="#practice">Practice Problems</a></li>
+    <li><a href="#cheat-sheet">Cheat Sheet</a></li>
+  </ol>
+</nav>
+
+<main class="article">
+
+  
+  <section id="why">
+    <h2>1. Why This Matters</h2>
+    <p>A distribution can be a long list or a curve. Often you only need a few summary numbers: where is its centre, how spread out is it, and do two variables move together? These summaries are the <strong>expectation</strong> (mean), the <strong>variance</strong> and standard deviation, the <strong>covariance</strong> and the <strong>correlation</strong>.</p>
+    <p>They appear everywhere in ML. A loss is an expectation. Batch normalization and layer normalization subtract a mean and divide by a standard deviation. PCA finds directions of largest variance, and its first step is a covariance matrix. Feature scaling, standardization, error bars on evals, A/B tests and the variance of gradient estimates all use these ideas. The <a href="../Calculus/math-integrals-expectations.html#expectation">integrals page</a> introduced expectation and variance through integrals; this page starts from discrete sums, adds covariance and correlation, and shows how to compute all of them from data.</p>
+  </section>
+
+  <section id="words">
+    <h2>2. Words You Need</h2>
+    <ul>
+      <li><strong>Expectation</strong> \(\mathbb{E}[X]\), also written \(\mu\): the probability-weighted average value of \(X\), its centre of mass.</li>
+      <li><strong>Variance</strong> \(\operatorname{Var}(X)\), also \(\sigma^2\): the average squared distance from the mean.</li>
+      <li><strong>Standard deviation</strong> \(\sigma\): the square root of the variance, in the same units as \(X\).</li>
+      <li><strong>Covariance</strong> \(\operatorname{Cov}(X, Y)\): how much two variables move together, in the product of their units.</li>
+      <li><strong>Correlation</strong> \(\rho\) (rho): covariance rescaled to lie between \(-1\) and \(1\).</li>
+      <li><strong>Population vs sample</strong>: a population quantity describes the true distribution; a sample quantity is computed from data and estimates it.</li>
+      <li><strong>Linear</strong>: made of sums and constant multiples, like \(aX + b\).</li>
+    </ul>
+  </section>
+
+  <section id="expectation">
+    <h2>3. Expectation: The Centre of Mass</h2>
+    <p>The expectation is the average of the values, each weighted by its probability. For a discrete variable:</p>
+    <div class="equation">\[ \mathbb{E}[X] = \sum_{x} x\,p(x) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\mathbb{E}[X]\)</dt><dd>the expectation (mean) of \(X\)</dd></div>
+      <div><dt>\(x\)</dt><dd>one possible value of \(X\)</dd></div>
+      <div><dt>\(p(x)\)</dt><dd>the probability of that value, from the PMF</dd></div>
+      <div><dt>\(\sum_x\)</dt><dd>add over every possible value \(x\)</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> For a fair die, \(\mathbb{E}[X] = \frac{1+2+3+4+5+6}{6} = 3.5\). The mean need not be a value the variable can take. For a loaded die with \(P(6) = 0.5\) and \(P(1) = \cdots = P(5) = 0.1\), the mean is \(0.1(1+2+3+4+5) + 0.5 \cdot 6 = 1.5 + 3 = 4.5\).</p>
+    <p>For a continuous variable the sum becomes an integral, \(\mathbb{E}[X] = \int x\,p(x)\,dx\), as on the <a href="../Calculus/math-integrals-expectations.html#expectation">integrals page</a>. Think of the mean as a balance point: if you put a weight \(p(x)\) at each value \(x\) on a seesaw, the mean is where it balances.</p>
+    <!-- diagram:m-exp-balance:start -->
+<figure class="diagram" id="fig-m-exp-balance">
+<div class="dg-scroll">
+<svg viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="dg-m-exp-balance-t dg-m-exp-balance-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-m-exp-balance-t">The expectation as a balance point</title>
+<desc id="dg-m-exp-balance-d">A beam with weights at positions 1 to 6. For a fair die each weight is 1/6 and the balance point is at 3.5. For a loaded die the weight at 6 is 0.5 and the others are 0.1, and the balance point moves to 4.5.</desc>
+<defs>
+<marker id="dg-m-exp-balance-h0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-0" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-balance-h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-1" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-balance-h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-2" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-balance-h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-3" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polygon class="dg-fill-3" points="360,92 348,114 372,114"/>
+<polygon class="dg-fill-3" points="440,222 428,244 452,244"/>
+<line class="dg-axis" x1="120" y1="90" x2="640" y2="90"/>
+<line class="dg-axis" x1="120" y1="220" x2="640" y2="220"/>
+<circle class="dg-dot-1" cx="160" cy="75.3" r="12.666666666666666"/>
+<circle class="dg-dot-1" cx="240" cy="75.3" r="12.666666666666666"/>
+<circle class="dg-dot-1" cx="320" cy="75.3" r="12.666666666666666"/>
+<circle class="dg-dot-1" cx="400" cy="75.3" r="12.666666666666666"/>
+<circle class="dg-dot-1" cx="480" cy="75.3" r="12.666666666666666"/>
+<circle class="dg-dot-1" cx="560" cy="75.3" r="12.666666666666666"/>
+<circle class="dg-dot-2" cx="160" cy="208" r="10.0"/>
+<circle class="dg-dot-2" cx="240" cy="208" r="10.0"/>
+<circle class="dg-dot-2" cx="320" cy="208" r="10.0"/>
+<circle class="dg-dot-2" cx="400" cy="208" r="10.0"/>
+<circle class="dg-dot-2" cx="480" cy="208" r="10.0"/>
+<circle class="dg-dot-2" cx="560" cy="192" r="26.0"/>
+<text class="dg-tick" x="160" y="110" text-anchor="middle">1</text>
+<text class="dg-tick" x="240" y="110" text-anchor="middle">2</text>
+<text class="dg-tick" x="320" y="110" text-anchor="middle">3</text>
+<text class="dg-tick" x="400" y="110" text-anchor="middle">4</text>
+<text class="dg-tick" x="480" y="110" text-anchor="middle">5</text>
+<text class="dg-tick" x="560" y="110" text-anchor="middle">6</text>
+<text class="dg-n" x="60" y="94" text-anchor="start">fair die: mean 3.5</text>
+<text class="dg-tick" x="160" y="240" text-anchor="middle">1</text>
+<text class="dg-tick" x="240" y="240" text-anchor="middle">2</text>
+<text class="dg-tick" x="320" y="240" text-anchor="middle">3</text>
+<text class="dg-tick" x="400" y="240" text-anchor="middle">4</text>
+<text class="dg-tick" x="480" y="240" text-anchor="middle">5</text>
+<text class="dg-tick" x="560" y="240" text-anchor="middle">6</text>
+<text class="dg-n" x="60" y="224" text-anchor="start">loaded die: mean 4.5</text>
+<text class="dg-s" x="380" y="290" text-anchor="middle">Triangles mark the balance point. Bigger dots are more probable outcomes.</text>
+</svg>
+</div>
+<figcaption>The mean is where the weighted values balance. Loading the 6 pulls the balance point from 3.5 to 4.5.</figcaption>
+</figure>
+<!-- diagram:m-exp-balance:end -->
+    <h3>Expectation of a function</h3>
+    <p>To average \(g(X)\), weight \(g(x)\) by \(p(x)\): \(\mathbb{E}[g(X)] = \sum_x g(x)\,p(x)\). You do not need the distribution of \(g(X)\) itself. For the fair die, \(\mathbb{E}[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6} \approx 15.1667\). Note that \(\mathbb{E}[X^2] = 15.1667\) is not \((\mathbb{E}[X])^2 = 12.25\): the square of the average is not the average of the squares.</p>
+    <h3>Linearity</h3>
+    <p>The most useful property is <strong>linearity</strong>:</p>
+    <div class="equation">\[ \mathbb{E}[aX + bY + c] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y] + c \]</div>
+    <dl class="math-legend">
+      <div><dt>\(X, Y\)</dt><dd>any two random variables, independent or not</dd></div>
+      <div><dt>\(a, b\)</dt><dd>constant multipliers</dd></div>
+      <div><dt>\(c\)</dt><dd>a constant added</dd></div>
+      <div><dt>\(\mathbb{E}[\cdot]\)</dt><dd>the expectation</dd></div>
+    </dl>
+    <p>It holds even when \(X\) and \(Y\) depend on each other. For the sum \(S\) of two dice, \(\mathbb{E}[S] = 3.5 + 3.5 = 7\). Linearity makes many hard averages easy, because you can split a sum into simple pieces.</p>
+    <h3 id="indicator">Indicator variables</h3>
+    <p>Let \(\mathbf{1}_A\) be 1 if event \(A\) happens and 0 otherwise. Then \(\mathbb{E}[\mathbf{1}_A] = 1 \cdot P(A) + 0 \cdot P(A^c) = P(A)\). So a probability is an expectation, and an average of 0/1 values (like accuracy on an eval) estimates a probability. This is why the error bar of an accuracy is the error bar of a mean.</p>
+  </section>
+
+  <section id="variance">
+    <h2>4. Variance and Standard Deviation: The Spread</h2>
+    <p>Two distributions can have the same mean but very different spreads. The <strong>variance</strong> measures spread as the expected squared distance from the mean:</p>
+    <div class="equation">\[ \operatorname{Var}(X) = \mathbb{E}\big[(X - \mu)^2\big] = \mathbb{E}[X^2] - \mu^2, \qquad \mu = \mathbb{E}[X] \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\operatorname{Var}(X)\)</dt><dd>the variance of \(X\)</dd></div>
+      <div><dt>\(\mu\)</dt><dd>the mean of \(X\)</dd></div>
+      <div><dt>\((X - \mu)^2\)</dt><dd>the squared distance of \(X\) from its mean; squaring makes every distance positive</dd></div>
+      <div><dt>\(\mathbb{E}[X^2]\)</dt><dd>the mean of the squared values</dd></div>
+      <div><dt>\(\mathbb{E}[X^2] - \mu^2\)</dt><dd>the shortcut formula; it equals the first definition (derived below)</dd></div>
+    </dl>
+    <p><strong>Why the shortcut works.</strong> Expand \((X - \mu)^2 = X^2 - 2\mu X + \mu^2\) and take expectations. Linearity gives \(\mathbb{E}[X^2] - 2\mu\,\mathbb{E}[X] + \mu^2 = \mathbb{E}[X^2] - 2\mu^2 + \mu^2 = \mathbb{E}[X^2] - \mu^2\).</p>
+    <p><strong>Worked.</strong> For the fair die, \(\operatorname{Var}(X) = 91/6 - 3.5^2 = 15.1667 - 12.25 = 2.9167\). The standard deviation is \(\sigma = \sqrt{2.9167} \approx 1.7078\).</p>
+    <!-- diagram:m-exp-spread:start -->
+<figure class="diagram" id="fig-m-exp-spread">
+<div class="dg-scroll">
+<svg viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="dg-m-exp-spread-t dg-m-exp-spread-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-m-exp-spread-t">Same mean, different spread</title>
+<desc id="dg-m-exp-spread-d">Three bell curves centred at 0 with standard deviations 0.5, 1 and 2. The narrow one is tall, the wide one is flat. All have mean 0 but variances 0.25, 1 and 4.</desc>
+<defs>
+<marker id="dg-m-exp-spread-h0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-0" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-spread-h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-1" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-spread-h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-2" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-spread-h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-3" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<line class="dg-grid" x1="60" y1="260" x2="60" y2="30"/>
+<line class="dg-grid" x1="115" y1="260" x2="115" y2="30"/>
+<line class="dg-grid" x1="170" y1="260" x2="170" y2="30"/>
+<line class="dg-grid" x1="225" y1="260" x2="225" y2="30"/>
+<line class="dg-grid" x1="280" y1="260" x2="280" y2="30"/>
+<line class="dg-grid" x1="335" y1="260" x2="335" y2="30"/>
+<line class="dg-grid" x1="390" y1="260" x2="390" y2="30"/>
+<line class="dg-grid" x1="445" y1="260" x2="445" y2="30"/>
+<line class="dg-grid" x1="500" y1="260" x2="500" y2="30"/>
+<line class="dg-grid" x1="555" y1="260" x2="555" y2="30"/>
+<line class="dg-grid" x1="610" y1="260" x2="610" y2="30"/>
+<line class="dg-grid" x1="665" y1="260" x2="665" y2="30"/>
+<line class="dg-grid" x1="720" y1="260" x2="720" y2="30"/>
+<line class="dg-grid" x1="60" y1="260" x2="720" y2="260"/>
+<line class="dg-axis" x1="60" y1="260" x2="720" y2="260"/>
+<line class="dg-axis" x1="390" y1="260" x2="390" y2="30"/>
+<polyline class="dg-plot-2" points="60,260 62.2,260 64.4,260 66.6,260 68.8,260 71,260 73.2,260 75.4,260 77.6,260 79.8,260 82,260 84.2,260 86.4,260 88.6,260 90.8,260 93,260 95.2,260 97.4,260 99.6,260 101.8,260 104,260 106.2,260 108.4,260 110.6,260 112.8,260 115,260 117.2,260 119.4,260 121.6,260 123.8,260 126,260 128.2,260 130.4,260 132.6,260 134.8,260 137,260 139.2,260 141.4,260 143.6,260 145.8,260 148,260 150.2,260 152.4,260 154.6,260 156.8,260 159,260 161.2,260 163.4,260 165.6,260 167.8,260 170,260 172.2,260 174.4,260 176.6,260 178.8,260 181,260 183.2,260 185.4,260 187.6,260 189.8,260 192,260 194.2,260 196.4,260 198.6,260 200.8,260 203,260 205.2,260 207.4,260 209.6,260 211.8,260 214,260 216.2,260 218.4,260 220.6,260 222.8,260 225,260 227.2,260 229.4,260 231.6,260 233.8,260 236,260 238.2,260 240.4,260 242.6,260 244.8,260 247,260 249.2,260 251.4,260 253.6,260 255.8,260 258,260 260.2,260 262.4,260 264.6,260 266.8,260 269,260 271.2,260 273.4,260 275.6,260 277.8,260 280,259.9 282.2,259.9 284.4,259.9 286.6,259.8 288.8,259.8 291,259.7 293.2,259.6 295.4,259.5 297.6,259.3 299.8,259.1 302,258.8 304.2,258.4 306.4,258 308.6,257.4 310.8,256.8 313,256 315.2,255 317.4,253.7 319.6,252.3 321.8,250.6 324,248.6 326.2,246.2 328.4,243.4 330.6,240.2 332.8,236.6 335,232.4 337.2,227.7 339.4,222.5 341.6,216.7 343.8,210.3 346,203.3 348.2,195.8 350.4,187.7 352.6,179.1 354.8,170.1 357,160.7 359.2,151.1 361.4,141.3 363.6,131.4 365.8,121.6 368,111.9 370.2,102.7 372.4,93.9 374.6,85.7 376.8,78.3 379,71.8 381.2,66.3 383.4,61.9 385.6,58.7 387.8,56.7 390,56.1 392.2,56.7 394.4,58.7 396.6,61.9 398.8,66.3 401,71.8 403.2,78.3 405.4,85.7 407.6,93.9 409.8,102.7 412,111.9 414.2,121.6 416.4,131.4 418.6,141.3 420.8,151.1 423,160.7 425.2,170.1 427.4,179.1 429.6,187.7 431.8,195.8 434,203.3 436.2,210.3 438.4,216.7 440.6,222.5 442.8,227.7 445,232.4 447.2,236.6 449.4,240.2 451.6,243.4 453.8,246.2 456,248.6 458.2,250.6 460.4,252.3 462.6,253.7 464.8,255 467,256 469.2,256.8 471.4,257.4 473.6,258 475.8,258.4 478,258.8 480.2,259.1 482.4,259.3 484.6,259.5 486.8,259.6 489,259.7 491.2,259.8 493.4,259.8 495.6,259.9 497.8,259.9 500,259.9 502.2,260 504.4,260 506.6,260 508.8,260 511,260 513.2,260 515.4,260 517.6,260 519.8,260 522,260 524.2,260 526.4,260 528.6,260 530.8,260 533,260 535.2,260 537.4,260 539.6,260 541.8,260 544,260 546.2,260 548.4,260 550.6,260 552.8,260 555,260 557.2,260 559.4,260 561.6,260 563.8,260 566,260 568.2,260 570.4,260 572.6,260 574.8,260 577,260 579.2,260 581.4,260 583.6,260 585.8,260 588,260 590.2,260 592.4,260 594.6,260 596.8,260 599,260 601.2,260 603.4,260 605.6,260 607.8,260 610,260 612.2,260 614.4,260 616.6,260 618.8,260 621,260 623.2,260 625.4,260 627.6,260 629.8,260 632,260 634.2,260 636.4,260 638.6,260 640.8,260 643,260 645.2,260 647.4,260 649.6,260 651.8,260 654,260 656.2,260 658.4,260 660.6,260 662.8,260 665,260 667.2,260 669.4,260 671.6,260 673.8,260 676,260 678.2,260 680.4,260 682.6,260 684.8,260 687,260 689.2,260 691.4,260 693.6,260 695.8,260 698,260 700.2,260 702.4,260 704.6,260 706.8,260 709,260 711.2,260 713.4,260 715.6,260 717.8,260 720,260"/>
+<polyline class="dg-plot" points="60,260 62.2,260 64.4,260 66.6,260 68.8,260 71,260 73.2,260 75.4,260 77.6,260 79.8,260 82,260 84.2,260 86.4,260 88.6,260 90.8,260 93,260 95.2,260 97.4,260 99.6,260 101.8,260 104,260 106.2,260 108.4,260 110.6,260 112.8,260 115,260 117.2,260 119.4,260 121.6,260 123.8,260 126,260 128.2,260 130.4,260 132.6,260 134.8,260 137,260 139.2,260 141.4,260 143.6,260 145.8,260 148,260 150.2,260 152.4,260 154.6,260 156.8,260 159,260 161.2,260 163.4,260 165.6,260 167.8,260 170,260 172.2,260 174.4,260 176.6,259.9 178.8,259.9 181,259.9 183.2,259.9 185.4,259.9 187.6,259.9 189.8,259.9 192,259.8 194.2,259.8 196.4,259.8 198.6,259.8 200.8,259.7 203,259.7 205.2,259.6 207.4,259.6 209.6,259.5 211.8,259.5 214,259.4 216.2,259.3 218.4,259.2 220.6,259.1 222.8,259 225,258.9 227.2,258.7 229.4,258.6 231.6,258.4 233.8,258.2 236,258 238.2,257.7 240.4,257.5 242.6,257.2 244.8,256.9 247,256.5 249.2,256.2 251.4,255.7 253.6,255.3 255.8,254.8 258,254.3 260.2,253.7 262.4,253.1 264.6,252.4 266.8,251.7 269,250.9 271.2,250.1 273.4,249.2 275.6,248.3 277.8,247.3 280,246.2 282.2,245.1 284.4,243.9 286.6,242.6 288.8,241.2 291,239.8 293.2,238.3 295.4,236.8 297.6,235.1 299.8,233.4 302,231.7 304.2,229.8 306.4,227.9 308.6,225.9 310.8,223.8 313,221.7 315.2,219.6 317.4,217.3 319.6,215.1 321.8,212.7 324,210.4 326.2,208 328.4,205.5 330.6,203.1 332.8,200.6 335,198.2 337.2,195.7 339.4,193.2 341.6,190.8 343.8,188.4 346,186 348.2,183.6 350.4,181.3 352.6,179.1 354.8,176.9 357,174.8 359.2,172.8 361.4,170.9 363.6,169.1 365.8,167.5 368,165.9 370.2,164.4 372.4,163.1 374.6,162 376.8,160.9 379,160.1 381.2,159.3 383.4,158.8 385.6,158.4 387.8,158.1 390,158 392.2,158.1 394.4,158.4 396.6,158.8 398.8,159.3 401,160.1 403.2,160.9 405.4,162 407.6,163.1 409.8,164.4 412,165.9 414.2,167.5 416.4,169.1 418.6,170.9 420.8,172.8 423,174.8 425.2,176.9 427.4,179.1 429.6,181.3 431.8,183.6 434,186 436.2,188.4 438.4,190.8 440.6,193.2 442.8,195.7 445,198.2 447.2,200.6 449.4,203.1 451.6,205.5 453.8,208 456,210.4 458.2,212.7 460.4,215.1 462.6,217.3 464.8,219.6 467,221.7 469.2,223.8 471.4,225.9 473.6,227.9 475.8,229.8 478,231.7 480.2,233.4 482.4,235.1 484.6,236.8 486.8,238.3 489,239.8 491.2,241.2 493.4,242.6 495.6,243.9 497.8,245.1 500,246.2 502.2,247.3 504.4,248.3 506.6,249.2 508.8,250.1 511,250.9 513.2,251.7 515.4,252.4 517.6,253.1 519.8,253.7 522,254.3 524.2,254.8 526.4,255.3 528.6,255.7 530.8,256.2 533,256.5 535.2,256.9 537.4,257.2 539.6,257.5 541.8,257.7 544,258 546.2,258.2 548.4,258.4 550.6,258.6 552.8,258.7 555,258.9 557.2,259 559.4,259.1 561.6,259.2 563.8,259.3 566,259.4 568.2,259.5 570.4,259.5 572.6,259.6 574.8,259.6 577,259.7 579.2,259.7 581.4,259.8 583.6,259.8 585.8,259.8 588,259.8 590.2,259.9 592.4,259.9 594.6,259.9 596.8,259.9 599,259.9 601.2,259.9 603.4,259.9 605.6,260 607.8,260 610,260 612.2,260 614.4,260 616.6,260 618.8,260 621,260 623.2,260 625.4,260 627.6,260 629.8,260 632,260 634.2,260 636.4,260 638.6,260 640.8,260 643,260 645.2,260 647.4,260 649.6,260 651.8,260 654,260 656.2,260 658.4,260 660.6,260 662.8,260 665,260 667.2,260 669.4,260 671.6,260 673.8,260 676,260 678.2,260 680.4,260 682.6,260 684.8,260 687,260 689.2,260 691.4,260 693.6,260 695.8,260 698,260 700.2,260 702.4,260 704.6,260 706.8,260 709,260 711.2,260 713.4,260 715.6,260 717.8,260 720,260"/>
+<polyline class="dg-plot-3" points="60,259.4 62.2,259.4 64.4,259.4 66.6,259.3 68.8,259.3 71,259.2 73.2,259.2 75.4,259.1 77.6,259.1 79.8,259 82,259 84.2,258.9 86.4,258.9 88.6,258.8 90.8,258.7 93,258.7 95.2,258.6 97.4,258.5 99.6,258.4 101.8,258.4 104,258.3 106.2,258.2 108.4,258.1 110.6,258 112.8,257.9 115,257.8 117.2,257.6 119.4,257.5 121.6,257.4 123.8,257.3 126,257.1 128.2,257 130.4,256.9 132.6,256.7 134.8,256.5 137,256.4 139.2,256.2 141.4,256 143.6,255.9 145.8,255.7 148,255.5 150.2,255.3 152.4,255.1 154.6,254.8 156.8,254.6 159,254.4 161.2,254.1 163.4,253.9 165.6,253.6 167.8,253.4 170,253.1 172.2,252.8 174.4,252.5 176.6,252.2 178.8,251.9 181,251.6 183.2,251.3 185.4,251 187.6,250.6 189.8,250.3 192,249.9 194.2,249.5 196.4,249.2 198.6,248.8 200.8,248.4 203,248 205.2,247.6 207.4,247.1 209.6,246.7 211.8,246.3 214,245.8 216.2,245.4 218.4,244.9 220.6,244.4 222.8,243.9 225,243.5 227.2,242.9 229.4,242.4 231.6,241.9 233.8,241.4 236,240.9 238.2,240.3 240.4,239.8 242.6,239.2 244.8,238.7 247,238.1 249.2,237.5 251.4,237 253.6,236.4 255.8,235.8 258,235.2 260.2,234.6 262.4,234 264.6,233.4 266.8,232.8 269,232.2 271.2,231.5 273.4,230.9 275.6,230.3 277.8,229.7 280,229.1 282.2,228.5 284.4,227.8 286.6,227.2 288.8,226.6 291,226 293.2,225.4 295.4,224.8 297.6,224.2 299.8,223.6 302,223 304.2,222.4 306.4,221.8 308.6,221.2 310.8,220.7 313,220.1 315.2,219.5 317.4,219 319.6,218.5 321.8,217.9 324,217.4 326.2,216.9 328.4,216.4 330.6,215.9 332.8,215.5 335,215 337.2,214.6 339.4,214.1 341.6,213.7 343.8,213.3 346,212.9 348.2,212.6 350.4,212.2 352.6,211.9 354.8,211.6 357,211.3 359.2,211 361.4,210.7 363.6,210.5 365.8,210.2 368,210 370.2,209.8 372.4,209.7 374.6,209.5 376.8,209.4 379,209.3 381.2,209.2 383.4,209.1 385.6,209.1 387.8,209 390,209 392.2,209 394.4,209.1 396.6,209.1 398.8,209.2 401,209.3 403.2,209.4 405.4,209.5 407.6,209.7 409.8,209.8 412,210 414.2,210.2 416.4,210.5 418.6,210.7 420.8,211 423,211.3 425.2,211.6 427.4,211.9 429.6,212.2 431.8,212.6 434,212.9 436.2,213.3 438.4,213.7 440.6,214.1 442.8,214.6 445,215 447.2,215.5 449.4,215.9 451.6,216.4 453.8,216.9 456,217.4 458.2,217.9 460.4,218.5 462.6,219 464.8,219.5 467,220.1 469.2,220.7 471.4,221.2 473.6,221.8 475.8,222.4 478,223 480.2,223.6 482.4,224.2 484.6,224.8 486.8,225.4 489,226 491.2,226.6 493.4,227.2 495.6,227.8 497.8,228.5 500,229.1 502.2,229.7 504.4,230.3 506.6,230.9 508.8,231.5 511,232.2 513.2,232.8 515.4,233.4 517.6,234 519.8,234.6 522,235.2 524.2,235.8 526.4,236.4 528.6,237 530.8,237.5 533,238.1 535.2,238.7 537.4,239.2 539.6,239.8 541.8,240.3 544,240.9 546.2,241.4 548.4,241.9 550.6,242.4 552.8,242.9 555,243.5 557.2,243.9 559.4,244.4 561.6,244.9 563.8,245.4 566,245.8 568.2,246.3 570.4,246.7 572.6,247.1 574.8,247.6 577,248 579.2,248.4 581.4,248.8 583.6,249.2 585.8,249.5 588,249.9 590.2,250.3 592.4,250.6 594.6,251 596.8,251.3 599,251.6 601.2,251.9 603.4,252.2 605.6,252.5 607.8,252.8 610,253.1 612.2,253.4 614.4,253.6 616.6,253.9 618.8,254.1 621,254.4 623.2,254.6 625.4,254.8 627.6,255.1 629.8,255.3 632,255.5 634.2,255.7 636.4,255.9 638.6,256 640.8,256.2 643,256.4 645.2,256.5 647.4,256.7 649.6,256.9 651.8,257 654,257.1 656.2,257.3 658.4,257.4 660.6,257.5 662.8,257.6 665,257.8 667.2,257.9 669.4,258 671.6,258.1 673.8,258.2 676,258.3 678.2,258.4 680.4,258.4 682.6,258.5 684.8,258.6 687,258.7 689.2,258.7 691.4,258.8 693.6,258.9 695.8,258.9 698,259 700.2,259 702.4,259.1 704.6,259.1 706.8,259.2 709,259.2 711.2,259.3 713.4,259.3 715.6,259.4 717.8,259.4 720,259.4"/>
+<text class="dg-tick" x="60" y="274" text-anchor="middle">-6</text>
+<text class="dg-tick" x="115" y="274" text-anchor="middle">-5</text>
+<text class="dg-tick" x="170" y="274" text-anchor="middle">-4</text>
+<text class="dg-tick" x="225" y="274" text-anchor="middle">-3</text>
+<text class="dg-tick" x="280" y="274" text-anchor="middle">-2</text>
+<text class="dg-tick" x="335" y="274" text-anchor="middle">-1</text>
+<text class="dg-tick" x="445" y="274" text-anchor="middle">1</text>
+<text class="dg-tick" x="500" y="274" text-anchor="middle">2</text>
+<text class="dg-tick" x="555" y="274" text-anchor="middle">3</text>
+<text class="dg-tick" x="610" y="274" text-anchor="middle">4</text>
+<text class="dg-tick" x="665" y="274" text-anchor="middle">5</text>
+<text class="dg-tick" x="720" y="274" text-anchor="middle">6</text>
+<text class="dg-c2" x="318.5" y="76" text-anchor="end">σ = 0.5</text>
+<text class="dg-c1" x="478" y="168" text-anchor="start">σ = 1</text>
+<text class="dg-c3" x="588" y="226.8" text-anchor="start">σ = 2</text>
+<text class="dg-n" x="380" y="300" text-anchor="middle">All three have mean 0. The variances are 0.25, 1 and 4.</text>
+<text class="dg-s" x="380" y="322" text-anchor="middle">Variance is the average squared distance from the mean; the standard deviation σ is its square root.</text>
+</svg>
+</div>
+<figcaption>The mean says where the centre is; the variance says how spread out the values are.</figcaption>
+</figure>
+<!-- diagram:m-exp-spread:end -->
+    <h3>Scaling rules</h3>
+    <div class="equation">\[ \operatorname{Var}(aX + b) = a^2\,\operatorname{Var}(X) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(a\)</dt><dd>a constant multiplier; it is squared because variance uses squared distances</dd></div>
+      <div><dt>\(b\)</dt><dd>a constant added; shifting does not change the spread, so \(b\) disappears</dd></div>
+      <div><dt>\(\operatorname{Var}(\cdot)\)</dt><dd>the variance</dd></div>
+    </dl>
+    <p>So the standard deviation scales by \(|a|\). Celsius to Fahrenheit, \(F = 1.8C + 32\), multiplies the standard deviation by 1.8.</p>
+    <h3 id="sums">Sums of variables</h3>
+    <div class="equation">\[ \operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\,\operatorname{Cov}(X, Y) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\operatorname{Var}(X + Y)\)</dt><dd>the variance of the sum</dd></div>
+      <div><dt>\(\operatorname{Var}(X), \operatorname{Var}(Y)\)</dt><dd>the variances of the two variables</dd></div>
+      <div><dt>\(\operatorname{Cov}(X, Y)\)</dt><dd>their covariance (section 5); it is 0 when they are independent</dd></div>
+      <div><dt>\(2\)</dt><dd>the covariance appears twice, once for each order \((X, Y)\) and \((Y, X)\)</dd></div>
+    </dl>
+    <p>If \(X\) and \(Y\) are independent, variances add. For \(n\) i.i.d. variables, \(\operatorname{Var}(X_1 + \cdots + X_n) = n\sigma^2\), so the <em>average</em> has variance \(\sigma^2/n\) and standard deviation \(\sigma/\sqrt{n}\). This is why averaging more samples reduces noise, and why the error of a Monte Carlo estimate shrinks like \(1/\sqrt{N}\).</p>
+  </section>
+
+  <section id="covariance">
+    <h2>5. Covariance: Do Two Variables Move Together?</h2>
+    <p>Covariance asks whether \(X\) and \(Y\) tend to be above their means at the same time.</p>
+    <div class="equation">\[ \operatorname{Cov}(X, Y) = \mathbb{E}\big[(X - \mu_X)(Y - \mu_Y)\big] = \mathbb{E}[XY] - \mu_X\,\mu_Y \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\operatorname{Cov}(X, Y)\)</dt><dd>the covariance of \(X\) and \(Y\)</dd></div>
+      <div><dt>\(\mu_X, \mu_Y\)</dt><dd>the means of \(X\) and \(Y\)</dd></div>
+      <div><dt>\((X - \mu_X)(Y - \mu_Y)\)</dt><dd>positive when both are above or both below their means; negative when one is above and the other below</dd></div>
+      <div><dt>\(\mathbb{E}[XY]\)</dt><dd>the mean of the product</dd></div>
+      <div><dt>\(\mathbb{E}[XY] - \mu_X\mu_Y\)</dt><dd>the shortcut formula</dd></div>
+    </dl>
+    <p>If \(Y = X\), covariance becomes variance: \(\operatorname{Cov}(X, X) = \operatorname{Var}(X)\). Positive covariance means they tend to rise together, negative means one rises when the other falls, and zero means no linear tendency.</p>
+    <p><strong>Worked.</strong> Let \(X_1\) be the first of two dice and \(S = X_1 + X_2\) their sum. \(\mathbb{E}[X_1 S] = \mathbb{E}[X_1^2] + \mathbb{E}[X_1 X_2] = 15.1667 + 3.5 \times 3.5 = 27.4167\), using independence of the two dice. So \(\operatorname{Cov}(X_1, S) = 27.4167 - 3.5 \times 7 = 2.9167\), which equals \(\operatorname{Var}(X_1)\): the first die contributes exactly its own variance to the sum.</p>
+    <p>If \(X\) and \(Y\) are independent then \(\mathbb{E}[XY] = \mathbb{E}[X]\,\mathbb{E}[Y]\), so the covariance is 0. The reverse is false (section 6).</p>
+    <h3>The covariance matrix</h3>
+    <p>For a random vector \(X = (X_1, \ldots, X_d)\), the <strong>covariance matrix</strong> collects all pairs:</p>
+    <div class="equation">\[ \Sigma_{ij} = \operatorname{Cov}(X_i, X_j), \qquad \Sigma = \mathbb{E}\big[(X - \mu)(X - \mu)^{\top}\big] \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\Sigma\)</dt><dd>the covariance matrix, \(d \times d\) (capital sigma; not a sum here)</dd></div>
+      <div><dt>\(\Sigma_{ij}\)</dt><dd>the entry in row \(i\), column \(j\): the covariance of \(X_i\) and \(X_j\)</dd></div>
+      <div><dt>\(X_i, X_j\)</dt><dd>the \(i\)-th and \(j\)-th variables</dd></div>
+      <div><dt>\(\mu\)</dt><dd>the vector of means</dd></div>
+      <div><dt>\(\top\)</dt><dd>transpose, which turns a column vector into a row so the product is a matrix</dd></div>
+    </dl>
+    <p>The diagonal holds the variances. \(\Sigma\) is symmetric and positive semidefinite, which is why the <a href="../Linear-Algebra/math-symmetric-positive-definite.html">positive definite page</a> and the <a href="../Linear-Algebra/math-pca.html">PCA page</a> care about it: PCA takes the eigenvectors of the covariance matrix.</p>
+  </section>
+
+  <section id="correlation">
+    <h2>6. Correlation: Covariance Without Units</h2>
+    <p>Covariance depends on units: measuring height in millimetres instead of metres multiplies it by 1000. Dividing by both standard deviations removes the units.</p>
+    <div class="equation">\[ \rho_{X,Y} = \frac{\operatorname{Cov}(X, Y)}{\sigma_X\,\sigma_Y} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\rho_{X,Y}\)</dt><dd>the Pearson correlation of \(X\) and \(Y\)</dd></div>
+      <div><dt>\(\operatorname{Cov}(X, Y)\)</dt><dd>their covariance</dd></div>
+      <div><dt>\(\sigma_X, \sigma_Y\)</dt><dd>their standard deviations</dd></div>
+    </dl>
+    <p>The correlation always lies between \(-1\) and \(1\). It is \(1\) when \(Y = aX + b\) with \(a > 0\) and \(-1\) when \(a \lt 0\). The bound follows from the Cauchy-Schwarz inequality applied to covariance.</p>
+    <p><strong>Worked.</strong> For \(X_1\) and \(S\) above, \(\sigma_{X_1} = \sqrt{2.9167} = 1.7078\) and \(\sigma_S = \sqrt{5.8333} = 2.4152\), so \(\rho = 2.9167/(1.7078 \times 2.4152) = 0.7071 = 1/\sqrt2\).</p>
+    <!-- diagram:m-exp-correlation:start -->
+<figure class="diagram" id="fig-m-exp-correlation">
+<div class="dg-scroll">
+<svg viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="dg-m-exp-correlation-t dg-m-exp-correlation-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-m-exp-correlation-t">Scatter plots with positive, zero and negative correlation</title>
+<desc id="dg-m-exp-correlation-d">Three scatter plots. Left: points rise from left to right, correlation about 0.9. Middle: points form a cloud with no trend, correlation about 0. Right: points fall from left to right, correlation about -0.9.</desc>
+<defs>
+<marker id="dg-m-exp-correlation-h0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-0" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-correlation-h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-1" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-correlation-h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-2" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-correlation-h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-3" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<line class="dg-grid" x1="46.6" y1="250" x2="46.6" y2="30"/>
+<line class="dg-grid" x1="79.4" y1="250" x2="79.4" y2="30"/>
+<line class="dg-grid" x1="112.2" y1="250" x2="112.2" y2="30"/>
+<line class="dg-grid" x1="145" y1="250" x2="145" y2="30"/>
+<line class="dg-grid" x1="177.8" y1="250" x2="177.8" y2="30"/>
+<line class="dg-grid" x1="210.6" y1="250" x2="210.6" y2="30"/>
+<line class="dg-grid" x1="243.4" y1="250" x2="243.4" y2="30"/>
+<line class="dg-grid" x1="40" y1="243.1" x2="250" y2="243.1"/>
+<line class="dg-grid" x1="40" y1="208.8" x2="250" y2="208.8"/>
+<line class="dg-grid" x1="40" y1="174.4" x2="250" y2="174.4"/>
+<line class="dg-grid" x1="40" y1="140" x2="250" y2="140"/>
+<line class="dg-grid" x1="40" y1="105.6" x2="250" y2="105.6"/>
+<line class="dg-grid" x1="40" y1="71.2" x2="250" y2="71.2"/>
+<line class="dg-grid" x1="40" y1="36.9" x2="250" y2="36.9"/>
+<line class="dg-axis" x1="40" y1="140" x2="250" y2="140"/>
+<line class="dg-axis" x1="145" y1="250" x2="145" y2="30"/>
+<line class="dg-grid" x1="286.6" y1="250" x2="286.6" y2="30"/>
+<line class="dg-grid" x1="319.4" y1="250" x2="319.4" y2="30"/>
+<line class="dg-grid" x1="352.2" y1="250" x2="352.2" y2="30"/>
+<line class="dg-grid" x1="385" y1="250" x2="385" y2="30"/>
+<line class="dg-grid" x1="417.8" y1="250" x2="417.8" y2="30"/>
+<line class="dg-grid" x1="450.6" y1="250" x2="450.6" y2="30"/>
+<line class="dg-grid" x1="483.4" y1="250" x2="483.4" y2="30"/>
+<line class="dg-grid" x1="280" y1="243.1" x2="490" y2="243.1"/>
+<line class="dg-grid" x1="280" y1="208.8" x2="490" y2="208.8"/>
+<line class="dg-grid" x1="280" y1="174.4" x2="490" y2="174.4"/>
+<line class="dg-grid" x1="280" y1="140" x2="490" y2="140"/>
+<line class="dg-grid" x1="280" y1="105.6" x2="490" y2="105.6"/>
+<line class="dg-grid" x1="280" y1="71.2" x2="490" y2="71.2"/>
+<line class="dg-grid" x1="280" y1="36.9" x2="490" y2="36.9"/>
+<line class="dg-axis" x1="280" y1="140" x2="490" y2="140"/>
+<line class="dg-axis" x1="385" y1="250" x2="385" y2="30"/>
+<line class="dg-grid" x1="526.6" y1="250" x2="526.6" y2="30"/>
+<line class="dg-grid" x1="559.4" y1="250" x2="559.4" y2="30"/>
+<line class="dg-grid" x1="592.2" y1="250" x2="592.2" y2="30"/>
+<line class="dg-grid" x1="625" y1="250" x2="625" y2="30"/>
+<line class="dg-grid" x1="657.8" y1="250" x2="657.8" y2="30"/>
+<line class="dg-grid" x1="690.6" y1="250" x2="690.6" y2="30"/>
+<line class="dg-grid" x1="723.4" y1="250" x2="723.4" y2="30"/>
+<line class="dg-grid" x1="520" y1="243.1" x2="730" y2="243.1"/>
+<line class="dg-grid" x1="520" y1="208.8" x2="730" y2="208.8"/>
+<line class="dg-grid" x1="520" y1="174.4" x2="730" y2="174.4"/>
+<line class="dg-grid" x1="520" y1="140" x2="730" y2="140"/>
+<line class="dg-grid" x1="520" y1="105.6" x2="730" y2="105.6"/>
+<line class="dg-grid" x1="520" y1="71.2" x2="730" y2="71.2"/>
+<line class="dg-grid" x1="520" y1="36.9" x2="730" y2="36.9"/>
+<line class="dg-axis" x1="520" y1="140" x2="730" y2="140"/>
+<line class="dg-axis" x1="625" y1="250" x2="625" y2="30"/>
+<circle class="dg-dot-1" cx="148.1" cy="115.1" r="3"/>
+<circle class="dg-dot-1" cx="114.4" cy="151.4" r="3"/>
+<circle class="dg-dot-1" cx="136.5" cy="152.6" r="3"/>
+<circle class="dg-dot-1" cx="207.3" cy="78.5" r="3"/>
+<circle class="dg-dot-1" cx="143.6" cy="128.5" r="3"/>
+<circle class="dg-dot-1" cx="182" cy="105.7" r="3"/>
+<circle class="dg-dot-1" cx="164.3" cy="138.9" r="3"/>
+<circle class="dg-dot-1" cx="133" cy="159.1" r="3"/>
+<circle class="dg-dot-1" cx="101.3" cy="207.7" r="3"/>
+<circle class="dg-dot-1" cx="91.6" cy="194.5" r="3"/>
+<circle class="dg-dot-1" cx="139.3" cy="151" r="3"/>
+<circle class="dg-dot-1" cx="147.3" cy="161.3" r="3"/>
+<circle class="dg-dot-1" cx="142.4" cy="138.3" r="3"/>
+<circle class="dg-dot-1" cx="169.6" cy="131.6" r="3"/>
+<circle class="dg-dot-1" cx="131.9" cy="187.8" r="3"/>
+<circle class="dg-dot-1" cx="128.5" cy="194.2" r="3"/>
+<circle class="dg-dot-1" cx="98.4" cy="164.5" r="3"/>
+<circle class="dg-dot-1" cx="72.8" cy="194.1" r="3"/>
+<circle class="dg-dot-1" cx="155.8" cy="135.3" r="3"/>
+<circle class="dg-dot-1" cx="160.1" cy="116.5" r="3"/>
+<circle class="dg-dot-1" cx="179.3" cy="111.7" r="3"/>
+<circle class="dg-dot-1" cx="125.6" cy="169" r="3"/>
+<circle class="dg-dot-1" cx="112.6" cy="171.3" r="3"/>
+<circle class="dg-dot-1" cx="119.2" cy="145.5" r="3"/>
+<circle class="dg-dot-1" cx="83.7" cy="217.1" r="3"/>
+<circle class="dg-dot-1" cx="113.7" cy="206.3" r="3"/>
+<circle class="dg-dot-1" cx="207.4" cy="123.5" r="3"/>
+<circle class="dg-dot-1" cx="135.7" cy="158" r="3"/>
+<circle class="dg-dot-1" cx="199.3" cy="123.7" r="3"/>
+<circle class="dg-dot-1" cx="180.2" cy="119.7" r="3"/>
+<circle class="dg-dot-1" cx="139.9" cy="156.6" r="3"/>
+<circle class="dg-dot-1" cx="166" cy="140.2" r="3"/>
+<circle class="dg-dot-1" cx="142.4" cy="136.2" r="3"/>
+<circle class="dg-dot-1" cx="205.4" cy="125.4" r="3"/>
+<circle class="dg-dot-1" cx="195" cy="76.1" r="3"/>
+<circle class="dg-dot-1" cx="129.1" cy="149.6" r="3"/>
+<circle class="dg-dot-1" cx="129.7" cy="125.5" r="3"/>
+<circle class="dg-dot-1" cx="151.9" cy="137.3" r="3"/>
+<circle class="dg-dot-1" cx="137.5" cy="150.6" r="3"/>
+<circle class="dg-dot-1" cx="139.2" cy="160.9" r="3"/>
+<circle class="dg-dot-1" cx="452.5" cy="195.8" r="3"/>
+<circle class="dg-dot-1" cx="380.2" cy="129.1" r="3"/>
+<circle class="dg-dot-1" cx="378.3" cy="144.3" r="3"/>
+<circle class="dg-dot-1" cx="395.9" cy="111.7" r="3"/>
+<circle class="dg-dot-1" cx="370.3" cy="150.9" r="3"/>
+<circle class="dg-dot-1" cx="448.7" cy="124.5" r="3"/>
+<circle class="dg-dot-1" cx="352.7" cy="72.1" r="3"/>
+<circle class="dg-dot-1" cx="410.5" cy="157.2" r="3"/>
+<circle class="dg-dot-1" cx="346.5" cy="131.3" r="3"/>
+<circle class="dg-dot-1" cx="357.7" cy="170.9" r="3"/>
+<circle class="dg-dot-1" cx="342.5" cy="154.8" r="3"/>
+<circle class="dg-dot-1" cx="421.3" cy="152.7" r="3"/>
+<circle class="dg-dot-1" cx="337.4" cy="120.5" r="3"/>
+<circle class="dg-dot-1" cx="387.2" cy="115.3" r="3"/>
+<circle class="dg-dot-1" cx="424.4" cy="144.9" r="3"/>
+<circle class="dg-dot-1" cx="380.2" cy="141.3" r="3"/>
+<circle class="dg-dot-1" cx="347.8" cy="120.5" r="3"/>
+<circle class="dg-dot-1" cx="430" cy="134.9" r="3"/>
+<circle class="dg-dot-1" cx="377.2" cy="147.6" r="3"/>
+<circle class="dg-dot-1" cx="359.4" cy="163.5" r="3"/>
+<circle class="dg-dot-1" cx="371.8" cy="164.6" r="3"/>
+<circle class="dg-dot-1" cx="370.6" cy="186.1" r="3"/>
+<circle class="dg-dot-1" cx="396.5" cy="138.6" r="3"/>
+<circle class="dg-dot-1" cx="347.2" cy="207.2" r="3"/>
+<circle class="dg-dot-1" cx="384.7" cy="107.7" r="3"/>
+<circle class="dg-dot-1" cx="360.9" cy="154.1" r="3"/>
+<circle class="dg-dot-1" cx="366.3" cy="120.9" r="3"/>
+<circle class="dg-dot-1" cx="354.9" cy="111.2" r="3"/>
+<circle class="dg-dot-1" cx="375.1" cy="113" r="3"/>
+<circle class="dg-dot-1" cx="386.1" cy="146.8" r="3"/>
+<circle class="dg-dot-1" cx="336.5" cy="160.1" r="3"/>
+<circle class="dg-dot-1" cx="376.4" cy="120.7" r="3"/>
+<circle class="dg-dot-1" cx="393" cy="160.4" r="3"/>
+<circle class="dg-dot-1" cx="398.4" cy="111.2" r="3"/>
+<circle class="dg-dot-1" cx="380.1" cy="152.8" r="3"/>
+<circle class="dg-dot-1" cx="372.1" cy="116.3" r="3"/>
+<circle class="dg-dot-1" cx="402.7" cy="167.2" r="3"/>
+<circle class="dg-dot-1" cx="397.3" cy="154" r="3"/>
+<circle class="dg-dot-1" cx="360.4" cy="103.8" r="3"/>
+<circle class="dg-dot-2" cx="651.9" cy="178.1" r="3"/>
+<circle class="dg-dot-2" cx="627.6" cy="133.6" r="3"/>
+<circle class="dg-dot-2" cx="604" cy="122.3" r="3"/>
+<circle class="dg-dot-2" cx="646.9" cy="192.1" r="3"/>
+<circle class="dg-dot-2" cx="635.7" cy="137.1" r="3"/>
+<circle class="dg-dot-2" cx="641.5" cy="179.2" r="3"/>
+<circle class="dg-dot-2" cx="635.5" cy="165" r="3"/>
+<circle class="dg-dot-2" cx="643.7" cy="147" r="3"/>
+<circle class="dg-dot-2" cx="632.1" cy="160.2" r="3"/>
+<circle class="dg-dot-2" cx="605.6" cy="106.7" r="3"/>
+<circle class="dg-dot-2" cx="595.5" cy="103.5" r="3"/>
+<circle class="dg-dot-2" cx="641.8" cy="160.7" r="3"/>
+<circle class="dg-dot-2" cx="703.6" cy="212.8" r="3"/>
+<circle class="dg-dot-2" cx="695.4" cy="241.9" r="3"/>
+<circle class="dg-dot-2" cx="551.4" cy="53.3" r="3"/>
+<circle class="dg-dot-2" cx="645.9" cy="165.2" r="3"/>
+<circle class="dg-dot-2" cx="623.2" cy="171.8" r="3"/>
+<circle class="dg-dot-2" cx="604.4" cy="138.7" r="3"/>
+<circle class="dg-dot-2" cx="617.7" cy="117.6" r="3"/>
+<circle class="dg-dot-2" cx="626.7" cy="135.1" r="3"/>
+<circle class="dg-dot-2" cx="602.1" cy="126" r="3"/>
+<circle class="dg-dot-2" cx="628.7" cy="148.4" r="3"/>
+<circle class="dg-dot-2" cx="666.5" cy="194.5" r="3"/>
+<circle class="dg-dot-2" cx="687" cy="215.7" r="3"/>
+<circle class="dg-dot-2" cx="659.8" cy="186.4" r="3"/>
+<circle class="dg-dot-2" cx="679.1" cy="188.6" r="3"/>
+<circle class="dg-dot-2" cx="638.1" cy="139.2" r="3"/>
+<circle class="dg-dot-2" cx="604.2" cy="138.7" r="3"/>
+<circle class="dg-dot-2" cx="558.5" cy="55.9" r="3"/>
+<circle class="dg-dot-2" cx="602.2" cy="128.9" r="3"/>
+<circle class="dg-dot-2" cx="624" cy="104.1" r="3"/>
+<circle class="dg-dot-2" cx="568.3" cy="82.1" r="3"/>
+<circle class="dg-dot-2" cx="612" cy="118.4" r="3"/>
+<circle class="dg-dot-2" cx="566" cy="91.3" r="3"/>
+<circle class="dg-dot-2" cx="652.6" cy="138.6" r="3"/>
+<circle class="dg-dot-2" cx="677.4" cy="204.4" r="3"/>
+<circle class="dg-dot-2" cx="626.8" cy="143.6" r="3"/>
+<circle class="dg-dot-2" cx="579.8" cy="122.7" r="3"/>
+<circle class="dg-dot-2" cx="649.8" cy="159.1" r="3"/>
+<circle class="dg-dot-2" cx="620.3" cy="114.2" r="3"/>
+<text class="dg-n" x="145" y="282" text-anchor="middle">positive: ρ ≈ +0.83</text>
+<text class="dg-n" x="385" y="282" text-anchor="middle">none: ρ ≈ −0.10</text>
+<text class="dg-n" x="625" y="282" text-anchor="middle">negative: ρ ≈ −0.92</text>
+<text class="dg-s" x="380" y="316" text-anchor="middle">Correlation near +1: strong upward line. Near 0: no linear trend. Near −1: strong downward line.</text>
+</svg>
+</div>
+<figcaption>Each dot is one pair (x, y). Correlation measures how close the cloud is to a straight line, and in which direction.</figcaption>
+</figure>
+<!-- diagram:m-exp-correlation:end -->
+    <h3>Zero correlation does not mean independence</h3>
+    <p>Let \(X\) be uniform on \(\{-1, 0, 1\}\) and \(Y = X^2\). Then \(\mathbb{E}[X] = 0\) and \(\mathbb{E}[XY] = \mathbb{E}[X^3] = \frac{-1 + 0 + 1}{3} = 0\), so \(\operatorname{Cov}(X, Y) = 0\). Yet \(Y\) is completely determined by \(X\). Correlation only detects <em>linear</em> relationships.</p>
+    <h3>Correlation is not causation</h3>
+    <p>Ice cream sales and drowning deaths are correlated, but ice cream does not cause drowning; hot weather drives both. A third variable like this is a <strong>confounder</strong>. Data science work often needs causal answers ("did the new button raise sign-ups?"), which is why randomized experiments (A/B tests) and causal inference methods exist. See the <a href="../../../AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-evaluation.html#ab-testing">A/B testing section</a>.</p>
+  </section>
+
+  <section id="samples">
+    <h2>7. Computing Them From Data</h2>
+    <p>With data \(x_1, \ldots, x_n\) you compute <strong>sample</strong> versions. The sample mean is \(\bar x = \frac1n\sum_i x_i\). For the variance there are two conventions:</p>
+    <div class="equation">\[ s^2 = \frac{1}{n - 1}\sum_{i=1}^{n} (x_i - \bar x)^2 \qquad\text{and}\qquad \hat\sigma^2 = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar x)^2 \]</div>
+    <dl class="math-legend">
+      <div><dt>\(s^2\)</dt><dd>the sample variance with \(n - 1\) (Bessel's correction), which is unbiased for the population variance</dd></div>
+      <div><dt>\(\hat\sigma^2\)</dt><dd>the version that divides by \(n\); the hat marks an estimate</dd></div>
+      <div><dt>\(x_i\)</dt><dd>the \(i\)-th data point</dd></div>
+      <div><dt>\(\bar x\)</dt><dd>the sample mean</dd></div>
+      <div><dt>\(n\)</dt><dd>the number of data points</dd></div>
+      <div><dt>\(\sum_{i=1}^{n}\)</dt><dd>add over all \(n\) points</dd></div>
+    </dl>
+    <p><strong>Why \(n - 1\)?</strong> The deviations from the <em>sample</em> mean are a little smaller than from the true mean, because the sample mean is fitted to the data. Dividing by \(n - 1\) corrects this on average. The difference matters only for small \(n\).</p>
+    <p><strong>Worked.</strong> For the data \(2, 4, 4, 4, 5, 5, 7, 9\): the mean is \(40/8 = 5\). The squared deviations are \(9, 1, 1, 1, 0, 0, 4, 16\), summing to 32. Dividing by \(n\) gives 4, and by \(n - 1\) gives \(32/7 \approx 4.5714\). NumPy's <code>var</code> divides by \(n\) by default; <code>var(ddof=1)</code> divides by \(n - 1\). Pandas <code>Series.var</code> and <code>torch.var</code> divide by \(n - 1\) by default, so check the library before comparing numbers.</p>
+    <p>The <strong>standard error of the mean</strong> is \(s/\sqrt{n}\). It says how much the sample mean would vary if you repeated the sampling, and it is the basis of error bars.</p>
+  </section>
+
+    <section id="lln-clt">
+    <h2>8. Law of Large Numbers and Central Limit Theorem</h2>
+    <p>Two theorems explain why averages work in data science and machine learning. Let \(X_1, \ldots, X_n\) be independent draws from the same distribution with mean \(\mu\) and finite variance \(\sigma^2\), and let \(\bar X_n = \frac{1}{n}\sum_{i=1}^n X_i\) be their sample mean.</p>
+    <p>The <strong>Law of Large Numbers (LLN)</strong> says that as \(n\) grows, \(\bar X_n\) converges to the true mean \(\mu\). The <strong>Central Limit Theorem (CLT)</strong> goes further and gives the shape of the estimation error for large \(n\):</p>
+    <div class="math-block">\[ \frac{\bar X_n - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} \mathcal{N}(0, 1) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\bar X_n\)</dt><dd>the sample mean of \(n\) independent draws</dd></div>
+      <div><dt>\(\mu\)</dt><dd>the true population mean</dd></div>
+      <div><dt>\(\sigma / \sqrt{n}\)</dt><dd>the standard error of the mean, shrinking as the square root of sample size</dd></div>
+      <div><dt>\(\xrightarrow{d}\)</dt><dd>converges in distribution as \(n \to \infty\)</dd></div>
+      <div><dt>\(\mathcal{N}(0, 1)\)</dt><dd>the standard normal distribution with mean 0 and variance 1</dd></div>
+    </dl>
+    <p>Notice the remarkable fact: the parent distribution of \(X_i\) does <em>not</em> need to be Gaussian. Even if \(X_i\) is skewed (exponential) or binary (Bernoulli), the distribution of the average \(\bar X_n\) becomes bell-shaped as \(n\) increases, and its width shrinks like \(1/\sqrt{n}\).</p>
+    <!-- diagram:m-exp-clt:start -->
+<figure class="diagram" id="fig-m-exp-clt">
+<div class="dg-scroll">
+<svg viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="dg-m-exp-clt-t dg-m-exp-clt-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-m-exp-clt-t">Central Limit Theorem: sample means of Exponential(1) become bell-shaped</title>
+<desc id="dg-m-exp-clt-d">Three panels showing the distribution of the sample mean of Exponential(1) draws for n = 1, n = 4 and n = 30. At n = 1 the curve is strongly right-skewed. At n = 4 it is mildly skewed. At n = 30 it is a narrow bell curve centred at 1.</desc>
+<defs>
+<marker id="dg-m-exp-clt-h0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-0" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-clt-h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-1" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-clt-h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-2" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-exp-clt-h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-3" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<line class="dg-grid" x1="35" y1="251" x2="35" y2="36"/>
+<line class="dg-grid" x1="87.5" y1="251" x2="87.5" y2="36"/>
+<line class="dg-grid" x1="140" y1="251" x2="140" y2="36"/>
+<line class="dg-grid" x1="192.5" y1="251" x2="192.5" y2="36"/>
+<line class="dg-grid" x1="245" y1="251" x2="245" y2="36"/>
+<line class="dg-grid" x1="35" y1="251" x2="245" y2="251"/>
+<line class="dg-grid" x1="35" y1="64" x2="245" y2="64"/>
+<line class="dg-axis" x1="35" y1="251" x2="245" y2="251"/>
+<line class="dg-axis" x1="35" y1="251" x2="35" y2="36"/>
+<line class="dg-grid" x1="280" y1="251" x2="280" y2="36"/>
+<line class="dg-grid" x1="350" y1="251" x2="350" y2="36"/>
+<line class="dg-grid" x1="420" y1="251" x2="420" y2="36"/>
+<line class="dg-grid" x1="490" y1="251" x2="490" y2="36"/>
+<line class="dg-grid" x1="280" y1="251" x2="490" y2="251"/>
+<line class="dg-grid" x1="280" y1="64" x2="490" y2="64"/>
+<line class="dg-axis" x1="280" y1="251" x2="490" y2="251"/>
+<line class="dg-axis" x1="280" y1="251" x2="280" y2="36"/>
+<line class="dg-grid" x1="630" y1="251" x2="630" y2="36"/>
+<line class="dg-grid" x1="525" y1="251" x2="735" y2="251"/>
+<line class="dg-grid" x1="525" y1="165" x2="735" y2="165"/>
+<line class="dg-grid" x1="525" y1="79" x2="735" y2="79"/>
+<line class="dg-axis" x1="525" y1="251" x2="735" y2="251"/>
+<line class="dg-v0" x1="87.5" y1="251" x2="87.5" y2="46.8" stroke-dasharray="5 4"/>
+<line class="dg-v0" x1="350" y1="251" x2="350" y2="46.8" stroke-dasharray="5 4"/>
+<line class="dg-v0" x1="630" y1="251" x2="630" y2="46.8" stroke-dasharray="5 4"/>
+<polyline class="dg-plot" points="35,64 37.6,73.2 40.2,81.8 42.9,90.1 45.5,97.9 48.1,105.4 50.8,112.5 53.4,119.3 56,125.7 58.6,131.8 61.2,137.6 63.9,143.1 66.5,148.4 69.1,153.4 71.8,158.2 74.4,162.7 77,167 79.6,171.1 82.2,175 84.9,178.7 87.5,182.2 90.1,185.6 92.8,188.8 95.4,191.8 98,194.7 100.6,197.4 103.2,200 105.9,202.5 108.5,204.9 111.1,207.1 113.8,209.3 116.4,211.3 119,213.3 121.6,215.1 124.2,216.8 126.9,218.5 129.5,220.1 132.1,221.6 134.8,223 137.4,224.4 140,225.7 142.6,226.9 145.2,228.1 147.9,229.2 150.5,230.3 153.1,231.3 155.8,232.3 158.4,233.2 161,234 163.6,234.9 166.2,235.7 168.9,236.4 171.5,237.1 174.1,237.8 176.8,238.4 179.4,239 182,239.6 184.6,240.2 187.2,240.7 189.9,241.2 192.5,241.7 195.1,242.1 197.8,242.6 200.4,243 203,243.4 205.6,243.8 208.2,244.1 210.9,244.4 213.5,244.8 216.1,245.1 218.8,245.4 221.4,245.6 224,245.9 226.6,246.1 229.2,246.4 231.9,246.6 234.5,246.8 237.1,247 239.8,247.2 242.4,247.4 245,247.6"/>
+<polyline class="dg-plot" points="280,251 282.6,250.6 285.2,248.5 287.9,243.8 290.5,236.2 293.1,226.2 295.8,214.1 298.4,200.5 301,186.1 303.6,171.5 306.2,157.1 308.9,143.5 311.5,130.8 314.1,119.5 316.8,109.7 319.4,101.4 322,94.7 324.6,89.6 327.2,86.1 329.9,84.1 332.5,83.5 335.1,84.1 337.8,85.8 340.4,88.5 343,92.1 345.6,96.4 348.2,101.3 350.9,106.7 353.5,112.5 356.1,118.6 358.8,124.8 361.4,131.2 364,137.6 366.6,143.9 369.2,150.2 371.9,156.4 374.5,162.4 377.1,168.2 379.8,173.8 382.4,179.1 385,184.3 387.6,189.1 390.2,193.8 392.9,198.1 395.5,202.3 398.1,206.1 400.8,209.7 403.4,213.1 406,216.3 408.6,219.2 411.2,221.9 413.9,224.4 416.5,226.8 419.1,228.9 421.8,230.9 424.4,232.7 427,234.4 429.6,235.9 432.2,237.3 434.9,238.6 437.5,239.8 440.1,240.9 442.8,241.8 445.4,242.7 448,243.5 450.6,244.3 453.2,244.9 455.9,245.5 458.5,246.1 461.1,246.6 463.8,247 466.4,247.4 469,247.8 471.6,248.1 474.2,248.4 476.9,248.7 479.5,248.9 482.1,249.1 484.8,249.3 487.4,249.5 490,249.7"/>
+<polyline class="dg-plot" points="525,251 527.6,251 530.2,251 532.9,251 535.5,251 538.1,251 540.8,251 543.4,251 546,251 548.6,251 551.2,251 553.9,250.9 556.5,250.8 559.1,250.7 561.8,250.4 564.4,249.9 567,249 569.6,247.8 572.2,246 574.9,243.3 577.5,239.8 580.1,235 582.8,229 585.4,221.5 588,212.6 590.6,202.1 593.2,190.3 595.9,177.2 598.5,163.2 601.1,148.7 603.8,134 606.4,119.6 609,106 611.6,93.5 614.2,82.6 616.9,73.7 619.5,67 622.1,62.5 624.8,60.5 627.4,60.9 630,63.6 632.6,68.4 635.2,75 637.9,83.2 640.5,92.6 643.1,103 645.8,114 648.4,125.4 651,136.9 653.6,148.2 656.2,159.1 658.9,169.6 661.5,179.4 664.1,188.5 666.8,196.8 669.4,204.4 672,211.2 674.6,217.2 677.2,222.5 679.9,227.1 682.5,231.1 685.1,234.5 687.8,237.4 690.4,239.9 693,242 695.6,243.7 698.2,245.1 700.9,246.3 703.5,247.2 706.1,248 708.8,248.6 711.4,249.1 714,249.5 716.6,249.9 719.2,250.1 721.9,250.3 724.5,250.5 727.1,250.6 729.8,250.7 732.4,250.8 735,250.8"/>
+<text class="dg-n" x="140" y="282" text-anchor="middle">n = 1 (parent Exp(1))</text>
+<text class="dg-n" x="385" y="282" text-anchor="middle">n = 4 (mean of 4)</text>
+<text class="dg-n" x="630" y="282" text-anchor="middle">n = 30 (narrow bell)</text>
+<text class="dg-s" x="380" y="316" text-anchor="middle">Dashed line marks the true mean μ = 1. As n grows, the average loses its skew and shrinks as 1/√n.</text>
+</svg>
+</div>
+<figcaption>Even for a strongly skewed Exponential(1) parent, the distribution of the sample mean turns into a narrow bell curve as n grows.</figcaption>
+</figure>
+<!-- diagram:m-exp-clt:end -->
+    <p><strong>Worked.</strong> Suppose a model has true pass rate \(\mu = 0.70\) on a benchmark (a Bernoulli variable with \(\sigma = \sqrt{0.7 \times 0.3} \approx 0.458\)). On \(n = 400\) questions, the standard error is \(0.458 / \sqrt{400} = 0.0229\), so a 95% interval is roughly \(\pm 1.96 \times 0.0229 \approx \pm 4.5\%\). To cut that error bar in half (\(\pm 2.25\%\)), you need \(4\times\) as many questions (\(n = 1600\)).</p>
+    <p><strong>When CLT fails:</strong> if the parent has infinite variance (such as a Cauchy distribution) or if samples are strongly correlated (such as time-series steps or repeated prompts on the same benchmark question), the \(1/\sqrt{n}\) formula understates the true uncertainty.</p>
+  </section>
+
+  <section id="monte-carlo">
+    <h2>9. Sampling, Monte Carlo Estimation and Importance Sampling</h2>
+    <p>In high dimensions, exact sums and integrals over all outcomes are impossible. <strong>Monte Carlo estimation</strong> replaces an exact expectation with an average over \(N\) random samples \(x_1, \ldots, x_N \sim p\):</p>
+    <div class="math-block">\[ \mathbb{E}_{p}[f(X)] \approx \hat I_N = \frac{1}{N} \sum_{i=1}^{N} f(x_i), \qquad \operatorname{Var}(\hat I_N) = \frac{\operatorname{Var}_p(f(X))}{N} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\hat I_N\)</dt><dd>the Monte Carlo estimate from \(N\) independent samples</dd></div>
+      <div><dt>\(f(x_i)\)</dt><dd>the function evaluated at sample \(x_i\) (for example, a loss or reward)</dd></div>
+      <div><dt>\(\operatorname{Var}_p(f(X))\)</dt><dd>the variance of a single draw; smaller variance means fewer samples needed</dd></div>
+    </dl>
+    <p>What if we want an expectation under a target distribution \(p\), but our samples came from a different proposal distribution \(q\) (for example, rollouts generated by an older policy)? <strong>Importance sampling</strong> reweights each draw by the likelihood ratio \(w(x) = p(x)/q(x)\):</p>
+    <div class="math-block">\[ \mathbb{E}_{p}[f(X)] = \mathbb{E}_{q}\!\left[f(X)\frac{p(X)}{q(X)}\right] \approx \frac{1}{N}\sum_{i=1}^{N} f(x_i)\frac{p(x_i)}{q(x_i)} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(p(x)\)</dt><dd>the target distribution we want to evaluate under</dd></div>
+      <div><dt>\(q(x)\)</dt><dd>the proposal (sampling) distribution that actually produced \(x_1, \ldots, x_N\)</dd></div>
+      <div><dt>\(p(x_i)/q(x_i)\)</dt><dd>the importance weight; requires \(q(x) &gt; 0\) whenever \(p(x)f(x) \neq 0\)</dd></div>
+    </dl>
+    <p>When \(p\) and \(q\) drift far apart, a few weights explode and dominate the sum. You can measure this with the <strong>effective sample size</strong> \(\mathrm{ESS} = (\sum w_i)^2 / \sum w_i^2\); if \(\mathrm{ESS} \ll N\), the estimate is noisy.</p>
+    <h3>Group-relative variance reduction in RLVR and GRPO (2025-2026) <span class="chip chip-trend">trending</span></h3>
+    <p>Reinforcement learning with verifiable rewards (RLVR), popularized by DeepSeek-R1 and GRPO (2025) and refined by DAPO, Dr. GRPO and MaskGRPO (2025-2026), trains reasoning models by sampling a group of \(G\) completions for the same prompt from \(\pi_{\text{old}}\) and scoring them with a verifier reward \(r_i\). Instead of training a separate value network, GRPO uses the group's own empirical mean as a variance-reducing baseline and reweights gradient updates by the importance ratio \(\rho_i = \pi_\theta / \pi_{\text{old}}\):</p>
+    <div class="math-block">\[ \hat A_i = \frac{r_i - \bar r}{\operatorname{std}(r) + \varepsilon} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\hat A_i\)</dt><dd>the group-relative advantage for completion \(i\)</dd></div>
+      <div><dt>\(r_i\)</dt><dd>the verifier reward for completion \(i\) in a group of \(G\) rollouts</dd></div>
+      <div><dt>\(\bar r\)</dt><dd>the sample mean reward of the group, acting as a control-variate baseline</dd></div>
+      <div><dt>\(\operatorname{std}(r) + \varepsilon\)</dt><dd>the group standard deviation plus a tiny constant \(\varepsilon\) to avoid division by zero</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> Suppose \(G = 4\) rollouts for a math prompt get verifier rewards \((1, 0, 1, 0)\). Then \(\bar r = 0.5\) and \(\operatorname{std}(r) = 0.5\), so the two correct rollouts get advantage \(+1\) and the two wrong ones get \(-1\). Subtracting \(\bar r\) keeps the policy gradient unbiased while slashing Monte Carlo variance. <strong>Limitation:</strong> if all \(G\) rollouts succeed or all fail, \(\operatorname{std}(r) = 0\) and the group yields zero gradient, which is why 2025-2026 variants such as DAPO filter all-zero/all-one groups dynamically and clip importance ratios when \(\pi_\theta\) moves away from \(\pi_{\text{old}}\).</p>
+    <p><strong>Try it:</strong> watch the Law of Large Numbers and Central Limit Theorem happen live in the <a href="../../../Interactive Labs/distribution-explorer.html">Distribution Explorer &amp; Sampling Lab</a>.</p>
+  </section>
+
+  <section id="ml">
+    <h2>10. Where This Shows Up in ML</h2>
+    <ul>
+      <li><strong>Losses are expectations.</strong> Training minimizes \(\mathbb{E}[\ell]\), estimated by a minibatch average. Larger batches give a less noisy estimate, with noise shrinking like \(1/\sqrt{B}\) for batch size \(B\).</li>
+      <li><strong>Normalization.</strong> Batch normalization, layer normalization and RMSNorm rescale activations using means and (root) mean squares. See <a href="../../../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-transformers.html">transformers</a>.</li>
+      <li><strong>Standardization</strong> of features, \((x - \mu)/\sigma\), puts inputs on a common scale.</li>
+      <li><strong>PCA</strong> diagonalizes the covariance matrix; see <a href="../Linear-Algebra/math-pca.html">PCA from scratch</a>.</li>
+      <li><strong>Dropout.</strong> With keep probability \(q\), inverted dropout multiplies kept activations by \(1/q\), which keeps the expectation unchanged.</li>
+      <li><strong>Variance of gradient estimates.</strong> Score-function estimators have high variance and use baselines to reduce it; see the <a href="../Calculus/math-integrals-expectations.html#grad-of-expectation">integrals page</a>.</li>
+      <li><strong>Cosine similarity</strong> of centred vectors is a correlation; see <a href="../Linear-Algebra/math-vectors-norms-dot-product.html">vectors and norms</a>.</li>
+    </ul>
+    <h3>Error bars on LLM evals <span class="chip chip-trend">trending</span></h3>
+    <p>An eval score is a sample mean. If \(n\) questions are each right (1) or wrong (0) with accuracy \(\hat p\), each question is Bernoulli, so the variance of one question is \(\hat p(1 - \hat p)\) and the standard error of the score is</p>
+    <div class="equation">\[ \operatorname{SE} = \sqrt{\frac{\hat p\,(1 - \hat p)}{n}} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\operatorname{SE}\)</dt><dd>the standard error: the standard deviation of the measured accuracy across repeated evals</dd></div>
+      <div><dt>\(\hat p\)</dt><dd>the measured accuracy, a fraction between 0 and 1</dd></div>
+      <div><dt>\(n\)</dt><dd>the number of eval questions</dd></div>
+      <div><dt>\(\hat p(1 - \hat p)\)</dt><dd>the Bernoulli variance of one question</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> A model scores 80% on 1,000 questions. \(\operatorname{SE} = \sqrt{0.8 \times 0.2/1000} = \sqrt{0.00016} = 0.01265\). The usual 95% interval \(\hat p \pm 1.96\,\operatorname{SE}\) is \(0.8 \pm 0.0248\), about 77.5% to 82.5%. With only 100 questions the standard error is \(0.04\), and the interval is about 72% to 88%. So a 2-point gap between two models on a 100-question eval means very little. Miller's "Adding Error Bars to Evals" (Anthropic, November 2024) recommends reporting these intervals, using paired comparisons when two models answer the same questions, and gives the clustered version for questions that come in groups. Paired tests are covered in the <a href="../../../interview-guide/ai-engineer/evaluation.html#noise">evaluation interview page</a>.</p>
+    <h3>Calibration: do probabilities mean what they say? <span class="chip chip-trend">trending</span></h3>
+    <p>A classifier is <strong>calibrated</strong> if, among the cases where it says 80%, about 80% are correct. Calibration is a statement about conditional probabilities: \(P(Y = 1 \mid \hat p = 0.8) = 0.8\). The <strong>expected calibration error</strong> (ECE) groups predictions into \(M\) bins and averages the gap between confidence and accuracy:</p>
+    <div class="equation">\[ \operatorname{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{n}\,\big|\operatorname{acc}(B_m) - \operatorname{conf}(B_m)\big| \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\operatorname{ECE}\)</dt><dd>the expected calibration error; 0 means perfectly calibrated on these bins</dd></div>
+      <div><dt>\(B_m\)</dt><dd>the \(m\)-th bin: the predictions whose confidence falls in that range</dd></div>
+      <div><dt>\(M\)</dt><dd>the number of bins</dd></div>
+      <div><dt>\(|B_m|\)</dt><dd>the number of predictions in bin \(m\)</dd></div>
+      <div><dt>\(n\)</dt><dd>the total number of predictions</dd></div>
+      <div><dt>\(\operatorname{acc}(B_m)\)</dt><dd>the fraction correct in bin \(m\)</dd></div>
+      <div><dt>\(\operatorname{conf}(B_m)\)</dt><dd>the average predicted confidence in bin \(m\)</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> Two bins, each with 50 of 100 predictions. Bin 1 has confidence 0.6 and accuracy 0.5; bin 2 has confidence 0.9 and accuracy 0.8. Then \(\operatorname{ECE} = 0.5 \times 0.1 + 0.5 \times 0.1 = 0.1\). The model is overconfident by 10 points in both bins.</p>
+    <p>For LLMs, calibration matters when a model's stated confidence decides whether to answer, abstain or call a tool. Modern reasoning and chat models are often trained to express confidence in words ("I am 70% sure"), called <em>verbalized</em> confidence, and aligning those words with actual correctness is an active research topic in 2026; for example SAGE (Findings of EMNLP 2026) trains verbal confidence against answer-conditioned uncertainty targets. Temperature scaling, dividing logits by a single learned \(T\) on held-out data, is the classic fix for overconfident softmax outputs; see <a href="../../../interview-guide/ai-engineer/classic-ml.html#threshold">thresholds and calibration</a>.</p>
+    <h3>Conformal prediction: sets with a coverage guarantee <span class="chip chip-trend">trending</span></h3>
+    <p><strong>Conformal prediction</strong> turns any model's scores into a <em>set</em> of answers that contains the true answer with a chosen probability, such as 90%, without assuming the model is calibrated. For classification:</p>
+    <ol>
+      <li>Keep a <strong>calibration set</strong> of \(n\) labelled examples the model did not train on.</li>
+      <li>For each one, compute a score \(s_i = 1 - \hat p(y_i)\), where \(\hat p(y_i)\) is the probability the model gave to the true label. A large score means the model was wrong-footed.</li>
+      <li>Sort the scores and take \(\hat q\), the \(\lceil (n + 1)(1 - \alpha)\rceil\)-th smallest one, where \(1 - \alpha\) is the desired coverage.</li>
+      <li>For a new input, output every label \(y\) with \(1 - \hat p(y) \le \hat q\).</li>
+    </ol>
+    <div class="equation">\[ P\big(Y_{\text{test}} \in C(X_{\text{test}})\big) \ge 1 - \alpha \]</div>
+    <dl class="math-legend">
+      <div><dt>\(C(X_{\text{test}})\)</dt><dd>the prediction set for a new input</dd></div>
+      <div><dt>\(Y_{\text{test}}\)</dt><dd>the true label of that input</dd></div>
+      <div><dt>\(1 - \alpha\)</dt><dd>the target coverage, for example 0.9</dd></div>
+      <div><dt>\(P(\cdot)\)</dt><dd>probability over the random calibration set and test point, which must be exchangeable (for example i.i.d.)</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> With \(n = 9\) calibration scores and \(\alpha = 0.2\), \(\lceil 10 \times 0.8 \rceil = 8\), so \(\hat q\) is the 8th smallest score. If the scores are \(0.05, 0.1, 0.12, 0.2, 0.25, 0.3, 0.35, 0.5, 0.7\), then \(\hat q = 0.5\), and a new input keeps every label with \(\hat p(y) \ge 0.5\). If the model gives labels probabilities 0.6, 0.3 and 0.1, the set has one label. If it gives 0.55, 0.45 and 0.0, the set still has one label, because \(0.45 \lt 0.5\). If it gives 0.5, 0.5 and 0, both of the first two labels are kept.</p>
+    <p>For LLMs behind an API, the logits may be hidden. "API Is Enough" (Su et al., Findings of EMNLP 2024) builds conformal sets for API-only LLMs from sampling frequency and semantic similarity instead of logits, and still targets a user-chosen coverage. The guarantee needs the calibration and test data to come from the same distribution; it breaks under distribution shift.</p>
+    <p><strong>Try it:</strong> the <a href="../../../Interactive Labs/distribution-explorer.html">Distribution Explorer lab</a> shows the mean and standard deviation of each distribution as you change its parameters.</p>
+  </section>
+
+  <section id="code">
+    <h2>11. In Code</h2>
+    <pre><code class="language-python">import numpy as np
+
+d = np.arange(1, 7)
+print(d.mean(), (d**2).mean(), (d**2).mean() - d.mean()**2)   # 3.5 15.166666666666666 2.916666666666666
+
+x1 = np.repeat(d, 6); S = (d[:, None] + d[None, :]).ravel()     # all 36 outcomes of two dice
+print(S.mean(), S.var())                                       # 7.0 5.833333333333333
+cov = (x1 * S).mean() - x1.mean() * S.mean()
+print(cov, cov / (x1.std() * S.std()))                         # 2.916666666666666 0.7071067811865475
+
+x = np.array([2., 4, 4, 4, 5, 5, 7, 9])
+print(x.var(), x.var(ddof=1))                                  # 4.0 4.571428571428571
+
+X = np.array([-1., 0, 1]); Y = X**2                             # uncorrelated but dependent
+print(np.corrcoef(X, Y)[0, 1])                                 # 0.0
+
+p, n = 0.8, 1000                                               # eval error bar
+se = np.sqrt(p * (1 - p) / n); print(se, p - 1.96*se, p + 1.96*se)
+# 0.012649110640673518 0.77520774314428 0.8247922568557201
+
+scores = np.array([0.05, 0.1, 0.12, 0.2, 0.25, 0.3, 0.35, 0.5, 0.7])   # conformal quantile
+n, alpha = len(scores), 0.2
+k = int(np.ceil((n + 1) * (1 - alpha))); print(k, np.sort(scores)[k - 1])   # 8 0.5</code></pre>
+    <p>Outputs were produced by running this code (NumPy 2, Python 3.13).</p>
+  </section>
+
+  <section id="mistakes">
+    <h2>12. Common Mistakes</h2>
+    <ul>
+      <li><strong>Assuming \(\mathbb{E}[g(X)] = g(\mathbb{E}[X])\).</strong> Only true for linear \(g\). For the die, \(\mathbb{E}[X^2] = 15.1667\) but \((\mathbb{E}[X])^2 = 12.25\).</li>
+      <li><strong>Forgetting to square the constant in the variance.</strong> \(\operatorname{Var}(2X) = 4\operatorname{Var}(X)\), not \(2\operatorname{Var}(X)\).</li>
+      <li><strong>Adding standard deviations.</strong> For independent variables, <em>variances</em> add; standard deviations do not.</li>
+      <li><strong>Adding variances of dependent variables without the covariance term.</strong></li>
+      <li><strong>Reading zero correlation as independence.</strong> \(Y = X^2\) is a counterexample.</li>
+      <li><strong>Reading correlation as causation.</strong> Look for confounders, or run an experiment.</li>
+      <li><strong>Mixing \(n\) and \(n - 1\)</strong> when comparing variances from different libraries.</li>
+      <li><strong>Comparing eval scores without error bars.</strong> On small evals, differences of a few points are often noise.</li>
+      <li><strong>Treating a high softmax probability as calibrated confidence.</strong> Softmax outputs can be overconfident.</li>
+    </ul>
+  </section>
+
+  <section id="practice">
+    <h2>13. Practice Problems</h2>
+    <h3>Problem 1: expectation</h3>
+    <p>A game pays 10 with probability 0.1, 2 with probability 0.3 and 0 otherwise. What is the expected payout?</p>
+    <details><summary>Solution</summary><p>\(10 \times 0.1 + 2 \times 0.3 + 0 \times 0.6 = 1 + 0.6 = 1.6\).</p></details>
+    <h3>Problem 2: variance by the shortcut</h3>
+    <p>\(X\) is 0, 1 or 2 with probabilities 0.2, 0.5 and 0.3. Find the mean and variance.</p>
+    <details><summary>Solution</summary><p>\(\mathbb{E}[X] = 0.5 + 0.6 = 1.1\). \(\mathbb{E}[X^2] = 0.5 + 4 \times 0.3 = 1.7\). Variance \(1.7 - 1.21 = 0.49\).</p></details>
+    <h3>Problem 3: linearity</h3>
+    <p>\(\mathbb{E}[X] = 3\) and \(\mathbb{E}[Y] = -1\). Find \(\mathbb{E}[2X - 3Y + 4]\).</p>
+    <details><summary>Solution</summary><p>\(6 + 3 + 4 = 13\).</p></details>
+    <h3>Problem 4: scaling</h3>
+    <p>\(\operatorname{Var}(X) = 5\). Find \(\operatorname{Var}(-3X + 7)\) and the standard deviation of \(-3X + 7\).</p>
+    <details><summary>Solution</summary><p>\(9 \times 5 = 45\). Standard deviation \(\sqrt{45} = 6.7082\).</p></details>
+    <h3>Problem 5: sum of independent variables</h3>
+    <p>\(X\) and \(Y\) are independent with variances 4 and 9. Find the variance and standard deviation of \(X + Y\) and of \(X - Y\).</p>
+    <details><summary>Solution</summary><p>Both have variance \(4 + 9 = 13\), because \(\operatorname{Var}(-Y) = \operatorname{Var}(Y)\). The standard deviation is \(\sqrt{13} = 3.6056\).</p></details>
+    <h3>Problem 6: covariance from a joint table</h3>
+    <p>\(X\) and \(Y\) are each 0 or 1, with \(P(0,0) = 0.5\), \(P(0,1) = 0.1\), \(P(1,0) = 0.25\), \(P(1,1) = 0.15\) (the survey table of the <a href="math-probability-basics.html#joint">basics page</a>). Find \(\operatorname{Cov}(X, Y)\).</p>
+    <details><summary>Solution</summary><p>\(\mathbb{E}[X] = 0.4\), \(\mathbb{E}[Y] = 0.25\), and \(\mathbb{E}[XY] = 0.15\) because \(XY = 1\) only at \((1, 1)\). So \(\operatorname{Cov} = 0.15 - 0.4 \times 0.25 = 0.05\). Positive: paid users upgrade more.</p></details>
+    <h3>Problem 7: correlation</h3>
+    <p>For problem 6, find the correlation.</p>
+    <details><summary>Solution</summary><p>\(\sigma_X = \sqrt{0.4 \times 0.6} = 0.4899\) and \(\sigma_Y = \sqrt{0.25 \times 0.75} = 0.4330\). So \(\rho = 0.05/(0.4899 \times 0.4330) = 0.2357\).</p></details>
+    <h3>Problem 8: sample variance</h3>
+    <p>For data \(1, 2, 3, 4, 5\), compute the variance dividing by \(n\) and by \(n - 1\).</p>
+    <details><summary>Solution</summary><p>Mean 3. Squared deviations \(4, 1, 0, 1, 4\), sum 10. Divide by 5: 2. Divide by 4: 2.5.</p></details>
+    <h3>Problem 9: error bar</h3>
+    <p>A model scores 70% on 500 eval questions. Give the standard error and an approximate 95% interval.</p>
+    <details><summary>Solution</summary><p>\(\operatorname{SE} = \sqrt{0.7 \times 0.3/500} = \sqrt{0.00042} = 0.02049\). \(1.96 \times 0.02049 = 0.0402\), so about 66.0% to 74.0%.</p></details>
+    <h3>Problem 10: how many questions?</h3>
+    <p>With accuracy near 50%, how many eval questions are needed for a standard error of 1 percentage point?</p>
+    <details><summary>Solution</summary><p>\(\sqrt{0.25/n} = 0.01\) gives \(0.25/n = 0.0001\), so \(n = 2500\).</p></details>
+    <h3>Problem 11: ECE</h3>
+    <p>One bin holds all 200 predictions, with average confidence 0.95 and accuracy 0.85. What is the ECE? Is the model over- or underconfident?</p>
+    <details><summary>Solution</summary><p>\(\operatorname{ECE} = |0.85 - 0.95| = 0.10\). Confidence is higher than accuracy, so the model is overconfident.</p></details>
+  </section>
+
+  <section id="cheat-sheet">
+    <h2>14. Cheat Sheet</h2>
+    <table>
+      <thead><tr><th>Idea</th><th>Formula or fact</th></tr></thead>
+      <tbody>
+        <tr><td>Expectation</td><td>\(\mathbb{E}[X] = \sum_x x\,p(x)\); linear always</td></tr>
+        <tr><td>Indicator</td><td>\(\mathbb{E}[\mathbf{1}_A] = P(A)\)</td></tr>
+        <tr><td>Variance</td><td>\(\mathbb{E}[(X-\mu)^2] = \mathbb{E}[X^2] - \mu^2\); \(\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)\)</td></tr>
+        <tr><td>Variance of a sum</td><td>\(\operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y)\)</td></tr>
+        <tr><td>Mean of \(n\) i.i.d. samples</td><td>standard deviation \(\sigma/\sqrt n\)</td></tr>
+        <tr><td>Covariance</td><td>\(\mathbb{E}[XY] - \mu_X\mu_Y\); matrix \(\Sigma\) has variances on the diagonal</td></tr>
+        <tr><td>Correlation</td><td>\(\rho = \operatorname{Cov}(X, Y)/(\sigma_X\sigma_Y) \in [-1, 1]\)</td></tr>
+        <tr><td>Sample variance</td><td>\(n - 1\) for an unbiased estimate; \(n\) is NumPy's default</td></tr>
+        <tr><td>Eval standard error</td><td>\(\sqrt{\hat p(1-\hat p)/n}\); 95% interval \(\hat p \pm 1.96\,\operatorname{SE}\)</td></tr>
+        <tr><td>ECE</td><td>bin-weighted average gap between confidence and accuracy</td></tr>
+        <tr><td>Conformal sets</td><td>quantile \(\lceil(n+1)(1-\alpha)\rceil\) of calibration scores; coverage \(\ge 1 - \alpha\)</td></tr>
+      </tbody>
+    </table>
+    <p>Symbols in the table: \(\mu\) is a mean, \(\sigma\) a standard deviation, \(\mathbf{1}_A\) an indicator, \(\hat p\) a measured accuracy, \(n\) a sample size and \(\alpha\) one minus the target coverage.</p>
+    <p class="refer-link"><small>Sources: <a href="https://mml-book.github.io/" rel="noopener noreferrer">Deisenroth, Faisal and Ong, Mathematics for Machine Learning (2020), chapter 6</a> &middot; <a href="https://www.deeplearningbook.org/contents/prob.html" rel="noopener noreferrer">Goodfellow, Bengio and Courville, Deep Learning, chapter 3</a> &middot; <a href="https://arxiv.org/abs/2411.00640" rel="noopener noreferrer">Miller, Adding Error Bars to Evals (2024)</a> &middot; <a href="https://aclanthology.org/2026.findings-emnlp.1214/" rel="noopener noreferrer">Shi, Zhang and Ye, SAGE: Answer-Conditioned Uncertainty Targets for Verbal Confidence Alignment (Findings of EMNLP 2026)</a> &middot; <a href="https://aclanthology.org/2024.findings-emnlp.54/" rel="noopener noreferrer">Su et al., API Is Enough: Conformal Prediction for Large Language Models Without Logit-Access (Findings of EMNLP 2024)</a></small></p>
+  </section>
+
+
+
+  <!-- prev-next:start -->
+  <nav class="prev-next" aria-label="Reading order">
+    <a class="prev-next-prev" href="math-distributions.html" rel="prev"><span class="prev-next-label">&larr; Previous</span><span class="prev-next-title">Probability Distributions</span></a>
+    <p class="prev-next-step">Page 25 of 25 in the suggested reading order</p>
+  </nav>
+  <!-- prev-next:end -->
+
+  <nav class="page-footer-nav">
+    <p>Related: <a href="math-probability-basics.html">Probability Basics</a> &middot; <a href="math-distributions.html">Probability Distributions</a> &middot; <a href="../Calculus/math-integrals-expectations.html">Integrals and Expectations</a> &middot; <a href="../Linear-Algebra/math-pca.html">PCA from Scratch</a> &middot; <a href="../../../Interactive Labs/distribution-explorer.html">Distribution Explorer lab</a> &middot; <a href="../../../interview-guide/ai-engineer/evaluation.html#noise">Error Bars in Evaluation</a></p>
+    <p><a href="../math-for-ml-learn.html">Back to Math for ML &amp; DL Learn</a></p>
+  </nav>
+</main>
+
+<footer>
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <a class="topbar-brand" href="../../../index.html"><img src="../../../assets/logo.svg" alt="" width="30" height="30"><span>Engineering<b>KB</b></span></a>
+      <p>Free, beginner-friendly guides to AI, systems, and infrastructure, with worked examples and interactive labs. Maintained by <a href="https://github.com/saqlain2204" rel="noopener noreferrer">@saqlain2204</a>.</p>
+    </div>
+    <ul class="site-footer-links">
+      <li><a href="../../../AI Engineer/ai-engineering.html">AI Engineering</a></li>
+      <li><a href="../../../CS-Fundamentals/cs-fundamentals.html">CS Fundamentals</a></li>
+      <li><a href="../../../Docker-Kubernetes/docker-kubernetes.html">Docker &amp; K8s</a></li>
+      <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
+      <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
+      <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
+      <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
+      <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
+      <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contribute</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/search.js" defer></script>
+</body>
+</html>

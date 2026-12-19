@@ -113,6 +113,9 @@ TRACKS = {
         "Calculus/math-backpropagation-by-hand.html",
         "Calculus/math-automatic-differentiation.html",
         "Calculus/math-integrals-expectations.html",
+        "Probability/math-probability-basics.html",
+        "Probability/math-distributions.html",
+        "Probability/math-expectation-covariance.html",
     ]),
     "interview-guide/ai-engineer": ("index.html", [
         "classic-ml.html",

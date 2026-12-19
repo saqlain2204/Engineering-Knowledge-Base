@@ -87,6 +87,9 @@
       <li><a href="Calculus/math-backpropagation-by-hand.html">Backpropagation by Hand</a>: a two-layer network, every forward and backward number worked</li>
       <li><a href="Calculus/math-automatic-differentiation.html">Automatic Differentiation</a>: forward and reverse mode, the engine behind <code>backward()</code></li>
       <li><a href="Calculus/math-integrals-expectations.html">Integrals &amp; Expectations</a>: areas, expectations, Monte Carlo and importance sampling</li>
+      <li><a href="Probability/math-probability-basics.html">Probability Basics</a>: sample spaces, axioms, conditional probability, Bayes' theorem, independence, random variables and speculative decoding</li>
+      <li><a href="Probability/math-distributions.html">Probability Distributions</a>: PMF, PDF, CDF, Bernoulli, binomial, categorical, Poisson, uniform, Gaussian, exponential, multivariate Gaussian and exponential family</li>
+      <li><a href="Probability/math-expectation-covariance.html">Expectation, Variance, Covariance, LLN &amp; CLT</a>: moments, covariance matrices, Law of Large Numbers, Central Limit Theorem, Monte Carlo, importance sampling and GRPO variance reduction</li>
     </ol>
   </section>
 
@@ -132,7 +135,16 @@
     <p>Part 2 (calculus) is complete. Next: Part 3, probability. See the <a href="../math-for-ml.html#syllabus">syllabus</a>.</p>
   </section>
 
-  <section>
+    <section>
+    <h2>Part 3: Probability</h2>
+    <ul>
+      <li><a href="Probability/math-probability-basics.html"><strong>Probability Basics: Events, Rules, Bayes and Random Variables</strong></a>: sample spaces, Kolmogorov axioms, conditional probability, Bayes' theorem and base rates, independence, random variables, joint/marginal/conditional tables, and speculative decoding acceptance ratios</li>
+      <li><a href="Probability/math-distributions.html"><strong>Probability Distributions</strong></a>: PMF, PDF and CDF, Bernoulli, binomial, categorical (temperature, top-p, min-p, masked diffusion), Poisson, uniform, Gaussian (flow matching), exponential, multivariate Gaussian (Cholesky sampling) and the exponential family</li>
+      <li><a href="Probability/math-expectation-covariance.html"><strong>Expectation, Variance, Covariance, LLN, CLT and Monte Carlo</strong></a>: expectation, variance, covariance matrices, correlation, Law of Large Numbers, Central Limit Theorem, Monte Carlo and importance sampling (RLVR/GRPO group-relative advantages), LLM eval error bars, calibration and conformal prediction</li>
+    </ul>
+  </section>
+
+<section>
     <h2>Practice in the browser</h2>
     <ul>
       <li><a href="../../Interactive Labs/vectors-matrices.html"><strong>Vectors &amp; Matrices lab</strong></a>: drag two vectors and watch norms, the dot product, the angle and the projection update; type a 2 by 2 matrix and watch it bend the grid</li>
@@ -144,6 +156,7 @@
       <li><a href="../../Interactive Labs/taylor-newton.html"><strong>Taylor &amp; Newton lab</strong></a>: raise the order of a Taylor polynomial and watch it hug the curve or fly apart past the radius of convergence, then race Newton's method against gradient descent and fix a bad start with damping</li>
       <li><a href="../../Interactive Labs/backprop.html"><strong>Backprop lab</strong></a>: step through the forward and backward pass of a small network one operation at a time, edit any weight or input, and check every gradient against a finite difference</li>
       <li><a href="../../Interactive Labs/autodiff.html"><strong>Autodiff lab</strong></a>: type a formula, watch it become a trace of primitives, then step through forward mode (tangents) and reverse mode (adjoints) and check both against a finite difference</li>
+      <li><a href="../../Interactive Labs/distribution-explorer.html"><strong>Probability Distributions &amp; Sampling Lab</strong></a>: tweak parameters for 7 distributions (including 2D multivariate Gaussian), draw Monte Carlo samples, and watch the Law of Large Numbers and Central Limit Theorem happen live</li>
     </ul>
   </section>
 

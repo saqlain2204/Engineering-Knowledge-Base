@@ -131,9 +131,9 @@ Docker, Kubernetes (architecture, workloads, scheduling, autoscaling, networking
 | Track | Path | Pages |
 |-------|------|------:|
 | Hub (with the full syllabus) | [`Math-for-ML/math-for-ml.html`](Math-for-ML/math-for-ml.html) | 1 |
-| Learn | [`Math-for-ML/learn/`](Math-for-ML/learn/) | 23 |
+| Learn | [`Math-for-ML/learn/`](Math-for-ML/learn/) | 26 |
 
-The math of ML and deep learning from zero, grouped by part (`Foundations/`, `Linear-Algebra/`, `Calculus/`, and later `Probability/` and so on). Every display formula has a "where" legend that explains each symbol. Diagrams live in `scripts/diagrams_math.py` (`python3 scripts/diagrams_math.py`, `--check` in CI).
+The math of ML and deep learning from zero, grouped by part (`Foundations/`, `Linear-Algebra/`, `Calculus/`, `Probability/`, and later `Statistics/` and so on). Every display formula has a "where" legend that explains each symbol. Diagrams live in `scripts/diagrams_math.py` (`python3 scripts/diagrams_math.py`, `--check` in CI).
 
 ### Interview Guide
 
@@ -157,7 +157,7 @@ To add a pack, follow [`interview-guide/ROLE-PACK-TEMPLATE.md`](interview-guide/
 | Research Engineer (zero to frontier research engineering, 6 research areas) | [`roadmaps/research-engineer.html`](roadmaps/research-engineer.html) | 63 |
 | MLOps Engineer (zero to running ML and LLM systems in production, 4 specializations) | [`roadmaps/mlops-engineer.html`](roadmaps/mlops-engineer.html) | 57 |
 | Backend & DevOps Engineer (zero to building and running reliable services, 4 specializations) | [`roadmaps/backend-devops-engineer.html`](roadmaps/backend-devops-engineer.html) | 60 |
-| MLOps, Backend and DevOps, Data Scientist, Research Engineer | planned | |
+| Data Scientist (zero to experiments, causal inference and applied ML, 5 specializations) | [`roadmaps/data-scientist.html`](roadmaps/data-scientist.html) | 51 |
 
 Each roadmap is one JSON file in `roadmaps/data/` drawn by a shared renderer (`assets/roadmap.js`, `assets/roadmap.css`): stages down a main line, topics on both sides, specializations at the bottom, a side panel per topic (what it is, why it matters, what to learn, time, prerequisites, links) and progress checkboxes stored in `localStorage`. `python3 scripts/build-roadmaps.py` validates the JSON (every prerequisite and internal link must exist) and writes `roadmaps/data/<id>.js` and the plain-HTML topic list inside each roadmap page, so the content is indexed and readable without JavaScript; `--check` runs in CI. The format is described in [`docs/roadmap-format.md`](docs/roadmap-format.md).
 
@@ -175,6 +175,7 @@ Each roadmap is one JSON file in `roadmaps/data/` drawn by a shared renderer (`a
 | Taylor and Newton lab (Taylor polynomials, radius of convergence, Newton vs gradient descent, damping) | [`Interactive Labs/taylor-newton.html`](Interactive%20Labs/taylor-newton.html) |
 | Backprop lab (forward and backward pass step by step, gradient check, gradient steps) | [`Interactive Labs/backprop.html`](Interactive%20Labs/backprop.html) |
 | Autodiff lab (formula to trace, forward and reverse mode step by step, finite-difference check, cost) | [`Interactive Labs/autodiff.html`](Interactive%20Labs/autodiff.html) |
+| Probability Distributions & Sampling Lab (7 distributions including 2D Gaussian, Monte Carlo overlays, LLN and CLT) | [`Interactive Labs/distribution-explorer.html`](Interactive%20Labs/distribution-explorer.html) |
 | Self-attention, step by step | [`Interactive Labs/attention.html`](Interactive%20Labs/attention.html) |
 | LLM sampling (temperature, top-k, top-p, min-p) | [`Interactive Labs/sampling.html`](Interactive%20Labs/sampling.html) |
 | LLM GPU memory (weights, KV cache, context length) | [`Interactive Labs/llm-memory.html`](Interactive%20Labs/llm-memory.html) |

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+  <title>Probability Basics: Events, Rules, Conditional Probability, Bayes and Random Variables | Math for ML &amp; DL</title>
+  <meta name="description" content="Probability for machine learning from scratch: sample spaces, events, the Kolmogorov axioms, complement and inclusion-exclusion, conditional probability, the chain rule for sequence probability, the law of total probability, Bayes theorem with the base-rate trap worked two ways, independence, random variables, and joint, marginal and conditional distributions.">
+  <link rel="stylesheet" href="../../../styles.css">
+  <!-- layout:head:start -->
+  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('ekb-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t)})();</script>
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <link rel="preload" href="../../../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+  <script defer src="../../../assets/katex/katex.min.js"></script>
+  <script defer src="../../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../../assets/math.js"></script>
+  <link rel="canonical" href="https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-probability-basics.html">
+  <meta property="og:site_name" content="Engineering Knowledge Base">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Probability Basics: Events, Rules, Conditional Probability, Bayes and Random Variables | Math for ML &amp; DL">
+  <meta property="og:description" content="Probability for machine learning from scratch: sample spaces, events, the Kolmogorov axioms, complement and inclusion-exclusion, conditional probability, the chain rule for sequence probability, the law of total probability, Bayes theorem with the base-rate trap worked two ways, independence, random variables, and joint, marginal and conditional distributions.">
+  <meta property="og:url" content="https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-probability-basics.html">
+  <meta property="og:image" content="https://engineering.msaqlain.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Probability Basics: Events, Rules, Conditional Probability, Bayes and Random Variables | Math for ML &amp; DL">
+  <meta name="twitter:description" content="Probability for machine learning from scratch: sample spaces, events, the Kolmogorov axioms, complement and inclusion-exclusion, conditional probability, the chain rule for sequence probability, the law of total probability, Bayes theorem with the base-rate trap worked two ways, independence, random variables, and joint, marginal and conditional distributions.">
+  <meta name="twitter:image" content="https://engineering.msaqlain.com/assets/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Probability: Events, Rules, Bayes and Random Variables","name":"Probability Basics: Events, Rules, Conditional Probability, Bayes and Random Variables | Math for ML & DL","description":"Probability for machine learning from scratch: sample spaces, events, the Kolmogorov axioms, complement and inclusion-exclusion, conditional probability, the chain rule for sequence probability, the law of total probability, Bayes theorem with the base-rate trap worked two ways, independence, random variables, and joint, marginal and conditional distributions.","url":"https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-probability-basics.html","mainEntityOfPage":"https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-probability-basics.html","inLanguage":"en","image":"https://engineering.msaqlain.com/assets/og-image.png","author":{"@type":"Person","name":"Mohammed Saqlain","url":"https://github.com/saqlain2204"},"publisher":{"@type":"Person","name":"Mohammed Saqlain","url":"https://github.com/saqlain2204"},"isPartOf":{"@type":"WebSite","name":"Engineering Knowledge Base","url":"https://engineering.msaqlain.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://engineering.msaqlain.com/"},{"@type":"ListItem","position":2,"name":"Math for ML & DL","item":"https://engineering.msaqlain.com/Math-for-ML/math-for-ml.html"},{"@type":"ListItem","position":3,"name":"Learn","item":"https://engineering.msaqlain.com/Math-for-ML/learn/math-for-ml-learn.html"},{"@type":"ListItem","position":4,"name":"Probability Basics","item":"https://engineering.msaqlain.com/Math-for-ML/learn/Probability/math-probability-basics.html"}]}]}</script>
+  <!-- layout:head:end -->
+</head>
+<body class="learn-page">
+<!-- layout:topbar:start -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="../../../index.html" aria-label="Engineering Knowledge Base home"><img src="../../../assets/logo.svg" alt="" width="30" height="30"><span>Engineering<b>KB</b></span></a>
+    <button class="icon-btn topbar-menu" type="button" aria-expanded="false" aria-controls="topbar-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="topbar-nav" id="topbar-nav" aria-label="Main">
+      <a href="../../../AI Engineer/ai-engineering.html">AI Engineering</a>
+      <a href="../../../CS-Fundamentals/cs-fundamentals.html">CS Fundamentals</a>
+      <a href="../../../Docker-Kubernetes/docker-kubernetes.html">Docker &amp; K8s</a>
+      <a href="../../../Graph ML/graph-ml.html">Graph ML</a>
+      <a href="../../../Math-for-ML/math-for-ml.html" aria-current="true">Math for ML</a>
+      <a href="../../../interview-guide/index.html">Interview Guide</a>
+      <a href="../../../roadmaps/index.html">Roadmaps</a>
+      <a href="../../../Interactive Labs/index.html">Labs</a>
+      <a href="../../../AI Engineer/research/research-hub.html">Research</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</div>
+<!-- layout:topbar:end -->
+
+<header>
+  <nav aria-label="Breadcrumb">
+    <p><a href="../../../index.html">Home</a> &rsaquo; <a href="../../math-for-ml.html">Math for ML &amp; DL</a> &rsaquo; <a href="../math-for-ml-learn.html">Learn</a> &rsaquo; Probability Basics</p>
+  </nav>
+  <h1>Probability: Events, Rules, Bayes and Random Variables</h1>
+  <p>Probability turns "maybe" into numbers you can compute with. This page starts Part 3: it defines outcomes, events and the three axioms every probability obeys, then builds conditional probability, independence and Bayes' theorem, including the base-rate trap that fools most people. It ends with random variables and joint, marginal and conditional distributions. Every number is checked by code.</p>
+</header>
+
+<nav class="article-toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#why">Why This Matters</a></li>
+    <li><a href="#words">Words You Need</a></li>
+    <li><a href="#events">Experiments, Outcomes and Events</a></li>
+    <li><a href="#axioms">The Three Axioms and the Rules That Follow</a></li>
+    <li><a href="#conditional">Conditional Probability</a></li>
+    <li><a href="#bayes">Bayes' Theorem</a></li>
+    <li><a href="#independence">Independence</a></li>
+    <li><a href="#random-variables">Random Variables</a></li>
+    <li><a href="#joint">Joint, Marginal and Conditional Distributions</a></li>
+    <li><a href="#ml">Where This Shows Up in ML</a></li>
+    <li><a href="#code">In Code</a></li>
+    <li><a href="#mistakes">Common Mistakes</a></li>
+    <li><a href="#practice">Practice Problems</a></li>
+    <li><a href="#cheat-sheet">Cheat Sheet</a></li>
+  </ol>
+</nav>
+
+<main class="article">
+
+  
+  <section id="why">
+    <h2>1. Why This Matters</h2>
+    <p>Most of mathematics so far has been about things that are fixed: a vector has one length, a matrix bends the plane in one way. The real world is not fixed. A coin can land heads or tails, a user can click or not click, and a language model does not always pick the same next word. <strong>Probability</strong> is the math of uncertainty. It turns "maybe" into a number between 0 and 1 that you can compute with.</p>
+    <p>Probability sits under almost every model. A classifier does not output a label; it outputs a probability for each label, and softmax is the step that makes those numbers add up to 1. Training with cross-entropy means making the data more probable. A language model writes text by drawing each token from a probability distribution. Bayes' theorem is the rule for updating a belief when new evidence arrives, and it is behind spam filters, Bayesian models and the way many eval results are read.</p>
+    <p>This page starts Part 3 of the syllabus. It defines events, the rules that every probability must obey, conditional probability, independence and Bayes' theorem. Then it introduces <strong>random variables</strong> and the joint, marginal and conditional distributions that describe several of them at once. The next pages cover the common distributions and the averages (expectation, variance, covariance) you compute from them.</p>
+  </section>
+
+  <section id="words">
+    <h2>2. Words You Need</h2>
+    <ul>
+      <li><strong>Experiment</strong>: anything whose result is not known in advance, such as rolling a die or asking a model for one token.</li>
+      <li><strong>Outcome</strong>: one possible result of an experiment, such as rolling a 4.</li>
+      <li><strong>Sample space</strong> \(\Omega\) (capital omega): the set of all possible outcomes.</li>
+      <li><strong>Event</strong>: a set of outcomes, such as "the die shows an even number" = \(\{2, 4, 6\}\).</li>
+      <li><strong>Probability</strong> \(P(A)\): a number from 0 to 1 saying how likely event \(A\) is. 0 means impossible, 1 means certain.</li>
+      <li><strong>Conditional probability</strong> \(P(A \mid B)\): the chance of \(A\) once we know \(B\) happened. Read the bar as "given".</li>
+      <li><strong>Independence</strong>: knowing one event happened does not change the chance of the other.</li>
+      <li><strong>Random variable</strong> \(X\): a rule that attaches a number to each outcome, such as "the number on the die".</li>
+      <li><strong>Distribution</strong>: the full list (or curve) of how probability is spread over the values of a random variable.</li>
+    </ul>
+  </section>
+
+  <section id="events">
+    <h2>3. Experiments, Outcomes and Events</h2>
+    <p>Start with a fair six-sided die. The <strong>sample space</strong> is</p>
+    <div class="equation">\[ \Omega = \{1, 2, 3, 4, 5, 6\} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\Omega\)</dt><dd>the sample space: the set of every outcome that can happen</dd></div>
+      <div><dt>\(\{ \ldots \}\)</dt><dd>a set, written by listing its members</dd></div>
+      <div><dt>\(1, \ldots, 6\)</dt><dd>the six faces of the die; each is one outcome</dd></div>
+    </dl>
+    <p>An <strong>event</strong> is any subset of \(\Omega\). The event "even" is \(E = \{2, 4, 6\}\). The event "bigger than 4" is \(B = \{5, 6\}\). Because events are sets, the set operations from the <a href="../Foundations/math-notation-sets-functions.html">notation page</a> have a meaning in probability:</p>
+    <ul>
+      <li><strong>Union</strong> \(E \cup B\): "\(E\) or \(B\) or both". Here \(\{2, 4, 5, 6\}\).</li>
+      <li><strong>Intersection</strong> \(E \cap B\): "both \(E\) and \(B\)". Here \(\{6\}\).</li>
+      <li><strong>Complement</strong> \(E^c\): "not \(E\)". Here \(\{1, 3, 5\}\).</li>
+      <li><strong>Disjoint</strong> (or mutually exclusive): two events with nothing in common, \(A \cap B = \emptyset\), the empty set. They cannot both happen.</li>
+    </ul>
+    <!-- diagram:m-prob-events:start -->
+<figure class="diagram" id="fig-m-prob-events">
+<div class="dg-scroll">
+<svg viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="dg-m-prob-events-t dg-m-prob-events-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-m-prob-events-t">A sample space with two events, their union, intersection and complements</title>
+<desc id="dg-m-prob-events-d">A rectangle is the sample space of one die, with outcomes 1 to 6. Event E, even, holds 2, 4 and 6. Event B, bigger than 4, holds 5 and 6. They overlap at 6, which is the intersection. The union is 2, 4, 5, 6.</desc>
+<defs>
+<marker id="dg-m-prob-events-h0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-0" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-prob-events-h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-1" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-prob-events-h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-2" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-prob-events-h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-3" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="dg-box" x="40" y="40" width="420" height="230" rx="10"/>
+<ellipse class="dg-fill-1" cx="215" cy="165" rx="120" ry="80"/>
+<ellipse class="dg-fill-2" cx="320" cy="165" rx="100" ry="80"/>
+<text class="dg-n" x="60" y="64" text-anchor="start">Ω = {1, 2, 3, 4, 5, 6}</text>
+<text class="dg-c1" x="150" y="112" text-anchor="middle">E: even</text>
+<text class="dg-c2" x="385" y="112" text-anchor="middle">B: &gt; 4</text>
+<text class="dg-n" x="160" y="172" text-anchor="middle">2</text>
+<text class="dg-n" x="200" y="172" text-anchor="middle">4</text>
+<text class="dg-n" x="272" y="172" text-anchor="middle">6</text>
+<text class="dg-n" x="370" y="172" text-anchor="middle">5</text>
+<text class="dg-s" x="420" y="230" text-anchor="middle"></text>
+<text class="dg-s" x="95" y="240" text-anchor="middle">1</text>
+<text class="dg-s" x="125" y="240" text-anchor="middle">3</text>
+<text class="dg-c1" x="500" y="80" text-anchor="start">E = {2, 4, 6}</text>
+<text class="dg-c2" x="500" y="112" text-anchor="start">B = {5, 6}</text>
+<text class="dg-n" x="500" y="150" text-anchor="start">E ∩ B = {6}</text>
+<text class="dg-n" x="500" y="180" text-anchor="start">E ∪ B = {2, 4, 5, 6}</text>
+<text class="dg-n" x="500" y="210" text-anchor="start">Eᶜ = {1, 3, 5}</text>
+<text class="dg-s" x="500" y="246" text-anchor="start">1 and 3 are in neither</text>
+<text class="dg-s" x="380" y="306" text-anchor="middle">Each outcome has probability 1/6, so P(E ∪ B) = 4/6 = P(E) + P(B) − P(E ∩ B) = 3/6 + 2/6 − 1/6.</text>
+</svg>
+</div>
+<figcaption>Events are sets of outcomes, so union, intersection and complement mean &quot;or&quot;, &quot;and&quot; and &quot;not&quot;.</figcaption>
+</figure>
+<!-- diagram:m-prob-events:end -->
+    <p><strong>Worked.</strong> Roll two dice, one red and one blue. The sample space has \(6 \times 6 = 36\) outcomes, and if both dice are fair, each outcome has probability \(1/36\). The event "the sum is 7" contains 6 outcomes: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) and (6, 1). So its probability is \(6/36 = 1/6 \approx 0.1667\). The event "the sum is 2" contains only (1, 1), so its probability is \(1/36 \approx 0.0278\).</p>
+  </section>
+
+  <section id="axioms">
+    <h2>4. The Three Axioms and the Rules That Follow</h2>
+    <p>In 1933 Andrey Kolmogorov wrote probability down as three short rules, called <strong>axioms</strong>. Every other rule on this page follows from them. A probability \(P\) must satisfy:</p>
+    <div class="equation">\[ P(A) \ge 0, \qquad P(\Omega) = 1, \qquad P(A \cup B) = P(A) + P(B) \;\; \text{when } A \cap B = \emptyset \]</div>
+    <dl class="math-legend">
+      <div><dt>\(P(A)\)</dt><dd>the probability of event \(A\)</dd></div>
+      <div><dt>\(\ge 0\)</dt><dd>"is at least zero": no event has a negative probability</dd></div>
+      <div><dt>\(P(\Omega) = 1\)</dt><dd>something in the sample space always happens</dd></div>
+      <div><dt>\(A \cup B\)</dt><dd>the union: \(A\) happens, or \(B\) happens, or both</dd></div>
+      <div><dt>\(A \cap B = \emptyset\)</dt><dd>\(A\) and \(B\) share no outcomes, so at most one can happen</dd></div>
+      <div><dt>\(\text{when}\)</dt><dd>the addition rule holds only for disjoint events; the next rule fixes the overlap</dd></div>
+    </dl>
+    <p>In words: probabilities are never negative, the total is 1, and for events that cannot happen together you may add their probabilities. From these three, a few useful rules follow.</p>
+    <h3>The complement rule</h3>
+    <p>\(A\) and \(A^c\) are disjoint and together make \(\Omega\), so \(P(A) + P(A^c) = 1\). This gives \(P(A^c) = 1 - P(A)\). It is often easier to compute the chance that something does <em>not</em> happen. For example, the chance of at least one six in 4 rolls is 1 minus the chance of no sixes: \(1 - (5/6)^4 = 1 - 0.4823 = 0.5177\).</p>
+    <h3>The inclusion-exclusion rule</h3>
+    <p>If two events can overlap, adding \(P(A) + P(B)\) counts the overlap twice. Subtract it once:</p>
+    <div class="equation">\[ P(A \cup B) = P(A) + P(B) - P(A \cap B) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(P(A \cup B)\)</dt><dd>the chance that \(A\) or \(B\) (or both) happens</dd></div>
+      <div><dt>\(P(A)\), \(P(B)\)</dt><dd>the chance of \(A\) alone and of \(B\) alone, each including the overlap</dd></div>
+      <div><dt>\(P(A \cap B)\)</dt><dd>the chance that both happen; subtracted once because the sum counted it twice</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> For the die, \(E = \{2, 4, 6\}\) (even) and \(B = \{5, 6\}\) (bigger than 4). Then \(P(E) = 3/6\), \(P(B) = 2/6\) and \(P(E \cap B) = P(\{6\}) = 1/6\). So \(P(E \cup B) = 3/6 + 2/6 - 1/6 = 4/6 \approx 0.6667\), which matches counting \(\{2, 4, 5, 6\}\) directly. Forgetting the subtraction would give \(5/6\), which is wrong.</p>
+    <h3>Equally likely outcomes</h3>
+    <p>When every outcome is equally likely, probability is just counting:</p>
+    <div class="equation">\[ P(A) = \frac{|A|}{|\Omega|} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(|A|\)</dt><dd>the number of outcomes in event \(A\)</dd></div>
+      <div><dt>\(|\Omega|\)</dt><dd>the total number of outcomes in the sample space</dd></div>
+    </dl>
+    <p>Counting gets big quickly. The number of ways to choose \(k\) items out of \(n\) when order does not matter is the <strong>binomial coefficient</strong> \(\binom{n}{k} = \frac{n!}{k!\,(n-k)!}\), where \(n!\) ("n factorial") is \(n \cdot (n-1) \cdots 1\). For example \(\binom{5}{2} = \frac{120}{2 \cdot 6} = 10\). The binomial distribution on the <a href="math-distributions.html#binomial">distributions page</a> uses it.</p>
+  </section>
+
+  <section id="conditional">
+    <h2>5. Conditional Probability</h2>
+    <p>Suppose you roll a die and a friend tells you the result is even. What is the chance it is a 6? Before the hint, it was \(1/6\). After the hint, only three outcomes are possible (2, 4, 6), and one of them is 6, so the chance is \(1/3\). Knowing something shrinks the sample space.</p>
+    <div class="equation">\[ P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad P(B) > 0 \]</div>
+    <dl class="math-legend">
+      <div><dt>\(P(A \mid B)\)</dt><dd>the probability of \(A\) given that \(B\) happened</dd></div>
+      <div><dt>\(P(A \cap B)\)</dt><dd>the probability that both \(A\) and \(B\) happen</dd></div>
+      <div><dt>\(P(B)\)</dt><dd>the probability of the event we condition on; it becomes the new "total"</dd></div>
+      <div><dt>\(P(B) > 0\)</dt><dd>we cannot condition on an impossible event, because we would divide by zero</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> Let \(A\) be "the die shows 6" and \(B\) be "the die shows even". Then \(A \cap B = \{6\}\), so \(P(A \cap B) = 1/6\) and \(P(B) = 3/6\). The formula gives \(P(A \mid B) = (1/6)/(3/6) = 1/3\), the same as the counting argument.</p>
+    <p>Rearranging gives the <strong>multiplication rule</strong>: \(P(A \cap B) = P(B)\,P(A \mid B)\). To have both, \(B\) must happen, and then \(A\) must happen given \(B\).</p>
+    <!-- diagram:m-prob-tree:start -->
+<figure class="diagram" id="fig-m-prob-tree">
+<div class="dg-scroll">
+<svg viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="dg-m-prob-tree-t dg-m-prob-tree-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-m-prob-tree-t">A probability tree for the disease test</title>
+<desc id="dg-m-prob-tree-d">Start: 1 percent of people are sick and 99 percent are healthy. Of the sick, 99 percent test positive and 1 percent negative. Of the healthy, 5 percent test positive and 95 percent negative. Multiplying along each path gives 0.0099 true positives and 0.0495 false positives. Of all 0.0594 positives, 0.0099 are sick, which is 1/6.</desc>
+<defs>
+<marker id="dg-m-prob-tree-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-prob-tree-hh" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-hl" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="dg-box" x="20" y="165" width="100" height="60" rx="10"/>
+<text class="dg-t" x="70" y="192" text-anchor="middle">10,000</text>
+<text class="dg-s" x="70" y="210" text-anchor="middle">people</text>
+<rect class="dg-hl" x="220" y="50" width="150" height="64" rx="10"/>
+<text class="dg-t" x="295" y="79" text-anchor="middle">sick: 100</text>
+<text class="dg-s" x="295" y="97" text-anchor="middle">P(D) = 0.01</text>
+<rect class="dg-box" x="220" y="280" width="150" height="64" rx="10"/>
+<text class="dg-t" x="295" y="309" text-anchor="middle">healthy: 9,900</text>
+<text class="dg-s" x="295" y="327" text-anchor="middle">P(Dᶜ) = 0.99</text>
+<rect class="dg-hl" x="490" y="20" width="240" height="56" rx="10"/>
+<text class="dg-t" x="610" y="45" text-anchor="middle">positive: 99</text>
+<text class="dg-s" x="610" y="63" text-anchor="middle">0.99 × 0.01 = 0.0099</text>
+<rect class="dg-box" x="490" y="100" width="240" height="56" rx="10"/>
+<text class="dg-t" x="610" y="125" text-anchor="middle">negative: 1</text>
+<text class="dg-s" x="610" y="143" text-anchor="middle">0.01 × 0.01 = 0.0001</text>
+<rect class="dg-hl-2" x="490" y="240" width="240" height="56" rx="10"/>
+<text class="dg-t" x="610" y="265" text-anchor="middle">positive: 495</text>
+<text class="dg-s" x="610" y="283" text-anchor="middle">0.05 × 0.99 = 0.0495</text>
+<rect class="dg-box" x="490" y="324" width="240" height="56" rx="10"/>
+<text class="dg-t" x="610" y="349" text-anchor="middle">negative: 9,405</text>
+<text class="dg-s" x="610" y="367" text-anchor="middle">0.95 × 0.99 = 0.9405</text>
+<path class="dg-a" d="M120,195 L170,195 L170,82 L220,82" marker-end="url(#dg-m-prob-tree-h)"/>
+<path class="dg-a" d="M120,195 L170,195 L170,312 L220,312" marker-end="url(#dg-m-prob-tree-h)"/>
+<path class="dg-a" d="M370,82 L430,82 L430,48 L490,48" marker-end="url(#dg-m-prob-tree-h)"/>
+<path class="dg-a" d="M370,82 L430,82 L430,128 L490,128" marker-end="url(#dg-m-prob-tree-h)"/>
+<path class="dg-a" d="M370,312 L430,312 L430,268 L490,268" marker-end="url(#dg-m-prob-tree-h)"/>
+<path class="dg-a" d="M370,312 L430,312 L430,352 L490,352" marker-end="url(#dg-m-prob-tree-h)"/>
+</svg>
+</div>
+<figcaption>Follow each path and multiply. The two positive leaves give 99 true and 495 false positives, so a positive test means a 99/594 = 1/6 chance of being sick.</figcaption>
+</figure>
+<!-- diagram:m-prob-tree:end -->
+    <h3>The chain rule</h3>
+    <p>Repeating the multiplication rule gives the probability of a whole sequence. A sentence of tokens \(x_1, x_2, \ldots, x_T\) has probability</p>
+    <div class="equation">\[ P(x_1, x_2, \ldots, x_T) = \prod_{t=1}^{T} P(x_t \mid x_1, \ldots, x_{t-1}) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(x_t\)</dt><dd>the token at position \(t\) in the sequence</dd></div>
+      <div><dt>\(T\)</dt><dd>the number of tokens in the sequence</dd></div>
+      <div><dt>\(P(x_1, \ldots, x_T)\)</dt><dd>the joint probability of the whole sequence</dd></div>
+      <div><dt>\(P(x_t \mid x_1, \ldots, x_{t-1})\)</dt><dd>the probability of token \(t\) given all the tokens before it; this is what a language model predicts</dd></div>
+      <div><dt>\(\prod_{t=1}^{T}\)</dt><dd>multiply the terms for \(t = 1, 2, \ldots, T\)</dd></div>
+    </dl>
+    <p>This is exactly how an <a href="../../../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-llms.html#sec12">autoregressive language model</a> is trained and scored: it predicts one token given the earlier ones, and the product of those probabilities is the probability of the text. In practice the logs are added instead of multiplying tiny numbers, which is why the training loss is a sum of negative log probabilities.</p>
+    <h3>The law of total probability</h3>
+    <p>If events \(B_1, B_2, \ldots, B_k\) split the sample space into disjoint pieces (one of them must happen), then any event \(A\) can be computed piece by piece:</p>
+    <div class="equation">\[ P(A) = \sum_{i=1}^{k} P(A \mid B_i)\,P(B_i) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(B_i\)</dt><dd>the \(i\)-th piece of the split; the pieces do not overlap and cover everything</dd></div>
+      <div><dt>\(k\)</dt><dd>the number of pieces</dd></div>
+      <div><dt>\(P(A \mid B_i)\)</dt><dd>the chance of \(A\) inside piece \(i\)</dd></div>
+      <div><dt>\(P(B_i)\)</dt><dd>the chance of being in piece \(i\), used as the weight of that piece</dd></div>
+      <div><dt>\(\sum_{i=1}^{k}\)</dt><dd>add up the terms for \(i = 1, 2, \ldots, k\)</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> A factory has two machines. Machine 1 makes 60% of the parts and 1% of its parts are faulty. Machine 2 makes 40% and 3% of its parts are faulty. The chance that a random part is faulty is \(0.01 \times 0.6 + 0.03 \times 0.4 = 0.006 + 0.012 = 0.018\), or 1.8%.</p>
+  </section>
+
+  <section id="bayes">
+    <h2>6. Bayes' Theorem</h2>
+    <p>The multiplication rule can be written two ways: \(P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A)\). Setting the two right sides equal and dividing by \(P(B)\) gives <strong>Bayes' theorem</strong>. It flips a conditional probability around.</p>
+    <div class="equation">\[ P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(P(A \mid B)\)</dt><dd>the <strong>posterior</strong>: the chance of \(A\) after seeing \(B\)</dd></div>
+      <div><dt>\(P(B \mid A)\)</dt><dd>the <strong>likelihood</strong>: how likely the evidence \(B\) is if \(A\) is true</dd></div>
+      <div><dt>\(P(A)\)</dt><dd>the <strong>prior</strong>: the chance of \(A\) before seeing any evidence</dd></div>
+      <div><dt>\(P(B)\)</dt><dd>the <strong>evidence</strong>: the overall chance of \(B\), often found with the law of total probability</dd></div>
+    </dl>
+    <p>Usually \(P(B)\) is expanded: \(P(B) = P(B \mid A)P(A) + P(B \mid A^c)P(A^c)\). Then Bayes' theorem reads "posterior is proportional to likelihood times prior".</p>
+    <h3>Worked: a medical test</h3>
+    <p>A disease affects 1% of people. A test is 99% accurate: it is positive for 99% of sick people, and it is positive for 5% of healthy people (a false positive). You test positive. What is the chance you are sick?</p>
+    <p>Most people guess about 95%. The truth is far lower. Count with 10,000 people instead of using fractions:</p>
+    <ul>
+      <li>Sick: \(1\% \times 10{,}000 = 100\) people. Positive: \(99\% \times 100 = 99\).</li>
+      <li>Healthy: 9,900 people. Positive: \(5\% \times 9{,}900 = 495\).</li>
+      <li>All positives: \(99 + 495 = 594\). The sick ones are \(99/594 = 1/6 \approx 0.1667\).</li>
+    </ul>
+    <p>With symbols, let \(D\) be "sick" and \(+\) be "positive":</p>
+    <div class="equation">\[ P(D \mid +) = \frac{P(+ \mid D)\,P(D)}{P(+ \mid D)\,P(D) + P(+ \mid D^c)\,P(D^c)} = \frac{0.99 \times 0.01}{0.99 \times 0.01 + 0.05 \times 0.99} = \frac{0.0099}{0.0594} = \frac{1}{6} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(D\)</dt><dd>the event "the person has the disease"; \(D^c\) is "healthy"</dd></div>
+      <div><dt>\(+\)</dt><dd>the event "the test is positive"</dd></div>
+      <div><dt>\(P(D) = 0.01\)</dt><dd>the prior: 1% of people are sick</dd></div>
+      <div><dt>\(P(+ \mid D) = 0.99\)</dt><dd>the true positive rate of the test</dd></div>
+      <div><dt>\(P(+ \mid D^c) = 0.05\)</dt><dd>the false positive rate of the test</dd></div>
+      <div><dt>\(P(D^c) = 0.99\)</dt><dd>the share of healthy people</dd></div>
+    </dl>
+    <p>The reason is the <strong>base rate</strong>. Healthy people are 99 times more common, so even a small false positive rate produces many false alarms: 495 false alarms against 99 true ones. This is why a rare-disease test, a fraud detector or a content filter can look accurate and still be wrong most of the time when it raises an alarm. The same counting explains the precision trap for rare classes in <a href="../../../interview-guide/ai-engineer/classic-ml.html#threshold">thresholds and calibration</a>.</p>
+    <h3>Updating again</h3>
+    <p>The posterior becomes the prior for the next piece of evidence. Suppose the same person takes a second, independent test and it is positive again. Now the prior is \(1/6\):</p>
+    <div class="equation">\[ P(D \mid +, +) = \frac{0.99 \times \tfrac{1}{6}}{0.99 \times \tfrac{1}{6} + 0.05 \times \tfrac{5}{6}} = \frac{0.165}{0.165 + 0.04167} = 0.7984 \]</div>
+    <dl class="math-legend">
+      <div><dt>\(P(D \mid +, +)\)</dt><dd>the chance of being sick after two positive tests</dd></div>
+      <div><dt>\(\tfrac{1}{6}\)</dt><dd>the new prior: the posterior after the first test</dd></div>
+      <div><dt>\(\tfrac{5}{6}\)</dt><dd>the chance of being healthy after the first test</dd></div>
+      <div><dt>\(0.99\), \(0.05\)</dt><dd>the true positive rate and the false positive rate of the second test</dd></div>
+    </dl>
+    <p>Two positives raise the chance from 16.7% to about 79.8%. Bayesian updating is just this loop: prior, evidence, posterior, repeat.</p>
+    <h3>Where Bayes shows up in ML</h3>
+    <ul>
+      <li><strong>Naive Bayes classifiers</strong> use Bayes' theorem with the assumption that features are independent given the class, which makes the likelihood a product.</li>
+      <li><strong>MAP estimation</strong> (maximum a posteriori) chooses parameters that maximize likelihood times prior. Regularization with an L2 penalty is MAP with a Gaussian prior, a topic of Part 4.</li>
+      <li><strong>Bayesian models</strong> keep a whole posterior distribution over parameters instead of one best value, which gives uncertainty estimates.</li>
+    </ul>
+  </section>
+
+  <section id="independence">
+    <h2>7. Independence</h2>
+    <p>Two events are <strong>independent</strong> when knowing one does not change the chance of the other: \(P(A \mid B) = P(A)\). Putting that into the multiplication rule gives the usual definition.</p>
+    <div class="equation">\[ P(A \cap B) = P(A)\,P(B) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(P(A \cap B)\)</dt><dd>the chance that both events happen</dd></div>
+      <div><dt>\(P(A)\), \(P(B)\)</dt><dd>the chance of each event on its own; for independent events the joint chance is their product</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> Roll two fair dice. Let \(A\) be "first die is 6" and \(B\) be "second die is 6". Each has probability \(1/6\), and exactly one of the 36 outcomes has both, so \(P(A \cap B) = 1/36 = (1/6)(1/6)\). They are independent. Now let \(C\) be "the sum is 7". Then \(P(C) = 1/6\) and \(P(A \cap C)\) is the chance of (6, 1), which is \(1/36\). Since \((1/6)(1/6) = 1/36\), \(A\) and \(C\) are independent too, even though they sound related.</p>
+    <p>Do not confuse independent with disjoint. Disjoint events with positive probability are <em>dependent</em>: if one happened, the other cannot have, so \(P(A \mid B) = 0 \ne P(A)\).</p>
+    <p>Independence is what lets you multiply probabilities along a chain. The chance of 10 coin flips all landing heads is \((1/2)^{10} = 1/1024 \approx 0.000977\). In ML, the "naive" in naive Bayes is this assumption, and the product in the chain rule of section 5 does not need independence, because it uses conditional probabilities.</p>
+  </section>
+
+  <section id="random-variables">
+    <h2>8. Random Variables</h2>
+    <p>Outcomes can be words ("heads"), pictures or categories. Math works best with numbers, so we attach a number to each outcome. A <strong>random variable</strong> is a function from outcomes to numbers.</p>
+    <div class="equation">\[ X : \Omega \to \mathbb{R} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(X\)</dt><dd>the random variable; capital letters \(X, Y, Z\) are used for random variables</dd></div>
+      <div><dt>\(\Omega\)</dt><dd>the sample space of outcomes</dd></div>
+      <div><dt>\(\to\)</dt><dd>"maps to": \(X\) assigns a value to each outcome</dd></div>
+      <div><dt>\(\mathbb{R}\)</dt><dd>the real numbers, the possible values of \(X\)</dd></div>
+    </dl>
+    <p>For a coin, let \(X = 1\) for heads and \(X = 0\) for tails. For two dice, let \(S\) be the sum of the faces. The notation \(P(X = 7)\) means "the probability of the event that \(X\) equals 7", which for the sum is \(1/6\). A lowercase \(x\) is a specific value, as in \(P(X = x)\).</p>
+    <ul>
+      <li><strong>Discrete</strong> random variables take values you can list: 0 or 1, the faces of a die, the next token from a vocabulary. They are described by a <strong>probability mass function</strong> (PMF) \(p(x) = P(X = x)\).</li>
+      <li><strong>Continuous</strong> random variables take any value in a range: a height, a waiting time, a weight of a neural network at initialization. They are described by a <strong>probability density function</strong> (PDF), and probabilities are areas under it.</li>
+    </ul>
+    <p>The <a href="math-distributions.html">next page</a> studies both kinds in detail. The <strong>cumulative distribution function</strong> (CDF) \(F(x) = P(X \le x)\) works for both.</p>
+    <p>One important discrete variable is the <strong>indicator</strong> \(\mathbf{1}_A\), which is 1 if event \(A\) happens and 0 otherwise. Its average is \(P(A)\), which links probabilities to expectations (<a href="math-expectation-covariance.html#indicator">expectation page</a>).</p>
+  </section>
+
+  <section id="joint">
+    <h2>9. Joint, Marginal and Conditional Distributions</h2>
+    <p>Often we watch two random variables at once: the hours a user spends and whether they buy, or two pixels of an image. The <strong>joint distribution</strong> gives the probability of every pair of values:</p>
+    <div class="equation">\[ p(x, y) = P(X = x,\; Y = y) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(p(x, y)\)</dt><dd>the joint probability (discrete case) that \(X\) is \(x\) and \(Y\) is \(y\) at the same time</dd></div>
+      <div><dt>\(X, Y\)</dt><dd>two random variables</dd></div>
+      <div><dt>\(x, y\)</dt><dd>specific values of \(X\) and \(Y\)</dd></div>
+      <div><dt>\(,\) inside \(P(\cdot)\)</dt><dd>"and": both conditions hold</dd></div>
+    </dl>
+    <p>For discrete variables the joint distribution is a table. Here is a made-up survey of 100 users. \(X\) is the plan (0 = free, 1 = paid) and \(Y\) is whether they bought an upgrade (0 = no, 1 = yes). The cells are probabilities.</p>
+    <table>
+      <thead><tr><th></th><th>\(Y = 0\) (no upgrade)</th><th>\(Y = 1\) (upgrade)</th><th>Row total: \(p_X(x)\)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">\(X = 0\) (free)</th><td>0.50</td><td>0.10</td><td>0.60</td></tr>
+        <tr><th scope="row">\(X = 1\) (paid)</th><td>0.25</td><td>0.15</td><td>0.40</td></tr>
+        <tr><th scope="row">Column total: \(p_Y(y)\)</th><td>0.75</td><td>0.25</td><td>1.00</td></tr>
+      </tbody>
+    </table>
+    <!-- diagram:m-prob-joint:start -->
+<figure class="diagram" id="fig-m-prob-joint">
+<div class="dg-scroll">
+<svg viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="dg-m-prob-joint-t dg-m-prob-joint-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-m-prob-joint-t">A joint distribution table with its marginals</title>
+<desc id="dg-m-prob-joint-d">Rows are the plan, free or paid. Columns are upgrade, no or yes. The four cells are 0.50, 0.10, 0.25 and 0.15. Row totals 0.60 and 0.40 are the marginal of the plan. Column totals 0.75 and 0.25 are the marginal of upgrade. The grand total is 1.</desc>
+<defs>
+<marker id="dg-m-prob-joint-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dg-m-prob-joint-hh" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head-hl" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="dg-box" x="210" y="70" width="170" height="62" rx="0"/>
+<text class="dg-t" x="295" y="106" text-anchor="middle">0.50</text>
+<rect class="dg-box" x="380" y="70" width="170" height="62" rx="0"/>
+<text class="dg-t" x="465" y="106" text-anchor="middle">0.10</text>
+<rect class="dg-hl-2" x="550" y="70" width="170" height="62" rx="0"/>
+<text class="dg-t" x="635" y="106" text-anchor="middle">0.60</text>
+<rect class="dg-box" x="210" y="138" width="170" height="62" rx="0"/>
+<text class="dg-t" x="295" y="174" text-anchor="middle">0.25</text>
+<rect class="dg-hl" x="380" y="138" width="170" height="62" rx="0"/>
+<text class="dg-t" x="465" y="174" text-anchor="middle">0.15</text>
+<rect class="dg-hl-2" x="550" y="138" width="170" height="62" rx="0"/>
+<text class="dg-t" x="635" y="174" text-anchor="middle">0.40</text>
+<rect class="dg-hl-2" x="210" y="206" width="170" height="62" rx="0"/>
+<text class="dg-t" x="295" y="242" text-anchor="middle">0.75</text>
+<rect class="dg-hl-2" x="380" y="206" width="170" height="62" rx="0"/>
+<text class="dg-t" x="465" y="242" text-anchor="middle">0.25</text>
+<rect class="dg-hl-2" x="550" y="206" width="170" height="62" rx="0"/>
+<text class="dg-t" x="635" y="242" text-anchor="middle">1.00</text>
+<text class="dg-n" x="295" y="56" text-anchor="middle">Y = 0: no upgrade</text>
+<text class="dg-n" x="465" y="56" text-anchor="middle">Y = 1: upgrade</text>
+<text class="dg-n" x="635" y="56" text-anchor="middle">row total: p(x)</text>
+<text class="dg-n" x="194" y="106" text-anchor="end">X = 0: free</text>
+<text class="dg-n" x="194" y="174" text-anchor="end">X = 1: paid</text>
+<text class="dg-n" x="194" y="242" text-anchor="end">column total: p(y)</text>
+<text class="dg-s" x="380" y="300" text-anchor="middle">Highlighted cell 0.15: P(X = 1, Y = 1). P(Y = 1 | X = 1) = 0.15 / 0.40 = 0.375.</text>
+</svg>
+</div>
+<figcaption>Marginals are the totals in the margins. A conditional probability divides a cell by its row (or column) total.</figcaption>
+</figure>
+<!-- diagram:m-prob-joint:end -->
+    <h3>Marginal distributions</h3>
+    <p>If you only care about \(X\), add up over all values of \(Y\). This is called <strong>marginalizing</strong>, because the totals were written in the margins of such tables.</p>
+    <div class="equation">\[ p_X(x) = \sum_{y} p(x, y) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(p_X(x)\)</dt><dd>the marginal probability that \(X = x\), ignoring \(Y\)</dd></div>
+      <div><dt>\(\sum_y\)</dt><dd>add over every possible value \(y\) of \(Y\)</dd></div>
+      <div><dt>\(p(x, y)\)</dt><dd>the joint probability of the pair \((x, y)\)</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> \(p_X(0) = 0.50 + 0.10 = 0.60\) and \(p_X(1) = 0.25 + 0.15 = 0.40\). For \(Y\): \(p_Y(0) = 0.50 + 0.25 = 0.75\) and \(p_Y(1) = 0.10 + 0.15 = 0.25\). For continuous variables the sum becomes an integral, \(p_X(x) = \int p(x, y)\,dy\), as on the <a href="../Calculus/math-integrals-expectations.html#expectation">integrals page</a>.</p>
+    <h3>Conditional distributions</h3>
+    <p>The conditional distribution of \(Y\) given \(X = x\) is the joint divided by the marginal, the same idea as section 5:</p>
+    <div class="equation">\[ p(y \mid x) = \frac{p(x, y)}{p_X(x)} \]</div>
+    <dl class="math-legend">
+      <div><dt>\(p(y \mid x)\)</dt><dd>the probability that \(Y = y\) among the cases where \(X = x\)</dd></div>
+      <div><dt>\(p(x, y)\)</dt><dd>the joint probability of the pair</dd></div>
+      <div><dt>\(p_X(x)\)</dt><dd>the marginal probability of \(X = x\); it rescales the row so it adds up to 1</dd></div>
+    </dl>
+    <p><strong>Worked.</strong> Among free users, the chance of an upgrade is \(p(Y = 1 \mid X = 0) = 0.10/0.60 = 0.1667\). Among paid users it is \(0.15/0.40 = 0.375\). Paid users upgrade more than twice as often. Overall the upgrade rate is \(0.25\). This is conditioning in action: the answer depends on which group you look at.</p>
+    <p>The multiplication rule in distribution form is \(p(x, y) = p_X(x)\,p(y \mid x)\). Every joint distribution splits this way, and this is how models such as autoregressive language models and Bayesian networks factor a big joint distribution into small pieces.</p>
+    <h3>Independence of random variables</h3>
+    <p>\(X\) and \(Y\) are <strong>independent</strong> if the joint is the product of the marginals for every pair:</p>
+    <div class="equation">\[ p(x, y) = p_X(x)\,p_Y(y) \quad \text{for all } x, y \]</div>
+    <dl class="math-legend">
+      <div><dt>\(p(x, y)\)</dt><dd>the joint probability of the pair</dd></div>
+      <div><dt>\(p_X(x)\,p_Y(y)\)</dt><dd>the product of the two marginal probabilities</dd></div>
+      <div><dt>\(\text{for all } x, y\)</dt><dd>the equality must hold for every pair, not just one</dd></div>
+    </dl>
+    <p><strong>Check.</strong> In the table, \(p_X(0)\,p_Y(1) = 0.60 \times 0.25 = 0.15\), but the table says \(p(0, 1) = 0.10\). They differ, so plan and upgrade are <em>not</em> independent. Equivalently, independence means \(p(y \mid x) = p_Y(y)\): knowing \(X\) tells you nothing about \(Y\). Here \(0.1667 \ne 0.25\).</p>
+    <p>One subtle point: <strong>uncorrelated is not the same as independent</strong>. Independence always implies zero correlation, but zero correlation only says there is no <em>linear</em> relationship. The <a href="math-expectation-covariance.html#correlation">expectation page</a> shows a counterexample.</p>
+  </section>
+
+  <section id="ml">
+    <h2>10. Where This Shows Up in ML</h2>
+    <ul>
+      <li><strong>Softmax outputs are a categorical distribution</strong>, a list of probabilities that add up to 1 (next page). Sampling from it is how a model picks a token; see <a href="../../../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-decoding-sampling.html#softmax">logits to probabilities</a>.</li>
+      <li><strong>Cross-entropy loss</strong> is the negative log probability the model gave to the correct answer. See <a href="../../../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-llms.html#sec12">the training objective</a>.</li>
+      <li><strong>Logistic regression</strong> models \(P(Y = 1 \mid x)\) with a sigmoid. See <a href="../../../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-classical-ml.html#logistic-regression">logistic regression</a>.</li>
+      <li><strong>Sequence probability</strong> is the chain rule of section 5, and perplexity is built from it.</li>
+      <li><strong>Bayes and base rates</strong> explain why precision collapses for rare events, and why a posterior depends on the prior.</li>
+      <li><strong>Independence</strong> is assumed when a minibatch loss is treated as a sum over examples, and when naive Bayes multiplies feature probabilities.</li>
+    </ul>
+        <h3>Speculative decoding and verifier posteriors (2025-2026) <span class="chip chip-trend">trending</span></h3>
+    <p>Modern LLM serving speeds up generation using <strong>speculative decoding</strong>: a tiny draft model proposes tokens from \(q(x)\), and the large target model checks them in parallel under \(p(x)\). To guarantee the exact same output distribution as the target model alone, a draft token \(x\) is accepted with probability:</p>
+    <div class="math-block">\[ \alpha(x) = \min\left(1, \frac{p(x)}{q(x)}\right) \]</div>
+    <dl class="math-legend">
+      <div><dt>\(\alpha(x)\)</dt><dd>the probability of accepting the draft model's proposed token \(x\)</dd></div>
+      <div><dt>\(p(x)\)</dt><dd>the target model's conditional probability for token \(x\) given the prefix</dd></div>
+      <div><dt>\(q(x)\)</dt><dd>the draft model's conditional probability for token \(x\) given the prefix</dd></div>
+      <div><dt>\(\min(1, \cdot)\)</dt><dd>caps the ratio at 1 so acceptance is always a valid probability</dd></div>
+    </dl>
+    <p>If rejected, a replacement token is sampled from the normalized residual \(\max(0, p(x) - q(x))\). By the law of total probability, the final token has exact probability \(p(x)\). <strong>Worked:</strong> if the draft gives \(q(\text{"cat"}) = 0.40\) and the target gives \(p(\text{"cat"}) = 0.30\), we accept with probability \(0.30 / 0.40 = 0.75\) and resample on the remaining \(0.25\). The limitation is that if draft and target disagree often (high distribution shift), acceptance drops and extra draft calls waste compute.</p>
+    <p>The same conditional reasoning appears in <strong>test-time compute</strong> (2025-2026): when a reasoning model samples multiple candidate solutions and a verifier checks them, Bayes' rule updates the posterior probability over answers given the verifier's pass/fail signal. Weighting candidates by posterior probability beats unweighted majority voting when verifier false-positive rates are known.</p>
+    <p><strong>Try it:</strong> the <a href="../../../Interactive Labs/distribution-explorer.html">Distribution Explorer lab</a> lets you change the parameters of common distributions and watch the PMF, PDF and CDF move.</p>
+  </section>
+
+  <section id="code">
+    <h2>11. In Code</h2>
+    <pre><code class="language-python">import numpy as np
+from itertools import product
+
+# Two dice: all 36 outcomes
+out = list(product(range(1, 7), repeat=2))
+print(len(out))                                              # 36
+print(sum(a + b == 7 for a, b in out) / 36)                   # 0.16666666666666666
+print(1 - (5/6)**4)                                          # 0.5177469135802468  at least one six in 4 rolls
+
+# Bayes with counts out of 10,000
+sick, healthy = 100, 9900
+tp, fp = 0.99 * sick, 0.05 * healthy
+print(tp, fp, tp / (tp + fp))                                # 99.0 495.0 0.16666666666666666
+prior = 1/6
+print(0.99*prior / (0.99*prior + 0.05*(1 - prior)))          # 0.7983870967741935  after a second positive
+
+# Joint table: rows = plan (free, paid), columns = upgrade (no, yes)
+J = np.array([[0.50, 0.10],
+              [0.25, 0.15]])
+px, py = J.sum(axis=1), J.sum(axis=0)
+print(px, py)                                                # [0.6 0.4] [0.75 0.25]
+print(J[0, 1] / px[0], J[1, 1] / px[1])                       # 0.16666666666666669 0.375
+print(np.round(np.outer(px, py), 3))                          # [[0.45 0.15] [0.3 0.1]]  what independence would give</code></pre>
+    <p>All outputs were produced by running this code (NumPy 2, Python 3.13). The comments show what each line prints.</p>
+  </section>
+
+  <section id="mistakes">
+    <h2>12. Common Mistakes</h2>
+    <ul>
+      <li><strong>Adding probabilities of overlapping events.</strong> \(P(A \cup B) = P(A) + P(B)\) only when \(A\) and \(B\) are disjoint. Otherwise subtract \(P(A \cap B)\).</li>
+      <li><strong>Confusing \(P(A \mid B)\) with \(P(B \mid A)\).</strong> The chance of a positive test given disease (99%) is not the chance of disease given a positive test (16.7%). This is the prosecutor's fallacy.</li>
+      <li><strong>Ignoring the base rate.</strong> A test's accuracy says nothing alone; rare events make false alarms dominate.</li>
+      <li><strong>Treating disjoint events as independent.</strong> Disjoint events with positive probability are dependent.</li>
+      <li><strong>Multiplying probabilities of dependent events.</strong> \(P(A \cap B) = P(A)P(B)\) needs independence. In general use \(P(A)P(B \mid A)\).</li>
+      <li><strong>Thinking uncorrelated means independent.</strong> Independence is stronger than zero correlation.</li>
+      <li><strong>Conditioning on an event of probability zero</strong>, which divides by zero and is undefined.</li>
+    </ul>
+  </section>
+
+  <section id="practice">
+    <h2>13. Practice Problems</h2>
+    <h3>Problem 1: counting outcomes</h3>
+    <p>Two fair dice are rolled. What is the probability that the sum is at least 10?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>The outcomes are: sum 10: (4, 6), (5, 5), (6, 4); sum 11: (5, 6), (6, 5); sum 12: (6, 6). That is \(3 + 2 + 1 = 6\) outcomes out of 36, so \(6/36 = 1/6 \approx 0.1667\).</p>
+    </details>
+    <h3>Problem 2: inclusion-exclusion</h3>
+    <p>In a group of users, 40% use feature A, 30% use feature B and 15% use both. What share uses A or B? What share uses neither?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>\(P(A \cup B) = 0.40 + 0.30 - 0.15 = 0.55\). Neither: \(1 - 0.55 = 0.45\), by the complement rule.</p>
+    </details>
+    <h3>Problem 3: at least one</h3>
+    <p>A model answers a question correctly with probability 0.3 on each independent try. What is the chance that at least one of 5 tries is correct?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>Use the complement: \(1 - 0.7^5 = 1 - 0.16807 = 0.83193\). This is the idea behind "pass@k" scores for code models: the chance that at least one of \(k\) samples passes.</p>
+    </details>
+    <h3>Problem 4: conditional probability</h3>
+    <p>A card is drawn from a standard deck of 52 cards. Given that it is a face card (jack, queen or king: 12 cards), what is the chance it is a king?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>There are 4 kings, all face cards. \(P(\text{king} \mid \text{face}) = 4/12 = 1/3\). With the formula: \((4/52)/(12/52) = 1/3\).</p>
+    </details>
+    <h3>Problem 5: total probability</h3>
+    <p>A spam filter sees 20% spam. 90% of spam contains the word "offer", and 10% of non-spam does. What is the chance that a random email contains "offer"?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>\(P(\text{offer}) = 0.9 \times 0.2 + 0.1 \times 0.8 = 0.18 + 0.08 = 0.26\).</p>
+    </details>
+    <h3>Problem 6: Bayes with spam</h3>
+    <p>Using problem 5, an email contains "offer". What is the chance it is spam?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>\(P(\text{spam} \mid \text{offer}) = 0.18/0.26 = 0.6923\). The word raises the chance of spam from the prior 20% to about 69%.</p>
+    </details>
+    <h3>Problem 7: independence check</h3>
+    <p>A joint table has \(p(0, 0) = 0.2\), \(p(0, 1) = 0.3\), \(p(1, 0) = 0.2\), \(p(1, 1) = 0.3\), with rows indexed by \(X\). Are \(X\) and \(Y\) independent?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>Marginals: \(p_X(0) = 0.5\), \(p_X(1) = 0.5\), \(p_Y(0) = 0.4\), \(p_Y(1) = 0.6\). Products: \(0.5 \times 0.4 = 0.2\), \(0.5 \times 0.6 = 0.3\), which match every cell. So yes, they are independent.</p>
+    </details>
+    <h3>Problem 8: joint and conditional</h3>
+    <p>In the survey table of section 9, find \(P(X = 1 \mid Y = 1)\): the chance that a user who upgraded is on the paid plan.</p>
+    <details>
+      <summary>Solution</summary>
+      <p>\(P(X = 1, Y = 1) = 0.15\) and \(P(Y = 1) = 0.25\), so \(0.15/0.25 = 0.6\). This is Bayes' theorem in table form: of the 25% who upgrade, 15% are paid users.</p>
+    </details>
+    <h3>Problem 9: the chain rule</h3>
+    <p>A language model gives \(P(x_1) = 0.5\), \(P(x_2 \mid x_1) = 0.4\) and \(P(x_3 \mid x_1, x_2) = 0.1\). What is the probability of the three-token sequence? What is its negative log probability (natural log)?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>\(0.5 \times 0.4 \times 0.1 = 0.02\). The negative log is \(-\ln 0.02 = 3.9120\). Adding \(-\ln 0.5 - \ln 0.4 - \ln 0.1 = 0.6931 + 0.9163 + 2.3026 = 3.9120\) gives the same, which is why training adds log losses.</p>
+    </details>
+    <h3>Problem 10: a rare event</h3>
+    <p>A fraud model flags 1% of legitimate payments and catches 95% of fraud. Fraud is 0.2% of payments. If a payment is flagged, what is the chance it is fraud?</p>
+    <details>
+      <summary>Solution</summary>
+      <p>Out of 100,000 payments: 200 frauds, of which \(0.95 \times 200 = 190\) are flagged; 99,800 legitimate, of which \(0.01 \times 99{,}800 = 998\) are flagged. So \(190/(190 + 998) = 190/1188 \approx 0.1599\). Only about 16% of flagged payments are fraud, even though the model catches 95% of fraud.</p>
+    </details>
+  </section>
+
+  <section id="cheat-sheet">
+    <h2>14. Cheat Sheet</h2>
+    <table>
+      <thead><tr><th>Idea</th><th>Formula or fact</th></tr></thead>
+      <tbody>
+        <tr><td>Axioms</td><td>\(P(A) \ge 0\); \(P(\Omega) = 1\); add for disjoint events</td></tr>
+        <tr><td>Complement</td><td>\(P(A^c) = 1 - P(A)\)</td></tr>
+        <tr><td>Inclusion-exclusion</td><td>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)</td></tr>
+        <tr><td>Equally likely outcomes</td><td>\(P(A) = |A|/|\Omega|\)</td></tr>
+        <tr><td>Conditional</td><td>\(P(A \mid B) = P(A \cap B)/P(B)\)</td></tr>
+        <tr><td>Multiplication / chain rule</td><td>\(P(A \cap B) = P(B)P(A \mid B)\); sequences: product of conditionals</td></tr>
+        <tr><td>Total probability</td><td>\(P(A) = \sum_i P(A \mid B_i)P(B_i)\)</td></tr>
+        <tr><td>Bayes</td><td>\(P(A \mid B) = P(B \mid A)P(A)/P(B)\); posterior \(\propto\) likelihood \(\times\) prior</td></tr>
+        <tr><td>Independence</td><td>\(P(A \cap B) = P(A)P(B)\); for variables \(p(x, y) = p_X(x)p_Y(y)\)</td></tr>
+        <tr><td>Marginal</td><td>\(p_X(x) = \sum_y p(x, y)\)</td></tr>
+        <tr><td>Conditional distribution</td><td>\(p(y \mid x) = p(x, y)/p_X(x)\)</td></tr>
+        <tr><td>Base rate trap</td><td>1% sick, 99% sensitive, 5% false positive: positive means 16.7% sick</td></tr>
+      </tbody>
+    </table>
+    <p>Symbols in the table: \(A\) and \(B\) are events, \(\Omega\) is the sample space, \(B_i\) are pieces of a split, \(X\) and \(Y\) are random variables, \(|A|\) counts outcomes, and \(\propto\) means "proportional to".</p>
+    <p class="refer-link"><small>Sources: <a href="https://mml-book.github.io/" rel="noopener noreferrer">Deisenroth, Faisal and Ong, Mathematics for Machine Learning (2020), chapter 6</a> &middot; <a href="https://www.deeplearningbook.org/" rel="noopener noreferrer">Goodfellow, Bengio and Courville, Deep Learning, chapter 3</a> &middot; <a href="https://seeing-theory.brown.edu/basic-probability/index.html" rel="noopener noreferrer">Seeing Theory, Brown University: basic probability</a></small></p>
+  </section>
+
+
+
+  <!-- prev-next:start -->
+  <nav class="prev-next" aria-label="Reading order">
+    <a class="prev-next-prev" href="../Calculus/math-integrals-expectations.html" rel="prev"><span class="prev-next-label">&larr; Previous</span><span class="prev-next-title">Integrals and Expectations</span></a>
+    <a class="prev-next-next" href="math-distributions.html" rel="next"><span class="prev-next-label">Next &rarr;</span><span class="prev-next-title">Probability Distributions</span></a>
+    <p class="prev-next-step">Page 23 of 25 in the suggested reading order</p>
+  </nav>
+  <!-- prev-next:end -->
+
+  <nav class="page-footer-nav">
+    <p>Related: <a href="../Calculus/math-integrals-expectations.html">Integrals and Expectations</a> &middot; <a href="math-distributions.html">Probability Distributions</a> &middot; <a href="math-expectation-covariance.html">Expectation, Variance and Covariance</a> &middot; <a href="../../../Interactive Labs/distribution-explorer.html">Distribution Explorer lab</a> &middot; <a href="../../../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-decoding-sampling.html">Decoding &amp; Sampling</a> &middot; <a href="../../../interview-guide/ai-engineer/classic-ml.html#threshold">Thresholds and Calibration</a></p>
+    <p><a href="../math-for-ml-learn.html">Back to Math for ML &amp; DL Learn</a></p>
+  </nav>
+</main>
+
+<footer>
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <a class="topbar-brand" href="../../../index.html"><img src="../../../assets/logo.svg" alt="" width="30" height="30"><span>Engineering<b>KB</b></span></a>
+      <p>Free, beginner-friendly guides to AI, systems, and infrastructure, with worked examples and interactive labs. Maintained by <a href="https://github.com/saqlain2204" rel="noopener noreferrer">@saqlain2204</a>.</p>
+    </div>
+    <ul class="site-footer-links">
+      <li><a href="../../../AI Engineer/ai-engineering.html">AI Engineering</a></li>
+      <li><a href="../../../CS-Fundamentals/cs-fundamentals.html">CS Fundamentals</a></li>
+      <li><a href="../../../Docker-Kubernetes/docker-kubernetes.html">Docker &amp; K8s</a></li>
+      <li><a href="../../../Graph ML/graph-ml.html">Graph ML</a></li>
+      <li><a href="../../../Math-for-ML/math-for-ml.html">Math for ML</a></li>
+      <li><a href="../../../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../../../roadmaps/index.html">Roadmaps</a></li>
+      <li><a href="../../../Interactive Labs/index.html">Labs</a></li>
+      <li><a href="../../../AI Engineer/research/research-hub.html">Research</a></li>
+      <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contribute</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/search.js" defer></script>
+</body>
+</html>

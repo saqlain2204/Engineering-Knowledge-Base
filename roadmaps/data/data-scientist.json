@@ -1,0 +1,1412 @@
+{
+  "id": "data-scientist",
+  "title": "Data Scientist Roadmap",
+  "subtitle": "From zero to running experiments, building causal and predictive models, and driving product decisions with data",
+  "updated": "2026-12-19",
+  "hoursPerWeek": 10,
+  "levels": {
+    "core": "Learn this. Almost every data scientist job expects it.",
+    "recommended": "Learn this soon. It makes you much stronger, and many teams ask for it.",
+    "optional": "Learn this when your team or interests need it."
+  },
+  "stages": [
+    {
+      "id": "foundations",
+      "title": "Programming and data foundations",
+      "summary": "Write clean Python and SQL, work with Git, and inspect messy datasets fast.",
+      "nodes": [
+        "python-ds",
+        "git-workflow",
+        "sql-core",
+        "sql-windows",
+        "duckdb-polars",
+        "eda-cleaning"
+      ]
+    },
+    {
+      "id": "math-stats",
+      "title": "Math, probability and statistics",
+      "summary": "Read formulas, reason about uncertainty, and tell real signal from random noise.",
+      "nodes": [
+        "math-la",
+        "prob-basics",
+        "prob-distributions",
+        "expectation-clt",
+        "stat-inference",
+        "bayesian-stats"
+      ]
+    },
+    {
+      "id": "data-warehousing",
+      "title": "Warehouses, pipelines and semantic layers",
+      "summary": "Turn raw event streams into trusted tables and governed company metrics.",
+      "nodes": [
+        "schema-modeling",
+        "lakehouse-iceberg",
+        "dbt-pipelines",
+        "semantic-layers",
+        "data-quality"
+      ]
+    },
+    {
+      "id": "experiments-causal",
+      "title": "Experimentation and causal inference",
+      "summary": "Design trustworthy A/B tests, cut variance, and estimate causal effects when you cannot randomize.",
+      "nodes": [
+        "ab-testing",
+        "power-sample-size",
+        "cuped-variance-reduction",
+        "quasi-experiments",
+        "causal-uplift"
+      ]
+    },
+    {
+      "id": "core-ml",
+      "title": "Core machine learning",
+      "summary": "Build tabular models, engineer leak-free features, and measure honest calibrated performance.",
+      "nodes": [
+        "supervised-ml",
+        "trees-boosting",
+        "unsupervised-ml",
+        "feature-engineering",
+        "eval-calibration"
+      ]
+    },
+    {
+      "id": "genai-ds",
+      "title": "Deep learning and GenAI for data scientists",
+      "summary": "Use embeddings, structured LLM outputs, AI-assisted analytics and statistical evals.",
+      "nodes": [
+        "embeddings-nn",
+        "llms-structured",
+        "ai-assisted-analytics",
+        "ai-evals-ds"
+      ]
+    },
+    {
+      "id": "production-impact",
+      "title": "Production, monitoring and business impact",
+      "summary": "Ship reproducible work, catch silent drift, and turn analysis into clear decisions.",
+      "nodes": [
+        "reproducibility",
+        "batch-serving",
+        "ml-observability",
+        "product-metrics",
+        "storytelling"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "product-exp",
+      "title": "Product and Experimentation DS",
+      "summary": "Own metric design, marketplace experiments and sequential decision-making.",
+      "nodes": [
+        "prod-1",
+        "prod-2",
+        "prod-3"
+      ]
+    },
+    {
+      "id": "causal-econ",
+      "title": "Causal Inference and Econometrics",
+      "summary": "Estimate policy and pricing effects when clean randomization is impossible.",
+      "nodes": [
+        "caus-1",
+        "caus-2",
+        "caus-3"
+      ]
+    },
+    {
+      "id": "applied-ml-forecast",
+      "title": "Applied ML and Forecasting",
+      "summary": "Build demand forecasts, fraud detectors and ranking systems.",
+      "nodes": [
+        "aml-1",
+        "aml-2",
+        "aml-3"
+      ]
+    },
+    {
+      "id": "analytics-eng",
+      "title": "Analytics Engineering and BI",
+      "summary": "Design warehouse schemas, metric governance and real-time reporting.",
+      "nodes": [
+        "ae-1",
+        "ae-2",
+        "ae-3"
+      ]
+    },
+    {
+      "id": "decision-genai",
+      "title": "Decision Science and GenAI Analytics",
+      "summary": "Combine optimization, Monte Carlo simulation and governed AI analytics.",
+      "nodes": [
+        "dec-1",
+        "dec-2",
+        "dec-3"
+      ]
+    }
+  ],
+  "nodes": {
+    "python-ds": {
+      "title": "Python for data work",
+      "level": "core",
+      "time": "3 to 4 weeks",
+      "what": "Writing readable Python scripts, notebooks and reusable modules for data analysis.",
+      "why": "Python is the shared language of data analysis, experimentation and machine learning.",
+      "learn": [
+        "Variables, functions, comprehensions and virtual environments",
+        "Vectorized array math with NumPy",
+        "Writing testable functions instead of giant notebooks",
+        "Handling dates, JSON and Parquet files"
+      ],
+      "prereqs": [],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://docs.python.org/3/tutorial/",
+          "title": "Official Python tutorial"
+        },
+        {
+          "type": "external",
+          "href": "https://numpy.org/doc/stable/user/quickstart.html",
+          "title": "NumPy quickstart"
+        }
+      ]
+    },
+    "git-workflow": {
+      "title": "Git and code review",
+      "level": "core",
+      "time": "1 week",
+      "what": "Branching, committing, rebasing and reviewing pull requests for notebooks, SQL and Python.",
+      "why": "Modern data teams version every dbt model, metric definition and analysis script.",
+      "learn": [
+        "Branches, pull requests and clean commit messages",
+        "Reviewing SQL and Python diffs",
+        "Keeping secrets and raw CSVs out of Git"
+      ],
+      "prereqs": [
+        "python-ds"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://git-scm.com/book/en/v2",
+          "title": "Pro Git book"
+        }
+      ]
+    },
+    "sql-core": {
+      "title": "SQL fundamentals and joins",
+      "level": "core",
+      "time": "2 to 3 weeks",
+      "what": "Filtering, joining, grouping and reading query execution plans on relational tables.",
+      "why": "Nearly 80% of 2026 data scientist job posts test SQL first because company data lives in warehouses.",
+      "learn": [
+        "INNER, LEFT and FULL joins without duplicating rows",
+        "GROUP BY, HAVING and NULL-safe logic",
+        "CTEs for readable multi-step queries",
+        "Reading EXPLAIN plans to avoid full table scans"
+      ],
+      "prereqs": [],
+      "links": [
+        {
+          "type": "kb",
+          "href": "CS-Fundamentals/learn/Databases/dbms-joins-execution.html"
+        },
+        {
+          "type": "kb",
+          "href": "CS-Fundamentals/learn/Databases/dbms-indexing-btrees-query-plans.html"
+        }
+      ]
+    },
+    "sql-windows": {
+      "title": "Advanced SQL and window functions",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "Computing rolling averages, funnels, sessionization and cohort retention inside SQL.",
+      "why": "Window functions turn slow Python loops into fast warehouse queries.",
+      "learn": [
+        "ROW_NUMBER, RANK and DENSE_RANK",
+        "LAG and LEAD for session gaps and funnels",
+        "PARTITION BY and moving frame clauses",
+        "Cohort retention tables in pure SQL"
+      ],
+      "prereqs": [
+        "sql-core"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "CS-Fundamentals/learn/Databases/dbms-sql-aggregation-window-functions.html"
+        }
+      ]
+    },
+    "duckdb-polars": {
+      "title": "DuckDB and Polars",
+      "level": "recommended",
+      "time": "1 to 2 weeks",
+      "what": "In-process columnar SQL (DuckDB) and multi-threaded DataFrames (Polars) for local analytics.",
+      "why": "They process tens of gigabytes of Parquet files on a laptop in seconds without spinning up a cluster.",
+      "trending": "In 2025-2026, DuckDB and Polars have largely replaced pandas as the default local analytics stack for medium-to-large datasets.",
+      "gap": "Dedicated DuckDB and Polars guide for tabular analytics.",
+      "learn": [
+        "Querying Parquet and S3 directly with DuckDB SQL",
+        "Polars lazy frames, expressions and predicate pushdown",
+        "Zero-copy handoff via Apache Arrow",
+        "When to stay local vs move to a warehouse"
+      ],
+      "prereqs": [
+        "python-ds",
+        "sql-windows"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://duckdb.org/docs/stable/",
+          "title": "DuckDB documentation"
+        },
+        {
+          "type": "external",
+          "href": "https://docs.pola.rs/",
+          "title": "Polars user guide"
+        }
+      ]
+    },
+    "eda-cleaning": {
+      "title": "Exploratory data analysis and visualization",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "Checking distributions, missingness, outliers, unit mismatches and plotting clear charts.",
+      "why": "Most modeling mistakes come from bad joins, silent nulls or target leakage caught during EDA.",
+      "learn": [
+        "Summary quantiles, skew and missing-data mechanisms",
+        "Detecting duplicate keys and survivorship bias",
+        "Clear charts: small multiples, log scales and error bars"
+      ],
+      "prereqs": [
+        "python-ds",
+        "sql-core"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://seaborn.pydata.org/tutorial.html",
+          "title": "Seaborn visualization tutorial"
+        }
+      ]
+    },
+    "math-la": {
+      "title": "Math notation and linear algebra",
+      "level": "core",
+      "time": "3 weeks",
+      "what": "Vectors, matrices, dot products, projections, least squares and PCA.",
+      "why": "Regression, dimensionality reduction and embeddings are all linear algebra under the hood.",
+      "learn": [
+        "Reading sums, vectors and matrix products",
+        "Dot products, norms and cosine similarity",
+        "Orthogonal projection and ordinary least squares",
+        "SVD and PCA for tabular compression"
+      ],
+      "prereqs": [
+        "python-ds"
+      ],
+      "links": [
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Foundations/math-notation-sets-functions.html"
+        },
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Linear-Algebra/math-vectors-norms-dot-product.html"
+        },
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Linear-Algebra/math-orthogonality-projections.html"
+        },
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Linear-Algebra/math-pca.html"
+        }
+      ]
+    },
+    "prob-basics": {
+      "title": "Probability rules, Bayes and random variables",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "Sample spaces, conditional probability, independence, joint distributions and Bayes' theorem.",
+      "why": "Every metric ratio, false-positive rate and conversion funnel relies on conditional probability.",
+      "learn": [
+        "Axioms, complements and union bounds",
+        "Conditional probability and the chain rule",
+        "Bayes' theorem and the base-rate trap",
+        "Joint, marginal and conditional tables"
+      ],
+      "prereqs": [
+        "math-la"
+      ],
+      "links": [
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Probability/math-probability-basics.html"
+        }
+      ]
+    },
+    "prob-distributions": {
+      "title": "Probability distributions",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "Bernoulli, binomial, categorical, Poisson, uniform, Gaussian, multivariate Gaussian and the exponential family.",
+      "why": "Picking the right likelihood and loss function starts with matching data to its distribution.",
+      "learn": [
+        "PMF, PDF and CDF intuition",
+        "Discrete models: Bernoulli, binomial, categorical, Poisson",
+        "Continuous models: uniform, Gaussian, exponential, multivariate Gaussian",
+        "Why exponential families unify GLMs and cross-entropy"
+      ],
+      "prereqs": [
+        "prob-basics"
+      ],
+      "links": [
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Probability/math-distributions.html"
+        },
+        {
+          "type": "lab",
+          "href": "Interactive Labs/distribution-explorer.html"
+        }
+      ]
+    },
+    "expectation-clt": {
+      "title": "Expectation, covariance, LLN, CLT and Monte Carlo",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "Expectation, variance, covariance matrices, Law of Large Numbers, Central Limit Theorem and Monte Carlo simulation.",
+      "why": "Standard errors, confidence intervals and simulation-based forecasts all rest on LLN and CLT.",
+      "learn": [
+        "Linearity of expectation and variance rules",
+        "Covariance matrices and correlation pitfalls",
+        "Why standard error shrinks with the square root of sample size",
+        "Monte Carlo and importance sampling"
+      ],
+      "prereqs": [
+        "prob-distributions"
+      ],
+      "links": [
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Probability/math-expectation-covariance.html"
+        },
+        {
+          "type": "lab",
+          "href": "Interactive Labs/distribution-explorer.html"
+        }
+      ]
+    },
+    "stat-inference": {
+      "title": "Statistical inference and hypothesis testing",
+      "level": "core",
+      "time": "3 weeks",
+      "what": "Estimators, confidence intervals, p-values, t-tests, chi-square tests, bootstrap and multiple testing.",
+      "why": "Product decisions fail when teams confuse statistical significance with practical effect size.",
+      "gap": "Math for ML Part 4 (Statistics: MLE, hypothesis tests, bootstrap) is next on the syllabus.",
+      "learn": [
+        "Point estimates, bias-variance and confidence intervals",
+        "p-values, Type I and Type II errors",
+        "Non-parametric bootstrap for skewed revenue metrics",
+        "Bonferroni and Benjamini-Hochberg FDR control"
+      ],
+      "prereqs": [
+        "expectation-clt"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://seeing-theory.brown.edu/frequentist-inference/index.html",
+          "title": "Seeing Theory: Frequentist Inference"
+        },
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Probability/math-expectation-covariance.html#lln-clt"
+        }
+      ]
+    },
+    "bayesian-stats": {
+      "title": "Bayesian inference and hierarchical models",
+      "level": "recommended",
+      "time": "2 to 3 weeks",
+      "what": "Priors, likelihoods, posteriors, credible intervals and partial pooling across sparse groups.",
+      "why": "Bayesian shrinkage stabilizes conversion estimates for small segments and low-traffic tests.",
+      "gap": "Math for ML Part 4 MAP and Bayesian inference page.",
+      "learn": [
+        "Beta-Binomial conjugate updates",
+        "Credible intervals vs confidence intervals",
+        "Hierarchical partial pooling for cold-start segments",
+        "MCMC diagnostics with PyMC"
+      ],
+      "prereqs": [
+        "stat-inference"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://www.pymc.io/projects/docs/en/stable/learn.html",
+          "title": "PyMC Bayesian modeling tutorials"
+        }
+      ]
+    },
+    "schema-modeling": {
+      "title": "Relational modeling and normalization",
+      "level": "core",
+      "time": "1 to 2 weeks",
+      "what": "Primary/foreign keys, normalization vs star schemas, grain and slowly changing dimensions.",
+      "why": "Knowing table grain prevents double-counting revenue and broken joins.",
+      "learn": [
+        "1NF through 3NF vs analytical star schemas",
+        "Fact tables vs dimension tables",
+        "Slowly changing dimensions (SCD Type 2)",
+        "Entity-event schemas for product telemetry"
+      ],
+      "prereqs": [
+        "sql-windows"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "CS-Fundamentals/learn/Databases/dbms-normalization-schema-design.html"
+        }
+      ]
+    },
+    "lakehouse-iceberg": {
+      "title": "Cloud warehouses and open lakehouses (Iceberg)",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Columnar storage, partitioning, clustering and open table formats like Apache Iceberg.",
+      "why": "Data scientists query multi-terabyte tables on Snowflake, BigQuery, Databricks or Iceberg catalogs.",
+      "trending": "In 2025-2026, Apache Iceberg became the default open table format across Snowflake, Databricks, AWS and BigQuery.",
+      "gap": "Lakehouse storage and Iceberg table format guide.",
+      "learn": [
+        "Columnar Parquet files and partition pruning",
+        "ACID snapshots and time travel in Iceberg",
+        "Cost-aware querying on cloud warehouses"
+      ],
+      "prereqs": [
+        "schema-modeling"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://iceberg.apache.org/docs/latest/",
+          "title": "Apache Iceberg documentation"
+        }
+      ]
+    },
+    "dbt-pipelines": {
+      "title": "dbt and modular SQL transformations",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "Building DAGs of tested, documented SQL models from raw tables to analytics marts.",
+      "why": "Data scientists increasingly own upstream feature and metric tables in dbt.",
+      "gap": "dbt transformation and testing workflow guide.",
+      "learn": [
+        "Staging, intermediate and mart layers",
+        "Incremental models and snapshots",
+        "Schema tests (unique, not_null, accepted_values)"
+      ],
+      "prereqs": [
+        "schema-modeling",
+        "git-workflow"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://docs.getdbt.com/docs/introduction",
+          "title": "dbt documentation"
+        }
+      ]
+    },
+    "semantic-layers": {
+      "title": "Semantic layers and metric stores",
+      "level": "recommended",
+      "time": "1 week",
+      "what": "Defining KPIs (ARR, active users, conversion) once in code so BI tools and AI agents agree.",
+      "why": "Eliminates metric drift where three dashboards report three different revenue numbers.",
+      "trending": "In 2025-2026, semantic layers (dbt Semantic Layer, Cube) became essential infrastructure to ground AI self-serve analytics.",
+      "gap": "Semantic layer and metric governance guide.",
+      "learn": [
+        "Defining dimensions, measures and time spines in YAML",
+        "Preventing fan-out join bugs in metric definitions",
+        "Exposing governed metrics to BI and LLM tools"
+      ],
+      "prereqs": [
+        "dbt-pipelines"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl",
+          "title": "dbt Semantic Layer docs"
+        }
+      ]
+    },
+    "data-quality": {
+      "title": "Data contracts and quality checks",
+      "level": "core",
+      "time": "1 week",
+      "what": "Catching broken upstream events, freshness delays and schema drift before models silently degrade.",
+      "why": "A great model trained on corrupted event logs still makes bad decisions.",
+      "learn": [
+        "Freshness, volume and null-rate SLAs",
+        "Schema contracts with Pydantic or Great Expectations",
+        "Detecting logging regressions after app releases"
+      ],
+      "prereqs": [
+        "dbt-pipelines",
+        "eda-cleaning"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://docs.greatexpectations.io/docs/home/",
+          "title": "Great Expectations docs"
+        }
+      ]
+    },
+    "ab-testing": {
+      "title": "A/B testing fundamentals",
+      "level": "core",
+      "time": "2 to 3 weeks",
+      "what": "Randomization units, guardrail metrics, sample ratio mismatch (SRM) and experiment hygiene.",
+      "why": "Controlled experiments are the gold standard for proving a product or ML change actually works.",
+      "gap": "Dedicated online experimentation and A/B testing guide.",
+      "learn": [
+        "User vs session vs cluster randomization",
+        "Checking Sample Ratio Mismatch (SRM) with chi-square",
+        "Primary metric vs guardrail metrics",
+        "Avoiding peeking and novelty effects"
+      ],
+      "prereqs": [
+        "stat-inference"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://experimentguide.com/",
+          "title": "Trustworthy Online Controlled Experiments (Kohavi et al.)"
+        }
+      ]
+    },
+    "power-sample-size": {
+      "title": "Power analysis and sequential testing",
+      "level": "core",
+      "time": "1 to 2 weeks",
+      "what": "Computing minimum detectable effect (MDE), required duration and valid always-valid p-values.",
+      "why": "Underpowered tests waste engineering months and ship noisy false negatives.",
+      "learn": [
+        "Relating variance, MDE, alpha and 80% power",
+        "Ratio metrics and the delta method",
+        "Group sequential testing and mSPRT for early stopping"
+      ],
+      "prereqs": [
+        "ab-testing"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://www.evanmiller.org/ab-testing/sample-size.html",
+          "title": "Evan Miller sample size calculator & notes"
+        }
+      ]
+    },
+    "cuped-variance-reduction": {
+      "title": "Variance reduction: CUPED and CUPAC",
+      "level": "recommended",
+      "time": "1 to 2 weeks",
+      "what": "Using pre-experiment covariates or ML predictions to shrink metric variance without biasing the test.",
+      "why": "CUPED routinely cuts required experiment sample sizes by 20% to 50%.",
+      "trending": "CUPED and ML-powered CUPAC moved from big-tech papers to standard interview and production expectations in 2025-2026.",
+      "gap": "CUPED and CUPAC worked derivation and code guide.",
+      "learn": [
+        "Control variate derivation Y_cuped = Y - theta(X - E[X])",
+        "Optimal theta = Cov(Y, X) / Var(X)",
+        "CUPAC: using out-of-fold ML predictions as X",
+        "Handling new users with missing pre-experiment data"
+      ],
+      "prereqs": [
+        "power-sample-size",
+        "expectation-clt"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf",
+          "title": "Original CUPED paper (Deng et al.)"
+        },
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Probability/math-expectation-covariance.html#covariance"
+        }
+      ]
+    },
+    "quasi-experiments": {
+      "title": "Quasi-experiments: DiD and synthetic controls",
+      "level": "recommended",
+      "time": "2 to 3 weeks",
+      "what": "Measuring causal impact when you cannot randomize users (pricing changes, TV ads, regional launches).",
+      "why": "Many high-stakes business decisions happen at the market or city level.",
+      "gap": "Causal inference and quasi-experiments guide.",
+      "learn": [
+        "Difference-in-Differences (DiD) and parallel trends checks",
+        "Staggered adoption pitfalls",
+        "Synthetic control and GeoLift designs",
+        "Placebo tests to validate assumptions"
+      ],
+      "prereqs": [
+        "ab-testing"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://mixtape.scunning.com/",
+          "title": "Causal Inference: The Mixtape (Cunningham)"
+        }
+      ]
+    },
+    "causal-uplift": {
+      "title": "Causal graphs and uplift modeling",
+      "level": "recommended",
+      "time": "2 to 3 weeks",
+      "what": "DAGs, confounding, d-separation, propensity scores and estimating individual treatment effects (CATE).",
+      "why": "Targeting incentives by uplift instead of raw conversion probability saves huge marketing spend.",
+      "trending": "Causal inference and uplift modeling surged across 2025-2026 DS job postings as companies optimize marketing and retention ROI.",
+      "gap": "Causal DAGs and uplift modeling guide.",
+      "learn": [
+        "Confounders, mediators and colliders in DAGs",
+        "Inverse propensity weighting (IPW) and overlap checks",
+        "T-learner, X-learner and Causal Forests for uplift",
+        "Evaluating uplift with Qini curves"
+      ],
+      "prereqs": [
+        "quasi-experiments"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://matheusfacure.github.io/python-causality-handbook/",
+          "title": "Causal Inference for the Brave and True"
+        }
+      ]
+    },
+    "supervised-ml": {
+      "title": "Supervised learning and regularization",
+      "level": "core",
+      "time": "3 weeks",
+      "what": "Linear and logistic regression, loss functions, L1/L2 regularization and gradient descent.",
+      "why": "Simple, interpretable linear baselines beat complex models surprisingly often and explain your features.",
+      "learn": [
+        "OLS, logistic regression and log-loss",
+        "Bias-variance tradeoff and L1/L2 penalties",
+        "Cross-validation and hyperparameter tuning",
+        "Interpreting coefficients and odds ratios"
+      ],
+      "prereqs": [
+        "math-la",
+        "stat-inference",
+        "eda-cleaning"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Foundations-and-Architecture/ai-engineering-classical-ml.html"
+        },
+        {
+          "type": "lab",
+          "href": "Interactive Labs/gradient-descent.html"
+        },
+        {
+          "type": "interview",
+          "href": "interview-guide/ai-engineer/classic-ml.html"
+        }
+      ]
+    },
+    "trees-boosting": {
+      "title": "Decision trees, random forests and gradient boosting",
+      "level": "core",
+      "time": "2 to 3 weeks",
+      "what": "CART trees, bagging, LightGBM, XGBoost, CatBoost and SHAP explanations.",
+      "why": "Gradient boosted trees remain the strongest general-purpose models for tabular business data.",
+      "learn": [
+        "Split criteria, depth and overfitting controls",
+        "Boosting residuals step by step",
+        "Handling categorical features and missing values",
+        "SHAP values for global and per-row explanations"
+      ],
+      "prereqs": [
+        "supervised-ml"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Foundations-and-Architecture/ai-engineering-trees-ensembles.html"
+        }
+      ]
+    },
+    "unsupervised-ml": {
+      "title": "Unsupervised learning and segmentation",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "K-means, hierarchical clustering, DBSCAN, Gaussian mixtures, PCA and UMAP.",
+      "why": "Useful for customer segmentation, anomaly screening and exploring high-dimensional behavior.",
+      "learn": [
+        "Scaling features before distance-based clustering",
+        "Choosing cluster counts and validating stability",
+        "PCA vs UMAP for exploration",
+        "Gaussian Mixture Models for soft cluster assignments"
+      ],
+      "prereqs": [
+        "supervised-ml"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Foundations-and-Architecture/ai-engineering-unsupervised-learning.html"
+        },
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Linear-Algebra/math-pca.html"
+        }
+      ]
+    },
+    "feature-engineering": {
+      "title": "Feature engineering and preventing leakage",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "Turning timestamps, text, ratios and aggregates into predictive signals without peeking into the future.",
+      "why": "Good features beat model switching, and a single leaky feature invalidates an entire offline eval.",
+      "learn": [
+        "Point-in-time joins and time-based train/test splits",
+        "Target encoding inside CV folds only",
+        "Interaction features, lags and rolling windows",
+        "Spotting target leakage in feature importance"
+      ],
+      "prereqs": [
+        "trees-boosting",
+        "sql-windows"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "Docker-Kubernetes/learn/DevOps/mlops-tracking-registry-feature-stores.html"
+        }
+      ]
+    },
+    "eval-calibration": {
+      "title": "Honest evaluation, calibration and conformal sets",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "PR-AUC vs ROC-AUC, cost-sensitive thresholds, probability calibration and conformal prediction.",
+      "why": "Accuracy lies on imbalanced data, and uncalibrated probabilities break expected-value decisions.",
+      "learn": [
+        "Precision-recall tradeoffs and business cost curves",
+        "Reliability diagrams, Brier score and ECE",
+        "Platt scaling and isotonic calibration",
+        "Conformal prediction for finite-sample coverage guarantees"
+      ],
+      "prereqs": [
+        "feature-engineering",
+        "expectation-clt"
+      ],
+      "links": [
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Probability/math-expectation-covariance.html#ml"
+        },
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-metrics.html"
+        }
+      ]
+    },
+    "embeddings-nn": {
+      "title": "Neural networks and embeddings",
+      "level": "recommended",
+      "time": "2 to 3 weeks",
+      "what": "Backpropagation intuition, dense text/item embeddings and combining embeddings with tabular models.",
+      "why": "Unstructured notes, tickets and product descriptions unlock signal that tabular columns miss.",
+      "learn": [
+        "How MLPs and backpropagation work",
+        "Using pretrained text embeddings as features",
+        "Cosine similarity and nearest-neighbor retrieval"
+      ],
+      "prereqs": [
+        "supervised-ml"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-embeddings.html"
+        },
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Calculus/math-backpropagation-by-hand.html"
+        },
+        {
+          "type": "lab",
+          "href": "Interactive Labs/backprop.html"
+        }
+      ]
+    },
+    "llms-structured": {
+      "title": "LLMs for classification and structured extraction",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Using LLMs with JSON schemas to label support tickets, extract attributes and enrich datasets.",
+      "why": "Replaces months of manual data labeling when paired with a small human-verified audit set.",
+      "learn": [
+        "JSON schema constrained decoding and retries",
+        "Few-shot prompting vs fine-tuning a small classifier",
+        "Measuring precision/recall against a gold sample",
+        "Estimating token cost and latency at batch scale"
+      ],
+      "prereqs": [
+        "embeddings-nn"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-prompt-engineering.html"
+        },
+        {
+          "type": "interview",
+          "href": "interview-guide/ai-engineer/prompting-structured-outputs.html"
+        }
+      ]
+    },
+    "ai-assisted-analytics": {
+      "title": "Text-to-SQL and AI-assisted analytics",
+      "level": "recommended",
+      "time": "1 to 2 weeks",
+      "what": "Building and auditing LLM workflows that translate business questions into verified SQL over semantic layers.",
+      "why": "Teams expect data scientists to speed up self-serve analytics while preventing hallucinated numbers.",
+      "trending": "In 2025-2026, AI-native self-serve analytics over governed semantic layers became a core responsibility of product and analytics DS roles.",
+      "gap": "Text-to-SQL evaluation and semantic-layer grounding guide.",
+      "learn": [
+        "Grounding Text-to-SQL with schema metadata and semantic layers",
+        "Automated SQL execution and row-count sanity checks",
+        "Evaluating generated queries against golden question sets"
+      ],
+      "prereqs": [
+        "llms-structured",
+        "semantic-layers"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-rag.html"
+        }
+      ]
+    },
+    "ai-evals-ds": {
+      "title": "Evaluating AI features with statistical rigor",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Designing offline eval datasets, LLM-as-a-judge calibration, error bars and online AI A/B tests.",
+      "why": "Data scientists bring statistical rigor (confidence intervals, rater agreement, bias correction) to AI evals.",
+      "trending": "In 2025-2026, statistical AI evals (confidence intervals on benchmarks, judge bias correction) became a major differentiator for DS hires.",
+      "learn": [
+        "Golden test sets and Cohen's kappa for human raters",
+        "Correcting LLM-judge bias with a calibrated human slice",
+        "Reporting paired bootstrap error bars on eval runs",
+        "Connecting offline eval gains to online user retention"
+      ],
+      "prereqs": [
+        "ai-assisted-analytics",
+        "eval-calibration",
+        "ab-testing"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-evaluation.html"
+        },
+        {
+          "type": "interview",
+          "href": "interview-guide/ai-engineer/evaluation.html"
+        }
+      ]
+    },
+    "reproducibility": {
+      "title": "Packaging, environments and experiment tracking",
+      "level": "core",
+      "time": "1 to 2 weeks",
+      "what": "Pinned dependencies, Docker basics, MLflow/W&B tracking and deterministic pipelines.",
+      "why": "If a teammate cannot rerun your analysis or model next month, it cannot safely run in production.",
+      "learn": [
+        "Locking Python environments with uv or Poetry",
+        "Logging datasets, parameters and metrics",
+        "Basic Dockerfiles for reproducible jobs"
+      ],
+      "prereqs": [
+        "git-workflow",
+        "eval-calibration"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "Docker-Kubernetes/learn/DevOps/mlops-tracking-registry-feature-stores.html"
+        },
+        {
+          "type": "kb",
+          "href": "Docker-Kubernetes/learn/Docker/docker-fundamentals.html"
+        }
+      ]
+    },
+    "batch-serving": {
+      "title": "Batch scoring and lightweight model serving",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Scheduling daily/hourly scoring pipelines and exposing simple prediction endpoints with FastAPI.",
+      "why": "Closing the last mile from notebook to scheduled warehouse table or API multiplies your impact.",
+      "learn": [
+        "Scheduled batch scoring writing back to warehouse tables",
+        "Wrapping a model in FastAPI with input validation",
+        "Shadow deploys and rollback plans"
+      ],
+      "prereqs": [
+        "reproducibility"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-deployment.html"
+        },
+        {
+          "type": "kb",
+          "href": "Docker-Kubernetes/learn/DevOps/devops-cicd-mlops.html"
+        }
+      ]
+    },
+    "ml-observability": {
+      "title": "ML observability, drift and slice monitoring",
+      "level": "core",
+      "time": "1 to 2 weeks",
+      "what": "Tracking input feature drift, prediction distribution shifts and delayed ground-truth performance.",
+      "why": "Models decay silently as user behavior, pricing or upstream logging changes.",
+      "trending": "In 2025-2026, continuous slice monitoring and automated drift alerts became standard for both tabular ML and GenAI features.",
+      "learn": [
+        "PSI and KS tests for covariate shift",
+        "Monitoring subgroup/slice accuracy, not just global averages",
+        "Handling delayed labels (fraud, churn) with proxy metrics"
+      ],
+      "prereqs": [
+        "batch-serving",
+        "data-quality"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-llmops-monitoring.html"
+        }
+      ]
+    },
+    "product-metrics": {
+      "title": "Product sense, funnels and retention metrics",
+      "level": "core",
+      "time": "2 weeks",
+      "what": "Diagnosing metric drops, designing north-star metrics, cohort retention and unit economics (LTV/CAC).",
+      "why": "Product sense interviews and day-to-day DS work hinge on picking the right metric to optimize.",
+      "learn": [
+        "Decomposing revenue and engagement into driver trees",
+        "Root-cause analysis when a KPI drops 10% overnight",
+        "Cohort retention curves and churn definitions",
+        "Spotting Goodhart's Law and proxy gaming"
+      ],
+      "prereqs": [
+        "sql-windows",
+        "ab-testing"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://mixpanel.com/blog/guide-to-product-metrics/",
+          "title": "Guide to Product Metrics"
+        }
+      ]
+    },
+    "storytelling": {
+      "title": "Executive storytelling and decision memos",
+      "level": "core",
+      "time": "1 to 2 weeks",
+      "what": "Writing concise decision memos, stating recommendations up front and communicating uncertainty honestly.",
+      "why": "Analysis only creates value when leaders understand the recommendation and act on it.",
+      "learn": [
+        "Leading with the recommendation and dollar/user impact",
+        "Showing confidence intervals and caveats without burying the point",
+        "Designing dashboards that answer decisions, not vanity counts"
+      ],
+      "prereqs": [
+        "product-metrics",
+        "eval-calibration"
+      ],
+      "links": [
+        {
+          "type": "interview",
+          "href": "interview-guide/ai-engineer/behavioral.html"
+        },
+        {
+          "type": "interview",
+          "href": "interview-guide/ai-engineer/project-deep-dive.html"
+        }
+      ]
+    },
+    "prod-1": {
+      "title": "Switchback and network-interference experiments",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Testing changes in two-sided marketplaces and social networks where user-level randomization leaks.",
+      "why": "Standard A/B tests give biased estimates when treatment and control users share supply or interact.",
+      "trending": "Switchback and cluster-randomized marketplace experiments are a top 2025-2026 senior Product DS skill.",
+      "learn": [
+        "Detecting SUTVA violations and cannibalization",
+        "Time-region switchback designs and burn-in periods",
+        "Cluster-robust standard errors"
+      ],
+      "prereqs": [
+        "cuped-variance-reduction"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://careersatdoordash.com/blog/switchback-tests-and-randomized-experimentation-under-network-effects-at-doordash/",
+          "title": "DoorDash guide to switchback tests"
+        }
+      ]
+    },
+    "prod-2": {
+      "title": "Multi-armed and contextual bandits",
+      "level": "optional",
+      "time": "2 weeks",
+      "what": "Thompson sampling and UCB algorithms that shift traffic toward winners during an experiment.",
+      "why": "Cuts regret for short-lived promotions, headlines and creative testing.",
+      "learn": [
+        "Explore-exploit tradeoff",
+        "Beta-Bernoulli Thompson sampling",
+        "When classic A/B tests still beat bandits"
+      ],
+      "prereqs": [
+        "prod-1",
+        "bayesian-stats"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Training-Pipeline/ai-engineering-reinforcement-learning.html"
+        }
+      ]
+    },
+    "prod-3": {
+      "title": "Long-term surrogate metrics and metric trees",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Connecting 2-week experiment metrics to 12-month retention and LTV.",
+      "why": "Teams cannot wait a year to decide whether to ship a product change.",
+      "learn": [
+        "Validating short-term surrogates against historical launches",
+        "Balancing short-term clicks against long-term trust",
+        "Maintaining company metric trees"
+      ],
+      "prereqs": [
+        "prod-1",
+        "product-metrics"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://experimentguide.com/",
+          "title": "Trustworthy Online Controlled Experiments"
+        }
+      ]
+    },
+    "caus-1": {
+      "title": "Instrumental variables and regression discontinuity",
+      "level": "recommended",
+      "time": "2 to 3 weeks",
+      "what": "Using natural cutoffs (RDD) and encouragement instruments (2SLS) to identify local causal effects.",
+      "why": "Unlocks causal estimates from eligibility thresholds, loyalty tiers and opt-in campaigns.",
+      "learn": [
+        "Two-stage least squares (2SLS) and weak-instrument checks",
+        "Sharp vs fuzzy regression discontinuity",
+        "Local Average Treatment Effect (LATE) interpretation"
+      ],
+      "prereqs": [
+        "causal-uplift"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://mixtape.scunning.com/",
+          "title": "Causal Inference: The Mixtape"
+        }
+      ]
+    },
+    "caus-2": {
+      "title": "Double Machine Learning (DML)",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Using ML models to partial out high-dimensional confounders while preserving valid confidence intervals.",
+      "why": "Combines the flexibility of gradient boosting with valid causal inference.",
+      "trending": "Double Machine Learning (EconML / DoubleML) became widely adopted in 2025-2026 pricing and marketing science teams.",
+      "learn": [
+        "Frisch-Waugh-Lovell residualization",
+        "Cross-fitting to prevent regularization bias",
+        "Using EconML or DoubleML in Python"
+      ],
+      "prereqs": [
+        "caus-1",
+        "trees-boosting"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://docs.doubleml.org/stable/index.html",
+          "title": "DoubleML documentation"
+        }
+      ]
+    },
+    "caus-3": {
+      "title": "Pricing elasticity and marketing mix modeling",
+      "level": "optional",
+      "time": "2 to 3 weeks",
+      "what": "Estimating price sensitivity and cross-channel ad ROI with Bayesian MMM (PyMC-Marketing, Meridian).",
+      "why": "Cookie deprecation made aggregate causal media measurement essential for marketing budgets.",
+      "learn": [
+        "Adstock decay and saturation (Hill) curves",
+        "Calibrating MMM with geo-lift experiments",
+        "Demand elasticity and margin optimization"
+      ],
+      "prereqs": [
+        "caus-2",
+        "bayesian-stats"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://www.pymc-marketing.io/en/stable/",
+          "title": "PyMC-Marketing documentation"
+        }
+      ]
+    },
+    "aml-1": {
+      "title": "Time series and hierarchical forecasting",
+      "level": "recommended",
+      "time": "3 weeks",
+      "what": "Seasonality, lag features, LightGBM/Prophet/StatsForecast, conformal prediction intervals and reconciliation.",
+      "why": "Demand, inventory, capacity and revenue planning all depend on calibrated forecasts.",
+      "gap": "Time series forecasting and backtesting guide.",
+      "learn": [
+        "Rolling-origin cross-validation (never random splits)",
+        "Handling holidays, trend changes and cold-start SKUs",
+        "Quantile forecasts and hierarchical reconciliation"
+      ],
+      "prereqs": [
+        "eval-calibration"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://otexts.com/fpp3/",
+          "title": "Forecasting: Principles and Practice (Hyndman)"
+        }
+      ]
+    },
+    "aml-2": {
+      "title": "Anomaly detection and fraud modeling",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Extreme class imbalance, adversarial drift, velocity features and graph signals for risk.",
+      "why": "Fraud and abuse models operate under constant adversarial adaptation and delayed chargebacks.",
+      "learn": [
+        "Precision@k and dollar-weighted loss",
+        "Real-time velocity and aggregation features",
+        "Graph features linking accounts, devices and cards"
+      ],
+      "prereqs": [
+        "eval-calibration",
+        "ml-observability"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "Graph ML/graph-ml.html"
+        }
+      ]
+    },
+    "aml-3": {
+      "title": "Ranking, search and recommendation systems",
+      "level": "recommended",
+      "time": "3 weeks",
+      "what": "Candidate generation, two-tower embeddings, learning-to-rank (LambdaMART) and NDCG evaluation.",
+      "why": "Feeds, marketplaces and search bars are among the highest-leverage ML products.",
+      "learn": [
+        "Two-stage retrieval and ranking architecture",
+        "Pairwise and listwise ranking losses",
+        "Position bias and offline-to-online metric alignment"
+      ],
+      "prereqs": [
+        "embeddings-nn",
+        "eval-calibration"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-vector-databases.html"
+        }
+      ]
+    },
+    "ae-1": {
+      "title": "Dimensional modeling at scale",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Conformed dimensions, bridge tables, incremental partitioning and warehouse cost tuning.",
+      "why": "Clean warehouse architecture lets dozens of analysts answer questions without rewriting joins.",
+      "learn": [
+        "Kimball bus matrix and conformed dimensions",
+        "Handling late-arriving facts cleanly",
+        "Cluster keys and materialized views"
+      ],
+      "prereqs": [
+        "lakehouse-iceberg",
+        "dbt-pipelines"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "CS-Fundamentals/learn/Databases/dbms-normalization-schema-design.html"
+        }
+      ]
+    },
+    "ae-2": {
+      "title": "BI governance and self-serve analytics",
+      "level": "recommended",
+      "time": "1 to 2 weeks",
+      "what": "Certifying datasets, row-level security and balancing self-serve speed with metric trust.",
+      "why": "Prevents dashboard sprawl where stakeholders stop trusting data.",
+      "learn": [
+        "Certified vs exploratory data tiers",
+        "Row-level security and PII masking",
+        "Measuring dashboard usage and retiring stale reports"
+      ],
+      "prereqs": [
+        "ae-1",
+        "semantic-layers"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://docs.getdbt.com/best-practices",
+          "title": "dbt best practices"
+        }
+      ]
+    },
+    "ae-3": {
+      "title": "Streaming and real-time analytics",
+      "level": "optional",
+      "time": "2 weeks",
+      "what": "Event streams (Kafka), windowed aggregations and low-latency OLAP stores (ClickHouse, Pinot).",
+      "why": "Needed for live fraud dashboards, operational alerts and dynamic pricing.",
+      "learn": [
+        "Event time vs processing time and watermarks",
+        "Tumbling vs sliding windows",
+        "Real-time OLAP indexing tradeoffs"
+      ],
+      "prereqs": [
+        "ae-1"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://clickhouse.com/docs",
+          "title": "ClickHouse documentation"
+        }
+      ]
+    },
+    "dec-1": {
+      "title": "Optimization and linear programming",
+      "level": "recommended",
+      "time": "2 to 3 weeks",
+      "what": "Formulating allocation, routing, staffing and budget constraints as LP/MIP problems.",
+      "why": "Predictions tell you what will happen; optimization tells you the best action under real constraints.",
+      "learn": [
+        "Decision variables, objectives and linear constraints",
+        "Solving LPs and MIPs with SciPy or OR-Tools",
+        "Sensitivity analysis and shadow prices"
+      ],
+      "prereqs": [
+        "math-la",
+        "storytelling"
+      ],
+      "links": [
+        {
+          "type": "external",
+          "href": "https://developers.google.com/optimization",
+          "title": "Google OR-Tools guide"
+        }
+      ]
+    },
+    "dec-2": {
+      "title": "Monte Carlo simulation for business decisions",
+      "level": "recommended",
+      "time": "2 weeks",
+      "what": "Modeling correlated uncertainty across revenue, churn and capacity to evaluate downside risk.",
+      "why": "Point forecasts hide tail risk; simulations show the full distribution of outcomes.",
+      "learn": [
+        "Sampling correlated inputs with Cholesky decomposition",
+        "Scenario analysis and Value-at-Risk (VaR)",
+        "Communicating P10 / P50 / P90 outcomes to finance"
+      ],
+      "prereqs": [
+        "expectation-clt",
+        "dec-1"
+      ],
+      "links": [
+        {
+          "type": "math",
+          "href": "Math-for-ML/learn/Probability/math-distributions.html#multivariate-gaussian"
+        },
+        {
+          "type": "lab",
+          "href": "Interactive Labs/distribution-explorer.html"
+        }
+      ]
+    },
+    "dec-3": {
+      "title": "Agentic analytics and semantic governance",
+      "level": "optional",
+      "time": "2 weeks",
+      "what": "Designing tool-using analytics agents that query governed semantic layers, run Python checks and cite SQL.",
+      "why": "Lets non-technical teams explore multi-step questions safely when backed by audit trails.",
+      "trending": "In 2025-2026, governed analytics agents over MCP and semantic layers emerged as a frontier Decision Science pattern.",
+      "learn": [
+        "Connecting analytics agents to semantic layers via MCP",
+        "Sandboxed SQL and Python verification loops",
+        "Human-in-the-loop signoff for executive numbers"
+      ],
+      "prereqs": [
+        "ai-assisted-analytics",
+        "ai-evals-ds"
+      ],
+      "links": [
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Agents-and-Protocols/ai-engineering-agents.html"
+        },
+        {
+          "type": "kb",
+          "href": "AI Engineer/learn/Agents-and-Protocols/ai-engineering-mcp.html"
+        }
+      ]
+    }
+  }
+}

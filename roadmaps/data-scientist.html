@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <title>Data Scientist Roadmap 2026: From Zero to Experiments, Causal Inference and Applied ML | Roadmaps</title>
+  <meta name="description" content="A free, interactive data scientist roadmap from zero: Python, SQL and window functions, DuckDB and Polars, probability and statistics, data warehouses and semantic layers, A/B testing, CUPED and causal inference, tabular machine learning, calibrated evaluation, GenAI analytics and drift monitoring. Then five specializations: Product and Experimentation, Causal Inference, Applied ML and Forecasting, Analytics Engineering, and Decision Science. Progress saves in your browser.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/roadmap.css">
+  <!-- layout:head:start -->
+  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('ekb-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t)})();</script>
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://engineering.msaqlain.com/roadmaps/data-scientist.html">
+  <meta property="og:site_name" content="Engineering Knowledge Base">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Data Scientist Roadmap 2026: From Zero to Experiments, Causal Inference and Applied ML | Roadmaps">
+  <meta property="og:description" content="A free, interactive data scientist roadmap from zero: Python, SQL and window functions, DuckDB and Polars, probability and statistics, data warehouses and semantic layers, A/B testing, CUPED and causal inference, tabular machine learning, calibrated evaluation, GenAI analytics and drift monitoring. Then five specializations: Product and Experimentation, Causal Inference, Applied ML and Forecasting, Analytics Engineering, and Decision Science. Progress saves in your browser.">
+  <meta property="og:url" content="https://engineering.msaqlain.com/roadmaps/data-scientist.html">
+  <meta property="og:image" content="https://engineering.msaqlain.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data Scientist Roadmap 2026: From Zero to Experiments, Causal Inference and Applied ML | Roadmaps">
+  <meta name="twitter:description" content="A free, interactive data scientist roadmap from zero: Python, SQL and window functions, DuckDB and Polars, probability and statistics, data warehouses and semantic layers, A/B testing, CUPED and causal inference, tabular machine learning, calibrated evaluation, GenAI analytics and drift monitoring. Then five specializations: Product and Experimentation, Causal Inference, Applied ML and Forecasting, Analytics Engineering, and Decision Science. Progress saves in your browser.">
+  <meta name="twitter:image" content="https://engineering.msaqlain.com/assets/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","headline":"Data Scientist Roadmap","name":"Data Scientist Roadmap 2026: From Zero to Experiments, Causal Inference and Applied ML | Roadmaps","description":"A free, interactive data scientist roadmap from zero: Python, SQL and window functions, DuckDB and Polars, probability and statistics, data warehouses and semantic layers, A/B testing, CUPED and causal inference, tabular machine learning, calibrated evaluation, GenAI analytics and drift monitoring. Then five specializations: Product and Experimentation, Causal Inference, Applied ML and Forecasting, Analytics Engineering, and Decision Science. Progress saves in your browser.","url":"https://engineering.msaqlain.com/roadmaps/data-scientist.html","mainEntityOfPage":"https://engineering.msaqlain.com/roadmaps/data-scientist.html","inLanguage":"en","image":"https://engineering.msaqlain.com/assets/og-image.png","author":{"@type":"Person","name":"Mohammed Saqlain","url":"https://github.com/saqlain2204"},"publisher":{"@type":"Person","name":"Mohammed Saqlain","url":"https://github.com/saqlain2204"},"isPartOf":{"@type":"WebSite","name":"Engineering Knowledge Base","url":"https://engineering.msaqlain.com/"},"learningResourceType":"Learning roadmap","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://engineering.msaqlain.com/"},{"@type":"ListItem","position":2,"name":"Roadmaps","item":"https://engineering.msaqlain.com/roadmaps/index.html"},{"@type":"ListItem","position":3,"name":"Data Scientist","item":"https://engineering.msaqlain.com/roadmaps/data-scientist.html"}]}]}</script>
+  <!-- layout:head:end -->
+</head>
+<body class="roadmap-page">
+<!-- layout:topbar:start -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="../index.html" aria-label="Engineering Knowledge Base home"><img src="../assets/logo.svg" alt="" width="30" height="30"><span>Engineering<b>KB</b></span></a>
+    <button class="icon-btn topbar-menu" type="button" aria-expanded="false" aria-controls="topbar-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="topbar-nav" id="topbar-nav" aria-label="Main">
+      <a href="../AI Engineer/ai-engineering.html">AI Engineering</a>
+      <a href="../CS-Fundamentals/cs-fundamentals.html">CS Fundamentals</a>
+      <a href="../Docker-Kubernetes/docker-kubernetes.html">Docker &amp; K8s</a>
+      <a href="../Graph ML/graph-ml.html">Graph ML</a>
+      <a href="../Math-for-ML/math-for-ml.html">Math for ML</a>
+      <a href="../interview-guide/index.html">Interview Guide</a>
+      <a href="../roadmaps/index.html" aria-current="true">Roadmaps</a>
+      <a href="../Interactive Labs/index.html">Labs</a>
+      <a href="../AI Engineer/research/research-hub.html">Research</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</div>
+<!-- layout:topbar:end -->
+
+<header>
+  <nav aria-label="Breadcrumb">
+    <p><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Roadmaps</a> &rsaquo; Data Scientist</p>
+  </nav>
+  <h1>Data Scientist Roadmap</h1>
+  <p>A path from writing your first SQL query to being the data scientist who designs trustworthy experiments, estimates causal effects, ships calibrated models and drives clear business decisions. Follow the stages from top to bottom. Click any topic to see what it is, why it matters, what to learn, how long it takes and where to learn it. Tick topics as you finish them; your progress stays in this browser.</p>
+</header>
+
+<main class="wide">
+
+  <section id="how-to-use">
+    <h2>How to Use This Roadmap</h2>
+    <ul class="rm-howto">
+      <li><span class="rm-badge rm-badge-core">Core</span> Learn this. Almost every data scientist job expects it.</li>
+      <li><span class="rm-badge rm-badge-recommended">Recommended</span> Learn it soon. Many teams ask for it.</li>
+      <li><span class="rm-badge rm-badge-optional">Optional</span> Learn it when your team or interests need it.</li>
+      <li><span class="rm-badge rm-badge-trend">Trending</span> New in 2025 and 2026 and showing up in job posts now.</li>
+    </ul>
+    <p>Times assume about 10 hours of study a week. You do not need to finish a stage before peeking at the next one: the arrows show the usual order, and each topic lists what to learn first. A strong plan is to finish every <strong>core</strong> topic on the main path, build one end-to-end project (a clean warehouse dataset, an experiment or causal analysis, and a calibrated model with a clear decision memo), then pick one specialization at the bottom.</p>
+    <p>Keyboard: press Tab to reach the topics, the arrow keys to move between them, Enter to open one, and Escape to close it.</p>
+  </section>
+
+  <section id="roadmap">
+    <h2>The Roadmap</h2>
+    <div class="rm-app" data-roadmap="data-scientist"></div>
+    <noscript><p>Turn on JavaScript for the interactive graph and progress tracker. The full list of every topic is right below.</p></noscript>
+    <details class="rm-plain">
+      <summary>All topics as a plain list (for reading, printing or Ctrl+F)</summary>
+<!-- roadmap:list:start -->
+<div class="rm-list-body">
+<section class="rm-list-group" id="list-foundations">
+  <h3>Stage 1: Programming and data foundations</h3>
+  <p>Write clean Python and SQL, work with Git, and inspect messy datasets fast. Up to about 14 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-core" id="topic-python-ds">
+    <h4>Python for data work</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">3 to 4 weeks</span></p>
+    <p><strong>What it is.</strong> Writing readable Python scripts, notebooks and reusable modules for data analysis.</p>
+    <p><strong>Why it matters.</strong> Python is the shared language of data analysis, experimentation and machine learning.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Variables, functions, comprehensions and virtual environments</li><li>Vectorized array math with NumPy</li><li>Writing testable functions instead of giant notebooks</li><li>Handling dates, JSON and Parquet files</li></ul>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://docs.python.org/3/tutorial/" rel="noopener noreferrer">Official Python tutorial</a> <span class="rm-link-kind">(outside resources)</span></li><li><a href="https://numpy.org/doc/stable/user/quickstart.html" rel="noopener noreferrer">NumPy quickstart</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-git-workflow">
+    <h4>Git and code review</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">1 week</span></p>
+    <p><strong>What it is.</strong> Branching, committing, rebasing and reviewing pull requests for notebooks, SQL and Python.</p>
+    <p><strong>Why it matters.</strong> Modern data teams version every dbt model, metric definition and analysis script.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Branches, pull requests and clean commit messages</li><li>Reviewing SQL and Python diffs</li><li>Keeping secrets and raw CSVs out of Git</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-python-ds">Python for data work</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://git-scm.com/book/en/v2" rel="noopener noreferrer">Pro Git book</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-sql-core">
+    <h4>SQL fundamentals and joins</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> Filtering, joining, grouping and reading query execution plans on relational tables.</p>
+    <p><strong>Why it matters.</strong> Nearly 80% of 2026 data scientist job posts test SQL first because company data lives in warehouses.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>INNER, LEFT and FULL joins without duplicating rows</li><li>GROUP BY, HAVING and NULL-safe logic</li><li>CTEs for readable multi-step queries</li><li>Reading EXPLAIN plans to avoid full table scans</li></ul>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../CS-Fundamentals/learn/Databases/dbms-joins-execution.html">SQL Joins &amp; How the Database Executes Them</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../CS-Fundamentals/learn/Databases/dbms-indexing-btrees-query-plans.html">Indexing, B+ Trees &amp; Query Plans</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-sql-windows">
+    <h4>Advanced SQL and window functions</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Computing rolling averages, funnels, sessionization and cohort retention inside SQL.</p>
+    <p><strong>Why it matters.</strong> Window functions turn slow Python loops into fast warehouse queries.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>ROW_NUMBER, RANK and DENSE_RANK</li><li>LAG and LEAD for session gaps and funnels</li><li>PARTITION BY and moving frame clauses</li><li>Cohort retention tables in pure SQL</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-sql-core">SQL fundamentals and joins</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../CS-Fundamentals/learn/Databases/dbms-sql-aggregation-window-functions.html">SQL Aggregation, GROUP BY &amp; Window Functions</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-duckdb-polars">
+    <h4>DuckDB and Polars</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">1 to 2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> In-process columnar SQL (DuckDB) and multi-threaded DataFrames (Polars) for local analytics.</p>
+    <p><strong>Why it matters.</strong> They process tens of gigabytes of Parquet files on a laptop in seconds without spinning up a cluster.</p>
+    <p><strong>What is new.</strong> In 2025-2026, DuckDB and Polars have largely replaced pandas as the default local analytics stack for medium-to-large datasets.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Querying Parquet and S3 directly with DuckDB SQL</li><li>Polars lazy frames, expressions and predicate pushdown</li><li>Zero-copy handoff via Apache Arrow</li><li>When to stay local vs move to a warehouse</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-python-ds">Python for data work</a>, <a href="#topic-sql-windows">Advanced SQL and window functions</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://duckdb.org/docs/stable/" rel="noopener noreferrer">DuckDB documentation</a> <span class="rm-link-kind">(outside resources)</span></li><li><a href="https://docs.pola.rs/" rel="noopener noreferrer">Polars user guide</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-eda-cleaning">
+    <h4>Exploratory data analysis and visualization</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Checking distributions, missingness, outliers, unit mismatches and plotting clear charts.</p>
+    <p><strong>Why it matters.</strong> Most modeling mistakes come from bad joins, silent nulls or target leakage caught during EDA.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Summary quantiles, skew and missing-data mechanisms</li><li>Detecting duplicate keys and survivorship bias</li><li>Clear charts: small multiples, log scales and error bars</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-python-ds">Python for data work</a>, <a href="#topic-sql-core">SQL fundamentals and joins</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://seaborn.pydata.org/tutorial.html" rel="noopener noreferrer">Seaborn visualization tutorial</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-math-stats">
+  <h3>Stage 2: Math, probability and statistics</h3>
+  <p>Read formulas, reason about uncertainty, and tell real signal from random noise. Up to about 15 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-core" id="topic-math-la">
+    <h4>Math notation and linear algebra</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">3 weeks</span></p>
+    <p><strong>What it is.</strong> Vectors, matrices, dot products, projections, least squares and PCA.</p>
+    <p><strong>Why it matters.</strong> Regression, dimensionality reduction and embeddings are all linear algebra under the hood.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Reading sums, vectors and matrix products</li><li>Dot products, norms and cosine similarity</li><li>Orthogonal projection and ordinary least squares</li><li>SVD and PCA for tabular compression</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-python-ds">Python for data work</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Math-for-ML/learn/Foundations/math-notation-sets-functions.html">Math Notation, Sets &amp; Functions</a> <span class="rm-link-kind">(math for ml pages)</span></li><li><a href="../Math-for-ML/learn/Linear-Algebra/math-vectors-norms-dot-product.html">Vectors, Norms &amp; the Dot Product</a> <span class="rm-link-kind">(math for ml pages)</span></li><li><a href="../Math-for-ML/learn/Linear-Algebra/math-orthogonality-projections.html">Orthogonality, Projections &amp; Least Squares</a> <span class="rm-link-kind">(math for ml pages)</span></li><li><a href="../Math-for-ML/learn/Linear-Algebra/math-pca.html">PCA From Scratch</a> <span class="rm-link-kind">(math for ml pages)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-prob-basics">
+    <h4>Probability rules, Bayes and random variables</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Sample spaces, conditional probability, independence, joint distributions and Bayes&#x27; theorem.</p>
+    <p><strong>Why it matters.</strong> Every metric ratio, false-positive rate and conversion funnel relies on conditional probability.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Axioms, complements and union bounds</li><li>Conditional probability and the chain rule</li><li>Bayes&#x27; theorem and the base-rate trap</li><li>Joint, marginal and conditional tables</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-math-la">Math notation and linear algebra</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Math-for-ML/learn/Probability/math-probability-basics.html">Probability: Events, Rules, Bayes and Random Variables</a> <span class="rm-link-kind">(math for ml pages)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-prob-distributions">
+    <h4>Probability distributions</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Bernoulli, binomial, categorical, Poisson, uniform, Gaussian, multivariate Gaussian and the exponential family.</p>
+    <p><strong>Why it matters.</strong> Picking the right likelihood and loss function starts with matching data to its distribution.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>PMF, PDF and CDF intuition</li><li>Discrete models: Bernoulli, binomial, categorical, Poisson</li><li>Continuous models: uniform, Gaussian, exponential, multivariate Gaussian</li><li>Why exponential families unify GLMs and cross-entropy</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-prob-basics">Probability rules, Bayes and random variables</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Math-for-ML/learn/Probability/math-distributions.html">Probability Distributions</a> <span class="rm-link-kind">(math for ml pages)</span></li><li><a href="../Interactive Labs/distribution-explorer.html">Probability Distributions &amp; Sampling Lab</a> <span class="rm-link-kind">(interactive labs)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-expectation-clt">
+    <h4>Expectation, covariance, LLN, CLT and Monte Carlo</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Expectation, variance, covariance matrices, Law of Large Numbers, Central Limit Theorem and Monte Carlo simulation.</p>
+    <p><strong>Why it matters.</strong> Standard errors, confidence intervals and simulation-based forecasts all rest on LLN and CLT.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Linearity of expectation and variance rules</li><li>Covariance matrices and correlation pitfalls</li><li>Why standard error shrinks with the square root of sample size</li><li>Monte Carlo and importance sampling</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-prob-distributions">Probability distributions</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Math-for-ML/learn/Probability/math-expectation-covariance.html">Expectation, Variance, Covariance and Correlation</a> <span class="rm-link-kind">(math for ml pages)</span></li><li><a href="../Interactive Labs/distribution-explorer.html">Probability Distributions &amp; Sampling Lab</a> <span class="rm-link-kind">(interactive labs)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-stat-inference">
+    <h4>Statistical inference and hypothesis testing</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">3 weeks</span></p>
+    <p><strong>What it is.</strong> Estimators, confidence intervals, p-values, t-tests, chi-square tests, bootstrap and multiple testing.</p>
+    <p><strong>Why it matters.</strong> Product decisions fail when teams confuse statistical significance with practical effect size.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Point estimates, bias-variance and confidence intervals</li><li>p-values, Type I and Type II errors</li><li>Non-parametric bootstrap for skewed revenue metrics</li><li>Bonferroni and Benjamini-Hochberg FDR control</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-expectation-clt">Expectation, covariance, LLN, CLT and Monte Carlo</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://seeing-theory.brown.edu/frequentist-inference/index.html" rel="noopener noreferrer">Seeing Theory: Frequentist Inference</a> <span class="rm-link-kind">(outside resources)</span></li><li><a href="../Math-for-ML/learn/Probability/math-expectation-covariance.html#lln-clt">Expectation, Variance, Covariance and Correlation</a> <span class="rm-link-kind">(math for ml pages)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-bayesian-stats">
+    <h4>Bayesian inference and hierarchical models</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> Priors, likelihoods, posteriors, credible intervals and partial pooling across sparse groups.</p>
+    <p><strong>Why it matters.</strong> Bayesian shrinkage stabilizes conversion estimates for small segments and low-traffic tests.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Beta-Binomial conjugate updates</li><li>Credible intervals vs confidence intervals</li><li>Hierarchical partial pooling for cold-start segments</li><li>MCMC diagnostics with PyMC</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-stat-inference">Statistical inference and hypothesis testing</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://www.pymc.io/projects/docs/en/stable/learn.html" rel="noopener noreferrer">PyMC Bayesian modeling tutorials</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-data-warehousing">
+  <h3>Stage 3: Warehouses, pipelines and semantic layers</h3>
+  <p>Turn raw event streams into trusted tables and governed company metrics. Up to about 8 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-core" id="topic-schema-modeling">
+    <h4>Relational modeling and normalization</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">1 to 2 weeks</span></p>
+    <p><strong>What it is.</strong> Primary/foreign keys, normalization vs star schemas, grain and slowly changing dimensions.</p>
+    <p><strong>Why it matters.</strong> Knowing table grain prevents double-counting revenue and broken joins.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>1NF through 3NF vs analytical star schemas</li><li>Fact tables vs dimension tables</li><li>Slowly changing dimensions (SCD Type 2)</li><li>Entity-event schemas for product telemetry</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-sql-windows">Advanced SQL and window functions</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../CS-Fundamentals/learn/Databases/dbms-normalization-schema-design.html">Normalization &amp; Schema Design</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-lakehouse-iceberg">
+    <h4>Cloud warehouses and open lakehouses (Iceberg)</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Columnar storage, partitioning, clustering and open table formats like Apache Iceberg.</p>
+    <p><strong>Why it matters.</strong> Data scientists query multi-terabyte tables on Snowflake, BigQuery, Databricks or Iceberg catalogs.</p>
+    <p><strong>What is new.</strong> In 2025-2026, Apache Iceberg became the default open table format across Snowflake, Databricks, AWS and BigQuery.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Columnar Parquet files and partition pruning</li><li>ACID snapshots and time travel in Iceberg</li><li>Cost-aware querying on cloud warehouses</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-schema-modeling">Relational modeling and normalization</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://iceberg.apache.org/docs/latest/" rel="noopener noreferrer">Apache Iceberg documentation</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-dbt-pipelines">
+    <h4>dbt and modular SQL transformations</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Building DAGs of tested, documented SQL models from raw tables to analytics marts.</p>
+    <p><strong>Why it matters.</strong> Data scientists increasingly own upstream feature and metric tables in dbt.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Staging, intermediate and mart layers</li><li>Incremental models and snapshots</li><li>Schema tests (unique, not_null, accepted_values)</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-schema-modeling">Relational modeling and normalization</a>, <a href="#topic-git-workflow">Git and code review</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://docs.getdbt.com/docs/introduction" rel="noopener noreferrer">dbt documentation</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-semantic-layers">
+    <h4>Semantic layers and metric stores</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">1 week</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Defining KPIs (ARR, active users, conversion) once in code so BI tools and AI agents agree.</p>
+    <p><strong>Why it matters.</strong> Eliminates metric drift where three dashboards report three different revenue numbers.</p>
+    <p><strong>What is new.</strong> In 2025-2026, semantic layers (dbt Semantic Layer, Cube) became essential infrastructure to ground AI self-serve analytics.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Defining dimensions, measures and time spines in YAML</li><li>Preventing fan-out join bugs in metric definitions</li><li>Exposing governed metrics to BI and LLM tools</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-dbt-pipelines">dbt and modular SQL transformations</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl" rel="noopener noreferrer">dbt Semantic Layer docs</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-data-quality">
+    <h4>Data contracts and quality checks</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">1 week</span></p>
+    <p><strong>What it is.</strong> Catching broken upstream events, freshness delays and schema drift before models silently degrade.</p>
+    <p><strong>Why it matters.</strong> A great model trained on corrupted event logs still makes bad decisions.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Freshness, volume and null-rate SLAs</li><li>Schema contracts with Pydantic or Great Expectations</li><li>Detecting logging regressions after app releases</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-dbt-pipelines">dbt and modular SQL transformations</a>, <a href="#topic-eda-cleaning">Exploratory data analysis and visualization</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://docs.greatexpectations.io/docs/home/" rel="noopener noreferrer">Great Expectations docs</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-experiments-causal">
+  <h3>Stage 4: Experimentation and causal inference</h3>
+  <p>Design trustworthy A/B tests, cut variance, and estimate causal effects when you cannot randomize. Up to about 13 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-core" id="topic-ab-testing">
+    <h4>A/B testing fundamentals</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> Randomization units, guardrail metrics, sample ratio mismatch (SRM) and experiment hygiene.</p>
+    <p><strong>Why it matters.</strong> Controlled experiments are the gold standard for proving a product or ML change actually works.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>User vs session vs cluster randomization</li><li>Checking Sample Ratio Mismatch (SRM) with chi-square</li><li>Primary metric vs guardrail metrics</li><li>Avoiding peeking and novelty effects</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-stat-inference">Statistical inference and hypothesis testing</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://experimentguide.com/" rel="noopener noreferrer">Trustworthy Online Controlled Experiments (Kohavi et al.)</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-power-sample-size">
+    <h4>Power analysis and sequential testing</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">1 to 2 weeks</span></p>
+    <p><strong>What it is.</strong> Computing minimum detectable effect (MDE), required duration and valid always-valid p-values.</p>
+    <p><strong>Why it matters.</strong> Underpowered tests waste engineering months and ship noisy false negatives.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Relating variance, MDE, alpha and 80% power</li><li>Ratio metrics and the delta method</li><li>Group sequential testing and mSPRT for early stopping</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-ab-testing">A/B testing fundamentals</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://www.evanmiller.org/ab-testing/sample-size.html" rel="noopener noreferrer">Evan Miller sample size calculator &amp; notes</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-cuped-variance-reduction">
+    <h4>Variance reduction: CUPED and CUPAC</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">1 to 2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Using pre-experiment covariates or ML predictions to shrink metric variance without biasing the test.</p>
+    <p><strong>Why it matters.</strong> CUPED routinely cuts required experiment sample sizes by 20% to 50%.</p>
+    <p><strong>What is new.</strong> CUPED and ML-powered CUPAC moved from big-tech papers to standard interview and production expectations in 2025-2026.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Control variate derivation Y_cuped = Y - theta(X - E[X])</li><li>Optimal theta = Cov(Y, X) / Var(X)</li><li>CUPAC: using out-of-fold ML predictions as X</li><li>Handling new users with missing pre-experiment data</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-power-sample-size">Power analysis and sequential testing</a>, <a href="#topic-expectation-clt">Expectation, covariance, LLN, CLT and Monte Carlo</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf" rel="noopener noreferrer">Original CUPED paper (Deng et al.)</a> <span class="rm-link-kind">(outside resources)</span></li><li><a href="../Math-for-ML/learn/Probability/math-expectation-covariance.html#covariance">Expectation, Variance, Covariance and Correlation</a> <span class="rm-link-kind">(math for ml pages)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-quasi-experiments">
+    <h4>Quasi-experiments: DiD and synthetic controls</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> Measuring causal impact when you cannot randomize users (pricing changes, TV ads, regional launches).</p>
+    <p><strong>Why it matters.</strong> Many high-stakes business decisions happen at the market or city level.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Difference-in-Differences (DiD) and parallel trends checks</li><li>Staggered adoption pitfalls</li><li>Synthetic control and GeoLift designs</li><li>Placebo tests to validate assumptions</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-ab-testing">A/B testing fundamentals</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://mixtape.scunning.com/" rel="noopener noreferrer">Causal Inference: The Mixtape (Cunningham)</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-causal-uplift">
+    <h4>Causal graphs and uplift modeling</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 to 3 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> DAGs, confounding, d-separation, propensity scores and estimating individual treatment effects (CATE).</p>
+    <p><strong>Why it matters.</strong> Targeting incentives by uplift instead of raw conversion probability saves huge marketing spend.</p>
+    <p><strong>What is new.</strong> Causal inference and uplift modeling surged across 2025-2026 DS job postings as companies optimize marketing and retention ROI.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Confounders, mediators and colliders in DAGs</li><li>Inverse propensity weighting (IPW) and overlap checks</li><li>T-learner, X-learner and Causal Forests for uplift</li><li>Evaluating uplift with Qini curves</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-quasi-experiments">Quasi-experiments: DiD and synthetic controls</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://matheusfacure.github.io/python-causality-handbook/" rel="noopener noreferrer">Causal Inference for the Brave and True</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-core-ml">
+  <h3>Stage 5: Core machine learning</h3>
+  <p>Build tabular models, engineer leak-free features, and measure honest calibrated performance. Up to about 12 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-core" id="topic-supervised-ml">
+    <h4>Supervised learning and regularization</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">3 weeks</span></p>
+    <p><strong>What it is.</strong> Linear and logistic regression, loss functions, L1/L2 regularization and gradient descent.</p>
+    <p><strong>Why it matters.</strong> Simple, interpretable linear baselines beat complex models surprisingly often and explain your features.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>OLS, logistic regression and log-loss</li><li>Bias-variance tradeoff and L1/L2 penalties</li><li>Cross-validation and hyperparameter tuning</li><li>Interpreting coefficients and odds ratios</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-math-la">Math notation and linear algebra</a>, <a href="#topic-stat-inference">Statistical inference and hypothesis testing</a>, <a href="#topic-eda-cleaning">Exploratory data analysis and visualization</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-classical-ml.html">Classical Machine Learning from Zero</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../Interactive Labs/gradient-descent.html">Gradient Descent Playground</a> <span class="rm-link-kind">(interactive labs)</span></li><li><a href="../interview-guide/ai-engineer/classic-ml.html">Classic ML Refresher for AI Engineers</a> <span class="rm-link-kind">(interview guide)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-trees-boosting">
+    <h4>Decision trees, random forests and gradient boosting</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> CART trees, bagging, LightGBM, XGBoost, CatBoost and SHAP explanations.</p>
+    <p><strong>Why it matters.</strong> Gradient boosted trees remain the strongest general-purpose models for tabular business data.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Split criteria, depth and overfitting controls</li><li>Boosting residuals step by step</li><li>Handling categorical features and missing values</li><li>SHAP values for global and per-row explanations</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-supervised-ml">Supervised learning and regularization</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-trees-ensembles.html">Decision Trees, Random Forests &amp; Gradient Boosting</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-unsupervised-ml">
+    <h4>Unsupervised learning and segmentation</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> K-means, hierarchical clustering, DBSCAN, Gaussian mixtures, PCA and UMAP.</p>
+    <p><strong>Why it matters.</strong> Useful for customer segmentation, anomaly screening and exploring high-dimensional behavior.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Scaling features before distance-based clustering</li><li>Choosing cluster counts and validating stability</li><li>PCA vs UMAP for exploration</li><li>Gaussian Mixture Models for soft cluster assignments</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-supervised-ml">Supervised learning and regularization</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Foundations-and-Architecture/ai-engineering-unsupervised-learning.html">Unsupervised Learning: Clustering, PCA &amp; Anomaly Detection</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../Math-for-ML/learn/Linear-Algebra/math-pca.html">PCA From Scratch</a> <span class="rm-link-kind">(math for ml pages)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-feature-engineering">
+    <h4>Feature engineering and preventing leakage</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Turning timestamps, text, ratios and aggregates into predictive signals without peeking into the future.</p>
+    <p><strong>Why it matters.</strong> Good features beat model switching, and a single leaky feature invalidates an entire offline eval.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Point-in-time joins and time-based train/test splits</li><li>Target encoding inside CV folds only</li><li>Interaction features, lags and rolling windows</li><li>Spotting target leakage in feature importance</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-trees-boosting">Decision trees, random forests and gradient boosting</a>, <a href="#topic-sql-windows">Advanced SQL and window functions</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Docker-Kubernetes/learn/DevOps/mlops-tracking-registry-feature-stores.html">Experiment Tracking, Model Registry &amp; Feature Stores</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-eval-calibration">
+    <h4>Honest evaluation, calibration and conformal sets</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> PR-AUC vs ROC-AUC, cost-sensitive thresholds, probability calibration and conformal prediction.</p>
+    <p><strong>Why it matters.</strong> Accuracy lies on imbalanced data, and uncalibrated probabilities break expected-value decisions.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Precision-recall tradeoffs and business cost curves</li><li>Reliability diagrams, Brier score and ECE</li><li>Platt scaling and isotonic calibration</li><li>Conformal prediction for finite-sample coverage guarantees</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-feature-engineering">Feature engineering and preventing leakage</a>, <a href="#topic-expectation-clt">Expectation, covariance, LLN, CLT and Monte Carlo</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Math-for-ML/learn/Probability/math-expectation-covariance.html#ml">Expectation, Variance, Covariance and Correlation</a> <span class="rm-link-kind">(math for ml pages)</span></li><li><a href="../AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-metrics.html">LLM Metrics and Observability: Complete Reference</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-genai-ds">
+  <h3>Stage 6: Deep learning and GenAI for data scientists</h3>
+  <p>Use embeddings, structured LLM outputs, AI-assisted analytics and statistical evals. Up to about 9 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-recommended" id="topic-embeddings-nn">
+    <h4>Neural networks and embeddings</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> Backpropagation intuition, dense text/item embeddings and combining embeddings with tabular models.</p>
+    <p><strong>Why it matters.</strong> Unstructured notes, tickets and product descriptions unlock signal that tabular columns miss.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>How MLPs and backpropagation work</li><li>Using pretrained text embeddings as features</li><li>Cosine similarity and nearest-neighbor retrieval</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-supervised-ml">Supervised learning and regularization</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-embeddings.html">Embeddings</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../Math-for-ML/learn/Calculus/math-backpropagation-by-hand.html">Backpropagation by Hand</a> <span class="rm-link-kind">(math for ml pages)</span></li><li><a href="../Interactive Labs/backprop.html">Backprop Lab</a> <span class="rm-link-kind">(interactive labs)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-llms-structured">
+    <h4>LLMs for classification and structured extraction</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Using LLMs with JSON schemas to label support tickets, extract attributes and enrich datasets.</p>
+    <p><strong>Why it matters.</strong> Replaces months of manual data labeling when paired with a small human-verified audit set.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>JSON schema constrained decoding and retries</li><li>Few-shot prompting vs fine-tuning a small classifier</li><li>Measuring precision/recall against a gold sample</li><li>Estimating token cost and latency at batch scale</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-embeddings-nn">Neural networks and embeddings</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-prompt-engineering.html">Prompt Engineering</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../interview-guide/ai-engineer/prompting-structured-outputs.html">Prompting, Context Engineering and Structured Outputs</a> <span class="rm-link-kind">(interview guide)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-ai-assisted-analytics">
+    <h4>Text-to-SQL and AI-assisted analytics</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">1 to 2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Building and auditing LLM workflows that translate business questions into verified SQL over semantic layers.</p>
+    <p><strong>Why it matters.</strong> Teams expect data scientists to speed up self-serve analytics while preventing hallucinated numbers.</p>
+    <p><strong>What is new.</strong> In 2025-2026, AI-native self-serve analytics over governed semantic layers became a core responsibility of product and analytics DS roles.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Grounding Text-to-SQL with schema metadata and semantic layers</li><li>Automated SQL execution and row-count sanity checks</li><li>Evaluating generated queries against golden question sets</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-llms-structured">LLMs for classification and structured extraction</a>, <a href="#topic-semantic-layers">Semantic layers and metric stores</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-ai-evals-ds">
+    <h4>Evaluating AI features with statistical rigor</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Designing offline eval datasets, LLM-as-a-judge calibration, error bars and online AI A/B tests.</p>
+    <p><strong>Why it matters.</strong> Data scientists bring statistical rigor (confidence intervals, rater agreement, bias correction) to AI evals.</p>
+    <p><strong>What is new.</strong> In 2025-2026, statistical AI evals (confidence intervals on benchmarks, judge bias correction) became a major differentiator for DS hires.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Golden test sets and Cohen&#x27;s kappa for human raters</li><li>Correcting LLM-judge bias with a calibrated human slice</li><li>Reporting paired bootstrap error bars on eval runs</li><li>Connecting offline eval gains to online user retention</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-ai-assisted-analytics">Text-to-SQL and AI-assisted analytics</a>, <a href="#topic-eval-calibration">Honest evaluation, calibration and conformal sets</a>, <a href="#topic-ab-testing">A/B testing fundamentals</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-evaluation.html">LLM Evaluation: Complete Reference</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../interview-guide/ai-engineer/evaluation.html">Evaluating LLM Apps</a> <span class="rm-link-kind">(interview guide)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-production-impact">
+  <h3>Stage 7: Production, monitoring and business impact</h3>
+  <p>Ship reproducible work, catch silent drift, and turn analysis into clear decisions. Up to about 10 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-core" id="topic-reproducibility">
+    <h4>Packaging, environments and experiment tracking</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">1 to 2 weeks</span></p>
+    <p><strong>What it is.</strong> Pinned dependencies, Docker basics, MLflow/W&amp;B tracking and deterministic pipelines.</p>
+    <p><strong>Why it matters.</strong> If a teammate cannot rerun your analysis or model next month, it cannot safely run in production.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Locking Python environments with uv or Poetry</li><li>Logging datasets, parameters and metrics</li><li>Basic Dockerfiles for reproducible jobs</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-git-workflow">Git and code review</a>, <a href="#topic-eval-calibration">Honest evaluation, calibration and conformal sets</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Docker-Kubernetes/learn/DevOps/mlops-tracking-registry-feature-stores.html">Experiment Tracking, Model Registry &amp; Feature Stores</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../Docker-Kubernetes/learn/Docker/docker-fundamentals.html">Docker Fundamentals</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-batch-serving">
+    <h4>Batch scoring and lightweight model serving</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Scheduling daily/hourly scoring pipelines and exposing simple prediction endpoints with FastAPI.</p>
+    <p><strong>Why it matters.</strong> Closing the last mile from notebook to scheduled warehouse table or API multiplies your impact.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Scheduled batch scoring writing back to warehouse tables</li><li>Wrapping a model in FastAPI with input validation</li><li>Shadow deploys and rollback plans</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-reproducibility">Packaging, environments and experiment tracking</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-deployment.html">Deployment</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../Docker-Kubernetes/learn/DevOps/devops-cicd-mlops.html">CI/CD and MLOps on Kubernetes</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-ml-observability">
+    <h4>ML observability, drift and slice monitoring</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">1 to 2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Tracking input feature drift, prediction distribution shifts and delayed ground-truth performance.</p>
+    <p><strong>Why it matters.</strong> Models decay silently as user behavior, pricing or upstream logging changes.</p>
+    <p><strong>What is new.</strong> In 2025-2026, continuous slice monitoring and automated drift alerts became standard for both tabular ML and GenAI features.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>PSI and KS tests for covariate shift</li><li>Monitoring subgroup/slice accuracy, not just global averages</li><li>Handling delayed labels (fraud, churn) with proxy metrics</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-batch-serving">Batch scoring and lightweight model serving</a>, <a href="#topic-data-quality">Data contracts and quality checks</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Inference-Deployment-Operations/ai-engineering-llmops-monitoring.html">LLMOps and Monitoring</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-product-metrics">
+    <h4>Product sense, funnels and retention metrics</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Diagnosing metric drops, designing north-star metrics, cohort retention and unit economics (LTV/CAC).</p>
+    <p><strong>Why it matters.</strong> Product sense interviews and day-to-day DS work hinge on picking the right metric to optimize.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Decomposing revenue and engagement into driver trees</li><li>Root-cause analysis when a KPI drops 10% overnight</li><li>Cohort retention curves and churn definitions</li><li>Spotting Goodhart&#x27;s Law and proxy gaming</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-sql-windows">Advanced SQL and window functions</a>, <a href="#topic-ab-testing">A/B testing fundamentals</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://mixpanel.com/blog/guide-to-product-metrics/" rel="noopener noreferrer">Guide to Product Metrics</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-core" id="topic-storytelling">
+    <h4>Executive storytelling and decision memos</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-core">Core</span> <span class="rm-time">1 to 2 weeks</span></p>
+    <p><strong>What it is.</strong> Writing concise decision memos, stating recommendations up front and communicating uncertainty honestly.</p>
+    <p><strong>Why it matters.</strong> Analysis only creates value when leaders understand the recommendation and act on it.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Leading with the recommendation and dollar/user impact</li><li>Showing confidence intervals and caveats without burying the point</li><li>Designing dashboards that answer decisions, not vanity counts</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-product-metrics">Product sense, funnels and retention metrics</a>, <a href="#topic-eval-calibration">Honest evaluation, calibration and conformal sets</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../interview-guide/ai-engineer/behavioral.html">Behavioral Rounds</a> <span class="rm-link-kind">(interview guide)</span></li><li><a href="../interview-guide/ai-engineer/project-deep-dive.html">The Project Deep Dive</a> <span class="rm-link-kind">(interview guide)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-product-exp">
+  <h3>Specialization: Product and Experimentation DS</h3>
+  <p>Own metric design, marketplace experiments and sequential decision-making. Up to about 6 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-recommended" id="topic-prod-1">
+    <h4>Switchback and network-interference experiments</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Testing changes in two-sided marketplaces and social networks where user-level randomization leaks.</p>
+    <p><strong>Why it matters.</strong> Standard A/B tests give biased estimates when treatment and control users share supply or interact.</p>
+    <p><strong>What is new.</strong> Switchback and cluster-randomized marketplace experiments are a top 2025-2026 senior Product DS skill.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Detecting SUTVA violations and cannibalization</li><li>Time-region switchback designs and burn-in periods</li><li>Cluster-robust standard errors</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-cuped-variance-reduction">Variance reduction: CUPED and CUPAC</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://careersatdoordash.com/blog/switchback-tests-and-randomized-experimentation-under-network-effects-at-doordash/" rel="noopener noreferrer">DoorDash guide to switchback tests</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-optional" id="topic-prod-2">
+    <h4>Multi-armed and contextual bandits</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-optional">Optional</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Thompson sampling and UCB algorithms that shift traffic toward winners during an experiment.</p>
+    <p><strong>Why it matters.</strong> Cuts regret for short-lived promotions, headlines and creative testing.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Explore-exploit tradeoff</li><li>Beta-Bernoulli Thompson sampling</li><li>When classic A/B tests still beat bandits</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-prod-1">Switchback and network-interference experiments</a>, <a href="#topic-bayesian-stats">Bayesian inference and hierarchical models</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Training-Pipeline/ai-engineering-reinforcement-learning.html">Reinforcement Learning: Complete Reference</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-prod-3">
+    <h4>Long-term surrogate metrics and metric trees</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Connecting 2-week experiment metrics to 12-month retention and LTV.</p>
+    <p><strong>Why it matters.</strong> Teams cannot wait a year to decide whether to ship a product change.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Validating short-term surrogates against historical launches</li><li>Balancing short-term clicks against long-term trust</li><li>Maintaining company metric trees</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-prod-1">Switchback and network-interference experiments</a>, <a href="#topic-product-metrics">Product sense, funnels and retention metrics</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://experimentguide.com/" rel="noopener noreferrer">Trustworthy Online Controlled Experiments</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-causal-econ">
+  <h3>Specialization: Causal Inference and Econometrics</h3>
+  <p>Estimate policy and pricing effects when clean randomization is impossible. Up to about 8 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-recommended" id="topic-caus-1">
+    <h4>Instrumental variables and regression discontinuity</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> Using natural cutoffs (RDD) and encouragement instruments (2SLS) to identify local causal effects.</p>
+    <p><strong>Why it matters.</strong> Unlocks causal estimates from eligibility thresholds, loyalty tiers and opt-in campaigns.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Two-stage least squares (2SLS) and weak-instrument checks</li><li>Sharp vs fuzzy regression discontinuity</li><li>Local Average Treatment Effect (LATE) interpretation</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-causal-uplift">Causal graphs and uplift modeling</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://mixtape.scunning.com/" rel="noopener noreferrer">Causal Inference: The Mixtape</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-caus-2">
+    <h4>Double Machine Learning (DML)</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Using ML models to partial out high-dimensional confounders while preserving valid confidence intervals.</p>
+    <p><strong>Why it matters.</strong> Combines the flexibility of gradient boosting with valid causal inference.</p>
+    <p><strong>What is new.</strong> Double Machine Learning (EconML / DoubleML) became widely adopted in 2025-2026 pricing and marketing science teams.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Frisch-Waugh-Lovell residualization</li><li>Cross-fitting to prevent regularization bias</li><li>Using EconML or DoubleML in Python</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-caus-1">Instrumental variables and regression discontinuity</a>, <a href="#topic-trees-boosting">Decision trees, random forests and gradient boosting</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://docs.doubleml.org/stable/index.html" rel="noopener noreferrer">DoubleML documentation</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-optional" id="topic-caus-3">
+    <h4>Pricing elasticity and marketing mix modeling</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-optional">Optional</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> Estimating price sensitivity and cross-channel ad ROI with Bayesian MMM (PyMC-Marketing, Meridian).</p>
+    <p><strong>Why it matters.</strong> Cookie deprecation made aggregate causal media measurement essential for marketing budgets.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Adstock decay and saturation (Hill) curves</li><li>Calibrating MMM with geo-lift experiments</li><li>Demand elasticity and margin optimization</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-caus-2">Double Machine Learning (DML)</a>, <a href="#topic-bayesian-stats">Bayesian inference and hierarchical models</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://www.pymc-marketing.io/en/stable/" rel="noopener noreferrer">PyMC-Marketing documentation</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-applied-ml-forecast">
+  <h3>Specialization: Applied ML and Forecasting</h3>
+  <p>Build demand forecasts, fraud detectors and ranking systems. Up to about 8 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-recommended" id="topic-aml-1">
+    <h4>Time series and hierarchical forecasting</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">3 weeks</span></p>
+    <p><strong>What it is.</strong> Seasonality, lag features, LightGBM/Prophet/StatsForecast, conformal prediction intervals and reconciliation.</p>
+    <p><strong>Why it matters.</strong> Demand, inventory, capacity and revenue planning all depend on calibrated forecasts.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Rolling-origin cross-validation (never random splits)</li><li>Handling holidays, trend changes and cold-start SKUs</li><li>Quantile forecasts and hierarchical reconciliation</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-eval-calibration">Honest evaluation, calibration and conformal sets</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://otexts.com/fpp3/" rel="noopener noreferrer">Forecasting: Principles and Practice (Hyndman)</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-aml-2">
+    <h4>Anomaly detection and fraud modeling</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Extreme class imbalance, adversarial drift, velocity features and graph signals for risk.</p>
+    <p><strong>Why it matters.</strong> Fraud and abuse models operate under constant adversarial adaptation and delayed chargebacks.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Precision@k and dollar-weighted loss</li><li>Real-time velocity and aggregation features</li><li>Graph features linking accounts, devices and cards</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-eval-calibration">Honest evaluation, calibration and conformal sets</a>, <a href="#topic-ml-observability">ML observability, drift and slice monitoring</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Graph ML/graph-ml.html">Graph Machine Learning</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-aml-3">
+    <h4>Ranking, search and recommendation systems</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">3 weeks</span></p>
+    <p><strong>What it is.</strong> Candidate generation, two-tower embeddings, learning-to-rank (LambdaMART) and NDCG evaluation.</p>
+    <p><strong>Why it matters.</strong> Feeds, marketplaces and search bars are among the highest-leverage ML products.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Two-stage retrieval and ranking architecture</li><li>Pairwise and listwise ranking losses</li><li>Position bias and offline-to-online metric alignment</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-embeddings-nn">Neural networks and embeddings</a>, <a href="#topic-eval-calibration">Honest evaluation, calibration and conformal sets</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Prompting-and-Retrieval/ai-engineering-vector-databases.html">Vector Databases</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-analytics-eng">
+  <h3>Specialization: Analytics Engineering and BI</h3>
+  <p>Design warehouse schemas, metric governance and real-time reporting. Up to about 6 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-recommended" id="topic-ae-1">
+    <h4>Dimensional modeling at scale</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Conformed dimensions, bridge tables, incremental partitioning and warehouse cost tuning.</p>
+    <p><strong>Why it matters.</strong> Clean warehouse architecture lets dozens of analysts answer questions without rewriting joins.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Kimball bus matrix and conformed dimensions</li><li>Handling late-arriving facts cleanly</li><li>Cluster keys and materialized views</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-lakehouse-iceberg">Cloud warehouses and open lakehouses (Iceberg)</a>, <a href="#topic-dbt-pipelines">dbt and modular SQL transformations</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../CS-Fundamentals/learn/Databases/dbms-normalization-schema-design.html">Normalization &amp; Schema Design</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-ae-2">
+    <h4>BI governance and self-serve analytics</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">1 to 2 weeks</span></p>
+    <p><strong>What it is.</strong> Certifying datasets, row-level security and balancing self-serve speed with metric trust.</p>
+    <p><strong>Why it matters.</strong> Prevents dashboard sprawl where stakeholders stop trusting data.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Certified vs exploratory data tiers</li><li>Row-level security and PII masking</li><li>Measuring dashboard usage and retiring stale reports</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-ae-1">Dimensional modeling at scale</a>, <a href="#topic-semantic-layers">Semantic layers and metric stores</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://docs.getdbt.com/best-practices" rel="noopener noreferrer">dbt best practices</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-optional" id="topic-ae-3">
+    <h4>Streaming and real-time analytics</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-optional">Optional</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Event streams (Kafka), windowed aggregations and low-latency OLAP stores (ClickHouse, Pinot).</p>
+    <p><strong>Why it matters.</strong> Needed for live fraud dashboards, operational alerts and dynamic pricing.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Event time vs processing time and watermarks</li><li>Tumbling vs sliding windows</li><li>Real-time OLAP indexing tradeoffs</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-ae-1">Dimensional modeling at scale</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://clickhouse.com/docs" rel="noopener noreferrer">ClickHouse documentation</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+</section>
+<section class="rm-list-group" id="list-decision-genai">
+  <h3>Specialization: Decision Science and GenAI Analytics</h3>
+  <p>Combine optimization, Monte Carlo simulation and governed AI analytics. Up to about 7 weeks at 10 hours a week if you do every topic.</p>
+  <article class="rm-list-item rm-recommended" id="topic-dec-1">
+    <h4>Optimization and linear programming</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 to 3 weeks</span></p>
+    <p><strong>What it is.</strong> Formulating allocation, routing, staffing and budget constraints as LP/MIP problems.</p>
+    <p><strong>Why it matters.</strong> Predictions tell you what will happen; optimization tells you the best action under real constraints.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Decision variables, objectives and linear constraints</li><li>Solving LPs and MIPs with SciPy or OR-Tools</li><li>Sensitivity analysis and shadow prices</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-math-la">Math notation and linear algebra</a>, <a href="#topic-storytelling">Executive storytelling and decision memos</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="https://developers.google.com/optimization" rel="noopener noreferrer">Google OR-Tools guide</a> <span class="rm-link-kind">(outside resources)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-recommended" id="topic-dec-2">
+    <h4>Monte Carlo simulation for business decisions</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-recommended">Recommended</span> <span class="rm-time">2 weeks</span></p>
+    <p><strong>What it is.</strong> Modeling correlated uncertainty across revenue, churn and capacity to evaluate downside risk.</p>
+    <p><strong>Why it matters.</strong> Point forecasts hide tail risk; simulations show the full distribution of outcomes.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Sampling correlated inputs with Cholesky decomposition</li><li>Scenario analysis and Value-at-Risk (VaR)</li><li>Communicating P10 / P50 / P90 outcomes to finance</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-expectation-clt">Expectation, covariance, LLN, CLT and Monte Carlo</a>, <a href="#topic-dec-1">Optimization and linear programming</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../Math-for-ML/learn/Probability/math-distributions.html#multivariate-gaussian">Probability Distributions</a> <span class="rm-link-kind">(math for ml pages)</span></li><li><a href="../Interactive Labs/distribution-explorer.html">Probability Distributions &amp; Sampling Lab</a> <span class="rm-link-kind">(interactive labs)</span></li></ul>
+  </article>
+  <article class="rm-list-item rm-optional" id="topic-dec-3">
+    <h4>Agentic analytics and semantic governance</h4>
+    <p class="rm-list-meta"><span class="rm-badge rm-badge-optional">Optional</span> <span class="rm-time">2 weeks</span> <span class="rm-badge rm-badge-trend">Trending</span></p>
+    <p><strong>What it is.</strong> Designing tool-using analytics agents that query governed semantic layers, run Python checks and cite SQL.</p>
+    <p><strong>Why it matters.</strong> Lets non-technical teams explore multi-step questions safely when backed by audit trails.</p>
+    <p><strong>What is new.</strong> In 2025-2026, governed analytics agents over MCP and semantic layers emerged as a frontier Decision Science pattern.</p>
+    <p><strong>What to learn:</strong></p>
+    <ul><li>Connecting analytics agents to semantic layers via MCP</li><li>Sandboxed SQL and Python verification loops</li><li>Human-in-the-loop signoff for executive numbers</li></ul>
+    <p><strong>Learn first:</strong> <a href="#topic-ai-assisted-analytics">Text-to-SQL and AI-assisted analytics</a>, <a href="#topic-ai-evals-ds">Evaluating AI features with statistical rigor</a></p>
+    <p><strong>Learn it here:</strong></p>
+    <ul><li><a href="../AI Engineer/learn/Agents-and-Protocols/ai-engineering-agents.html">AI Agents and Tool Use</a> <span class="rm-link-kind">(on this site)</span></li><li><a href="../AI Engineer/learn/Agents-and-Protocols/ai-engineering-mcp.html">Model Context Protocol (MCP)</a> <span class="rm-link-kind">(on this site)</span></li></ul>
+  </article>
+</section>
+</div>
+<!-- roadmap:list:end -->
+    </details>
+  </section>
+
+  <section id="why-this-order">
+    <h2>Why This Order</h2>
+    <p>The main path reflects what 2025-2026 data scientist job posts actually test: strong SQL and Python first, then probability and statistical reasoning, modern warehouse tables and semantic layers, trustworthy A/B tests and causal inference, tabular ML with honest calibration, AI-assisted analytics and statistical evals, and finally production monitoring and executive storytelling.</p>
+    <p>Compared with the <a href="ml-engineer.html">ML Engineer roadmap</a>, this path spends less time on distributed GPU training and Kubernetes serving, and goes much deeper on SQL, experimentation, causal inference, product metrics and decision-making. Compared with the <a href="ai-engineer.html">AI Engineer roadmap</a>, it focuses on statistical rigor, eval measurement and governed analytics rather than building production agent frameworks from scratch.</p>
+    <p>About one in five topics carries a dated <span class="rm-badge rm-badge-trend">Trending</span> note: DuckDB and Polars, Apache Iceberg lakehouses, semantic layers, CUPED and CUPAC variance reduction, causal uplift modeling, Text-to-SQL over semantic layers, statistical AI evals, ML observability, switchback experiments, Double Machine Learning and governed analytics agents.</p>
+    <p class="refer-link"><small>Sources: <a href="https://duckdb.org/docs/stable/" rel="noopener noreferrer">DuckDB documentation</a> &middot; <a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl" rel="noopener noreferrer">dbt Semantic Layer</a> &middot; <a href="https://iceberg.apache.org/docs/latest/" rel="noopener noreferrer">Apache Iceberg</a> &middot; <a href="https://experimentguide.com/" rel="noopener noreferrer">Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments</a> &middot; <a href="https://mixtape.scunning.com/" rel="noopener noreferrer">Cunningham, Causal Inference: The Mixtape</a> &middot; 2025-2026 Data Scientist and Analytics Engineer job postings, December 2026</small></p>
+  </section>
+
+  <nav class="page-footer-nav">
+    <p>Related: <a href="index.html">All roadmaps</a> &middot; <a href="ml-engineer.html">ML Engineer Roadmap</a> &middot; <a href="ai-engineer.html">AI Engineer Roadmap</a> &middot; <a href="../Math-for-ML/math-for-ml.html">Math for ML &amp; DL</a> &middot; <a href="../Interactive Labs/distribution-explorer.html">Distribution Explorer Lab</a> &middot; <a href="../Interactive Labs/index.html">Interactive Labs</a></p>
+    <p><a href="index.html">Back to Roadmaps</a></p>
+  </nav>
+</main>
+
+<footer>
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <a class="topbar-brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="30" height="30"><span>Engineering<b>KB</b></span></a>
+      <p>Free, beginner-friendly guides to AI, systems, and infrastructure, with worked examples and interactive labs. Maintained by <a href="https://github.com/saqlain2204" rel="noopener noreferrer">@saqlain2204</a>.</p>
+    </div>
+    <ul class="site-footer-links">
+      <li><a href="../AI Engineer/ai-engineering.html">AI Engineering</a></li>
+      <li><a href="../CS-Fundamentals/cs-fundamentals.html">CS Fundamentals</a></li>
+      <li><a href="../Docker-Kubernetes/docker-kubernetes.html">Docker &amp; K8s</a></li>
+      <li><a href="../Graph ML/graph-ml.html">Graph ML</a></li>
+      <li><a href="../Math-for-ML/math-for-ml.html">Math for ML</a></li>
+      <li><a href="../interview-guide/index.html">Interview Guide</a></li>
+      <li><a href="../roadmaps/index.html">Roadmaps</a></li>
+      <li><a href="../Interactive Labs/index.html">Labs</a></li>
+      <li><a href="../AI Engineer/research/research-hub.html">Research</a></li>
+      <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://github.com/saqlain2204/Engineering-Knowledge-Base/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contribute</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="data/data-scientist.js"></script>
+<script src="../assets/roadmap.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

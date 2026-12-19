@@ -2824,6 +2824,376 @@ def int_euler():
 
 
 
+
+# ───────────────────────── Probability: part 3 ─────────────────────────
+
+PR = "Math-for-ML/learn/Probability/"
+PB = PR + "math-probability-basics.html"
+PDI = PR + "math-distributions.html"
+PE = PR + "math-expectation-covariance.html"
+
+
+def _bars(a, items, width, cls="dg-fill-1"):
+    """Vertical bars on axes a: items = [(x, height)]."""
+    for x, h in items:
+        if h > 0:
+            a.polygon([(x - width / 2, 0), (x + width / 2, 0), (x + width / 2, h), (x - width / 2, h)], cls)
+
+
+def prob_events():
+    f = Figure("m-prob-events", 760, 330, "A sample space with two events, their union, intersection and complements",
+               "A rectangle is the sample space of one die, with outcomes 1 to 6. Event E, even, holds 2, 4 and 6. "
+               "Event B, bigger than 4, holds 5 and 6. They overlap at 6, which is the intersection. The union is 2, 4, 5, 6.")
+    f.rect(40, 40, 420, 230, "dg-box", rx=10)
+    f.text(60, 64, "Ω = {1, 2, 3, 4, 5, 6}", "dg-n", "start")
+    f.ellipse(215, 165, 120, 80, "dg-fill-1")
+    f.ellipse(320, 165, 100, 80, "dg-fill-2")
+    f.text(150, 112, "E: even", "dg-c1")
+    f.text(385, 112, "B: > 4", "dg-c2")
+    f.text(160, 172, "2", "dg-n")
+    f.text(200, 172, "4", "dg-n")
+    f.text(272, 172, "6", "dg-n")
+    f.text(370, 172, "5", "dg-n")
+    f.text(420, 230, "", "dg-s")
+    f.text(95, 240, "1", "dg-s")
+    f.text(125, 240, "3", "dg-s")
+    X = 500
+    f.text(X, 80, "E = {2, 4, 6}", "dg-c1", "start")
+    f.text(X, 112, "B = {5, 6}", "dg-c2", "start")
+    f.text(X, 150, "E ∩ B = {6}", "dg-n", "start")
+    f.text(X, 180, "E ∪ B = {2, 4, 5, 6}", "dg-n", "start")
+    f.text(X, 210, "Eᶜ = {1, 3, 5}", "dg-n", "start")
+    f.text(X, 246, "1 and 3 are in neither", "dg-s", "start")
+    f.text(380, 306, "Each outcome has probability 1/6, so P(E ∪ B) = 4/6 = P(E) + P(B) − P(E ∩ B) = 3/6 + 2/6 − 1/6.", "dg-s")
+    return f, PB, "Events are sets of outcomes, so union, intersection and complement mean \"or\", \"and\" and \"not\"."
+
+
+def prob_tree():
+    d = Diagram("m-prob-tree", 760, 400, "A probability tree for the disease test",
+                "Start: 1 percent of people are sick and 99 percent are healthy. Of the sick, 99 percent test positive "
+                "and 1 percent negative. Of the healthy, 5 percent test positive and 95 percent negative. Multiplying along "
+                "each path gives 0.0099 true positives and 0.0495 false positives. Of all 0.0594 positives, 0.0099 are sick, "
+                "which is 1/6.")
+    d.box("start", 20, 165, 100, 60, "10,000", ["people"])
+    d.box("sick", 220, 50, 150, 64, "sick: 100", ["P(D) = 0.01"], cls="dg-hl")
+    d.box("healthy", 220, 280, 150, 64, "healthy: 9,900", ["P(Dᶜ) = 0.99"])
+    d.box("tp", 490, 20, 240, 56, "positive: 99", ["0.99 × 0.01 = 0.0099"], cls="dg-hl")
+    d.box("fn", 490, 100, 240, 56, "negative: 1", ["0.01 × 0.01 = 0.0001"])
+    d.box("fp", 490, 240, 240, 56, "positive: 495", ["0.05 × 0.99 = 0.0495"], cls="dg-hl-2")
+    d.box("tn", 490, 324, 240, 56, "negative: 9,405", ["0.95 × 0.99 = 0.9405"])
+    d.arrow("start", "sick", fa="r", fb="l")
+    d.arrow("start", "healthy", fa="r", fb="l")
+    d.arrow("sick", "tp", fa="r", fb="l")
+    d.arrow("sick", "fn", fa="r", fb="l")
+    d.arrow("healthy", "fp", fa="r", fb="l")
+    d.arrow("healthy", "tn", fa="r", fb="l")
+    return d, PB, "Follow each path and multiply. The two positive leaves give 99 true and 495 false positives, so a positive test means a 99/594 = 1/6 chance of being sick."
+
+
+def prob_joint():
+    d = Diagram("m-prob-joint", 760, 330, "A joint distribution table with its marginals",
+                "Rows are the plan, free or paid. Columns are upgrade, no or yes. The four cells are 0.50, 0.10, 0.25 and 0.15. "
+                "Row totals 0.60 and 0.40 are the marginal of the plan. Column totals 0.75 and 0.25 are the marginal of upgrade. "
+                "The grand total is 1.")
+    X0, Y0, CW, CH = 210, 70, 170, 62
+    heads = ["Y = 0: no upgrade", "Y = 1: upgrade", "row total: p(x)"]
+    for j, htxt in enumerate(heads):
+        d.note(X0 + CW * j + CW / 2, Y0 - 14, htxt, cls="dg-n")
+    rows = [("X = 0: free", ["0.50", "0.10", "0.60"]),
+            ("X = 1: paid", ["0.25", "0.15", "0.40"]),
+            ("column total: p(y)", ["0.75", "0.25", "1.00"])]
+    for i, (lab, vals) in enumerate(rows):
+        y = Y0 + i * (CH + 6)
+        d.note(X0 - 16, y + CH / 2 + 5, lab, anchor="end", cls="dg-n")
+        cells = []
+        for j, v in enumerate(vals):
+            cls = "dg-hl-2" if (i == 2 or j == 2) else ("dg-hl" if (i == 1 and j == 1) else "dg-box")
+            cells.append((f"c{i}{j}", CW, v, (), cls))
+        d.strip(f"row{i}", X0, y, cells, CH)
+    d.note(380, 300, "Highlighted cell 0.15: P(X = 1, Y = 1). P(Y = 1 | X = 1) = 0.15 / 0.40 = 0.375.", anchor="middle")
+    return d, PB, "Marginals are the totals in the margins. A conditional probability divides a cell by its row (or column) total."
+
+
+def dist_pmf_cdf():
+    f = Figure("m-dist-pmf-cdf", 760, 340, "The PMF and CDF of a fair die",
+               "Left: six bars of height 1/6, one for each face 1 to 6, the PMF. Right: the CDF, a staircase that jumps by 1/6 "
+               "at each face, from 1/6 after 1 up to 1 from 6 onward.")
+    a = f.axes((50, 30, 300, 230), (0.3, 6.7), (0, 0.24))
+    a.grid(1, ticks=False)
+    _bars(a, [(k, 1 / 6) for k in range(1, 7)], 0.6)
+    for k in range(1, 7):
+        X, Y = a.px(k, 0)
+        f.text(X, Y + 16, str(k), "dg-tick", check=False, tick=True)
+    a.label((3.5, 0.215), "PMF: p(k) = 1/6", "dg-c1")
+    b = f.axes((420, 30, 300, 230), (0.3, 6.7), (0, 1.15))
+    b.grid(1, ticks=False)
+    for k in range(1, 7):
+        X, Y = b.px(k, 0)
+        f.text(X, Y + 16, str(k), "dg-tick", check=False, tick=True)
+        y = k / 6
+        x0 = k
+        x1 = k + 1 if k < 6 else 6.6
+        b.f.line(b.px(x0, y), b.px(x1, y), "dg-plot", guard=False)
+        b.dot((k, y), "dg-dot", 3.5)
+    b.label((2.2, 1.02), "CDF: F(k) = k/6", "dg-c1", "start")
+    f.text(200, 300, "Left: the probability of each face", "dg-s")
+    f.text(570, 300, "Right: the running total, P(X ≤ k)", "dg-s")
+    f.text(380, 326, "For a continuous variable the bars become a curve and the staircase becomes a smooth CDF.", "dg-s")
+    return f, PDI, "The CDF adds up the PMF from the left. Each jump of the staircase is the height of one bar."
+
+
+def dist_binomial():
+    from math import comb
+    pm = [comb(10, k) * 0.3 ** k * 0.7 ** (10 - k) for k in range(11)]
+    f = Figure("m-dist-binomial", 760, 340, "The binomial distribution for 10 trials with success probability 0.3",
+               "Bars for k = 0 to 10. The tallest bar is k = 3 at 0.2668. The mean is n p = 3, marked with a dashed line. "
+               "The bars for k = 2 and above add up to 0.8507.")
+    a = f.axes((60, 30, 660, 240), (-0.7, 10.7), (0, 0.33))
+    a.grid(1, ticks=False)
+    _bars(a, list(enumerate(pm)), 0.7)
+    for k in range(11):
+        X, Y = a.px(k, 0)
+        f.text(X, Y + 16, str(k), "dg-tick", check=False, tick=True)
+    a.seg((3, 0), (3, 0.31), "dg-v0", dash=True, guard=False)
+    a.label((3, 0.315), "mean = 3", "dg-n")
+    a.label((7.3, 0.2), "P(X = 3) = 0.2668", "dg-c1", "start")
+    f.text(380, 312, "Number of correct answers out of 10, each correct with probability 0.3.", "dg-s")
+    f.text(380, 330, "Variance = np(1 − p) = 2.1, so the standard deviation is 1.45.", "dg-s")
+    return f, PDI, "The binomial PMF for n = 10 and p = 0.3. It peaks near the mean np = 3 and has a longer tail to the right."
+
+
+def dist_temperature():
+    import math
+    z = [2.0, 1.0, 0.1]
+    f = Figure("m-dist-temperature", 760, 350, "Temperature reshapes a categorical distribution",
+               "Three groups of bars for tokens A, B and C with logits 2, 1 and 0.1. At temperature 0.5 the probabilities are "
+               "0.864, 0.117 and 0.019. At temperature 1 they are 0.659, 0.242 and 0.099. At temperature 2 they are 0.502, 0.304 and 0.194.")
+    names = ["A", "B", "C"]
+    for gi, T in enumerate((0.5, 1.0, 2.0)):
+        e = [math.exp(v / T) for v in z]
+        p = [v / sum(e) for v in e]
+        ox = 40 + gi * 240
+        a = f.axes((ox, 40, 210, 220), (-0.6, 2.6), (0, 1.0))
+        a.grid(1, ticks=False)
+        _bars(a, list(enumerate(p)), 0.6, "dg-fill-1" if T == 1.0 else ("dg-fill-2" if T < 1 else "dg-fill-3"))
+        for i in range(3):
+            X, Y = a.px(i, 0)
+            f.text(X, Y + 16, names[i], "dg-tick", check=False, tick=True)
+            X2, Y2 = a.px(i, p[i])
+            if i == 0:
+                f.text(X2 + 4, Y2 - 6, f"{p[i]:.3f}", "dg-s", "start")
+        f.text(ox + 105, 300, f"T = {T:g}" + (" (sharper)" if T < 1 else " (flatter)" if T > 1 else " (original)"), "dg-n")
+    f.text(380, 332, "Logits (2, 1, 0.1). Low T concentrates probability on the top token; high T spreads it out.", "dg-s")
+    return f, PDI, "Temperature divides the logits before softmax. The three bars always add up to 1."
+
+
+def dist_poisson():
+    from math import exp, factorial
+    f = Figure("m-dist-poisson", 760, 340, "Poisson distributions with mean 1, 3 and 10",
+               "Bars of the Poisson PMF for lambda = 1, which peaks at 0 and 1 and falls quickly; lambda = 3, which peaks near 2 and 3; "
+               "and lambda = 10, a wider bell-like shape centred near 10.")
+    for gi, lam in enumerate((1, 3, 10)):
+        ox = 40 + gi * 240
+        K = 6 if lam == 1 else 9 if lam == 3 else 20
+        a = f.axes((ox, 40, 210, 220), (-0.8, K + 0.8), (0, 0.45 if lam == 1 else 0.27))
+        a.grid(1, ticks=False)
+        pm = [lam ** k * exp(-lam) / factorial(k) for k in range(K + 1)]
+        _bars(a, list(enumerate(pm)), 0.75, ["dg-fill-2", "dg-fill-1", "dg-fill-3"][gi])
+        step = 2 if lam == 1 else 3 if lam == 3 else 5
+        for k in range(0, K + 1, step):
+            X, Y = a.px(k, 0)
+            f.text(X, Y + 16, str(k), "dg-tick", check=False, tick=True)
+        f.text(ox + 105, 300, f"λ = {lam}: mean = variance = {lam}", "dg-n")
+    f.text(380, 330, "As λ grows, the Poisson shape becomes more symmetric and looks more like a bell curve.", "dg-s")
+    return f, PDI, "Poisson PMFs for three rates. The spread grows with the mean, because the variance equals λ."
+
+
+def dist_gaussian():
+    import math
+    pdf = lambda x, m=0, s=1: math.exp(-(x - m) ** 2 / (2 * s * s)) / (s * math.sqrt(2 * math.pi))
+    f = Figure("m-dist-gaussian", 760, 350, "The standard normal density with the 68-95-99.7 bands",
+               "A bell curve centred at 0 with standard deviation 1. The area between -1 and 1 is shaded and is 0.6827. "
+               "Markers show plus or minus 2 sigma with area 0.9545 and plus or minus 3 sigma with area 0.9973.")
+    a = f.axes((60, 30, 660, 240), (-4, 4), (0, 0.47))
+    a.grid(1)
+    a.polygon([(-1, 0)] + [(-1 + 2 * i / 60, pdf(-1 + 2 * i / 60)) for i in range(61)] + [(1, 0)], "dg-fill-1")
+    a.curve(lambda x: pdf(x), -4, 4, "dg-plot", n=240)
+    a.label((0.45, 0.12), "0.6827", "dg-n", "start")
+    for k, txt in ((2, "±2σ: 0.9545"), (3, "±3σ: 0.9973")):
+        pass
+    a.label((-2.6, 0.40), "N(0, 1)", "dg-c1")
+    a.label((2.6, 0.30), "±2σ: 0.9545", "dg-s")
+    a.label((2.6, 0.25), "±3σ: 0.9973", "dg-s")
+    f.text(380, 312, "Shaded: within one standard deviation of the mean, 68.27% of the probability.", "dg-s")
+    f.text(380, 334, "Peak height 1/√(2π) = 0.3989. The z-score (x − μ)/σ turns any normal into this one.", "dg-s")
+    return f, PDI, "The bell curve. Areas between −1 and 1, −2 and 2, −3 and 3 give the 68-95-99.7 rule."
+
+
+def dist_flow():
+    import math
+    pdf = lambda x, m, s: math.exp(-(x - m) ** 2 / (2 * s * s)) / (s * math.sqrt(2 * math.pi))
+    f = Figure("m-dist-flow", 760, 350, "Flow matching: Gaussian noise shrinks along a straight path toward a data point",
+               "Densities at four times t = 0, 0.33, 0.67 and 1. At t = 0 the density is a wide standard normal centred at 0. "
+               "As t grows the centre moves toward the data point at 3 and the spread shrinks: standard deviation 1, 0.67, 0.33 and almost 0.")
+    a = f.axes((60, 30, 660, 240), (-3.5, 5), (0, 3.2))
+    a.grid(1)
+    x1 = 3.0
+    for t, cls in ((0.0, "dg-plot-2"), (1 / 3, "dg-plot-3"), (2 / 3, "dg-plot")):
+        s = max(1 - t, 0.05)
+        a.curve(lambda x, t=t, s=s: pdf(x, t * x1, s), -3.5, 5, cls, n=240)
+    a.seg((3, 0), (3, 3.0), "dg-v0", dash=True, guard=False)
+    a.label((3, 3.08), "data x₁ = 3", "dg-n")
+    a.label((-2.3, 0.62), "t = 0: N(0, 1)", "dg-c2", "start")
+    a.label((1.0, 0.95), "t = 1/3", "dg-c3", "end", dx=-8)
+    a.label((2.0, 1.55), "t = 2/3", "dg-c1", "end", dx=-10)
+    f.text(380, 312, "Mean moves as t·x₁ and the standard deviation shrinks as 1 − t: the noisy sample stays Gaussian.", "dg-s")
+    f.text(380, 334, "At t = 1 only the data point is left. Sampling runs this path backwards in time, from noise to data.", "dg-s")
+    return f, PDI, "Straight-path flow matching turns Gaussian noise into data along x_t = (1 − t)x_0 + t·x_1. Each curve is the distribution of x_t for one fixed data point."
+
+
+def dist_exponential():
+    import math
+    f = Figure("m-dist-exponential", 760, 340, "Exponential densities and survival curves for two rates",
+               "Left: densities lambda e to the minus lambda x for lambda = 0.5 and lambda = 1.5; the higher rate starts higher and falls faster. "
+               "Right: the survival probability P(X > t) = e to the minus lambda t for the same two rates.")
+    a = f.axes((50, 30, 310, 230), (0, 6), (0, 1.7))
+    a.grid(1)
+    a.curve(lambda x: 0.5 * math.exp(-0.5 * x), 0, 6, "dg-plot")
+    a.curve(lambda x: 1.5 * math.exp(-1.5 * x), 0, 6, "dg-plot-2")
+    a.label((2.2, 1.25), "λ = 1.5", "dg-c2", "start")
+    a.label((3.4, 0.3), "λ = 0.5", "dg-c1", "start")
+    b = f.axes((430, 30, 300, 230), (0, 6), (0, 1.1))
+    b.grid(1)
+    b.curve(lambda x: math.exp(-0.5 * x), 0, 6, "dg-plot")
+    b.curve(lambda x: math.exp(-1.5 * x), 0, 6, "dg-plot-2")
+    b.label((2.6, 0.5), "λ = 0.5", "dg-c1", "start")
+    b.label((2.2, 0.12), "λ = 1.5", "dg-c2", "start")
+    f.text(205, 300, "density p(x) = λe^(−λx)", "dg-n")
+    f.text(580, 300, "survival P(X > t) = e^(−λt)", "dg-n")
+    f.text(380, 328, "Mean wait = 1/λ: 2 for λ = 0.5 and 0.67 for λ = 1.5. For λ = 0.5, P(X > 3) = 0.2231.", "dg-s")
+    return f, PDI, "A larger rate means shorter waits: the density starts higher and the survival curve drops faster."
+
+
+def exp_balance():
+    f = Figure("m-exp-balance", 760, 300, "The expectation as a balance point",
+               "A beam with weights at positions 1 to 6. For a fair die each weight is 1/6 and the balance point is at 3.5. "
+               "For a loaded die the weight at 6 is 0.5 and the others are 0.1, and the balance point moves to 4.5.")
+    for row, (probs, mu, name) in enumerate((([1 / 6] * 6, 3.5, "fair die: mean 3.5"),
+                                             ([0.1] * 5 + [0.5], 4.5, "loaded die: mean 4.5"))):
+        y = 90 + row * 130
+        x0, x1 = 120, 640
+        X = lambda v: x0 + (v - 0.5) / 6.5 * (x1 - x0)
+        f.line((x0, y), (x1, y), "dg-axis", guard=False)
+        for k in range(1, 7):
+            r = 6 + 40 * probs[k - 1]
+            f.dot((X(k), y - r - 2), "dg-dot-1" if row == 0 else "dg-dot-2", r)
+            f.text(X(k), y + 20, str(k), "dg-tick", check=False, tick=True)
+        fx = X(mu)
+        f.polygon([(fx, y + 2), (fx - 12, y + 24), (fx + 12, y + 24)], "dg-fill-3")
+        f.text(60, y + 4, name, "dg-n", "start")
+    f.text(380, 290, "Triangles mark the balance point. Bigger dots are more probable outcomes.", "dg-s")
+    return f, PE, "The mean is where the weighted values balance. Loading the 6 pulls the balance point from 3.5 to 4.5."
+
+
+def exp_spread():
+    import math
+    pdf = lambda x, s: math.exp(-x * x / (2 * s * s)) / (s * math.sqrt(2 * math.pi))
+    f = Figure("m-exp-spread", 760, 330, "Same mean, different spread",
+               "Three bell curves centred at 0 with standard deviations 0.5, 1 and 2. The narrow one is tall, the wide one is flat. "
+               "All have mean 0 but variances 0.25, 1 and 4.")
+    a = f.axes((60, 30, 660, 230), (-6, 6), (0, 0.9))
+    a.grid(1)
+    a.curve(lambda x: pdf(x, 0.5), -6, 6, "dg-plot-2", n=300)
+    a.curve(lambda x: pdf(x, 1), -6, 6, "dg-plot", n=300)
+    a.curve(lambda x: pdf(x, 2), -6, 6, "dg-plot-3", n=300)
+    a.label((-1.3, 0.72), "σ = 0.5", "dg-c2", "end")
+    a.label((1.6, 0.36), "σ = 1", "dg-c1", "start")
+    a.label((3.6, 0.13), "σ = 2", "dg-c3", "start")
+    f.text(380, 300, "All three have mean 0. The variances are 0.25, 1 and 4.", "dg-n")
+    f.text(380, 322, "Variance is the average squared distance from the mean; the standard deviation σ is its square root.", "dg-s")
+    return f, PE, "The mean says where the centre is; the variance says how spread out the values are."
+
+
+def exp_correlation():
+    import random
+    f = Figure("m-exp-correlation", 760, 330, "Scatter plots with positive, zero and negative correlation",
+               "Three scatter plots. Left: points rise from left to right, correlation about 0.9. Middle: points form a cloud with no trend, "
+               "correlation about 0. Right: points fall from left to right, correlation about -0.9.")
+    rnd = random.Random(3)
+    for gi, (slope, name) in enumerate(((0.9, "positive: ρ ≈"), (0.0, "none: ρ ≈"), (-0.9, "negative: ρ ≈"))):
+        pts = []
+        for _ in range(40):
+            x = rnd.gauss(0, 1)
+            y = slope * x + rnd.gauss(0, math.sqrt(max(1e-6, 1 - slope * slope)) * 0.6 + 0.25)
+            pts.append((x, y))
+        mx = sum(p[0] for p in pts) / len(pts)
+        my = sum(p[1] for p in pts) / len(pts)
+        sxy = sum((p[0] - mx) * (p[1] - my) for p in pts)
+        sxx = sum((p[0] - mx) ** 2 for p in pts)
+        syy = sum((p[1] - my) ** 2 for p in pts)
+        r = sxy / math.sqrt(sxx * syy)
+        ox = 40 + gi * 240
+        a = f.axes((ox, 30, 210, 220), (-3.2, 3.2), (-3.2, 3.2))
+        a.grid(1, ticks=False)
+        for p in pts:
+            if -3.2 < p[0] < 3.2 and -3.2 < p[1] < 3.2:
+                a.dot(p, "dg-dot-1" if gi != 2 else "dg-dot-2", 3)
+        f.text(ox + 105, 282, f"{name} {r:+.2f}".replace("-", "−").replace("+", "+"), "dg-n")
+    f.text(380, 316, "Correlation near +1: strong upward line. Near 0: no linear trend. Near −1: strong downward line.", "dg-s")
+    return f, PE, "Each dot is one pair (x, y). Correlation measures how close the cloud is to a straight line, and in which direction."
+
+
+def dist_mvg():
+    f = Figure("m-dist-mvg", 760, 330, "Isotropic versus correlated 2D Gaussian contours",
+               "Two 2D coordinate planes side by side. Left: circular 1-sigma and 2-sigma contours for an isotropic Gaussian with correlation 0. "
+               "Right: tilted elliptical 1-sigma and 2-sigma contours for a correlated Gaussian with correlation 0.8.")
+    for gi, (rho, title) in enumerate(((0.0, "Isotropic: ρ = 0"), (0.8, "Correlated: ρ = 0.8"))):
+        ox = 45 + gi * 360
+        a = f.axes((ox, 32, 300, 230), (-3.2, 3.2), (-3.2, 3.2))
+        a.grid(1, ticks=False)
+        l11, l21, l22 = 1.0, rho, math.sqrt(1.0 - rho * rho)
+        for r, cls in ((2.0, "dg-plot-2"), (1.0, "dg-plot")):
+            pts = []
+            for k in range(73):
+                th = 2 * math.pi * k / 72
+                u, v = r * math.cos(th), r * math.sin(th)
+                x = l11 * u
+                y = l21 * u + l22 * v
+                pts.append(a.px(x, y))
+            f.polyline(pts, cls)
+        a.dot((0, 0), "dg-dot-1", 4)
+        f.text(ox + 150, 286, title, "dg-n")
+    f.text(380, 318, "Inner curve: 1σ contour. Outer curve: 2σ contour. Off-diagonal covariance tilts and stretches the ellipse.", "dg-s")
+    return f, PDI, "Covariance shapes the 2D Gaussian: zero correlation gives circles, positive correlation tilts the ellipses along y = x."
+
+
+def exp_clt():
+    f = Figure("m-exp-clt", 760, 330, "Central Limit Theorem: sample means of Exponential(1) become bell-shaped",
+               "Three panels showing the distribution of the sample mean of Exponential(1) draws for n = 1, n = 4 and n = 30. "
+               "At n = 1 the curve is strongly right-skewed. At n = 4 it is mildly skewed. At n = 30 it is a narrow bell curve centred at 1.")
+    configs = ((1, "n = 1 (parent Exp(1))", (0.0, 4.0), 1.15),
+               (4, "n = 4 (mean of 4)", (0.0, 3.0), 1.15),
+               (30, "n = 30 (narrow bell)", (0.2, 1.8), 2.5))
+    for gi, (n, label, xlim, ymax) in enumerate(configs):
+        ox = 35 + gi * 245
+        a = f.axes((ox, 36, 210, 215), xlim, (0.0, ymax))
+        a.grid(1, ticks=False)
+        pts = []
+        steps = 80
+        log_pref = n * math.log(n) - math.lgamma(n)
+        for k in range(steps + 1):
+            x = xlim[0] + (xlim[1] - xlim[0]) * k / steps
+            if x <= 1e-6:
+                y = float(n) if n == 1 else 0.0
+            else:
+                y = math.exp(log_pref + (n - 1) * math.log(x) - n * x)
+            pts.append(a.px(x, min(y, ymax)))
+        f.polyline(pts, "dg-plot")
+        f.line(a.px(1.0, 0.0), a.px(1.0, ymax * 0.95), "dg-v0", dash=True)
+        f.text(ox + 105, 282, label, "dg-n")
+    f.text(380, 316, "Dashed line marks the true mean μ = 1. As n grows, the average loses its skew and shrinks as 1/√n.", "dg-s")
+    return f, PE, "Even for a strongly skewed Exponential(1) parent, the distribution of the sample mean turns into a narrow bell curve as n grows."
+
 DIAGRAMS = [venn, fmap, plots_explog, plots_act, compose,
             vec_arrow, vec_add, norm_balls, dot_proj, cos_cases,
             matmul_shapes, lin_map, rotation, order_matters,
@@ -2842,7 +3212,10 @@ DIAGRAMS = [venn, fmap, plots_explog, plots_act, compose,
             mc_linear_shapes, mc_einsum_grad, mc_attn_bwd,
             bp_network, bp_gates, bp_memory, bp_bw_split,
             ad_trace, ad_forward, ad_reverse, ad_modes, ad_fanout, ad_hvp,
-            int_riemann, int_ftc, int_gauss, int_mc, int_grad_est, int_is, int_euler]
+            int_riemann, int_ftc, int_gauss, int_mc, int_grad_est, int_is, int_euler,
+            prob_events, prob_tree, prob_joint,
+            dist_pmf_cdf, dist_binomial, dist_temperature, dist_poisson, dist_gaussian, dist_flow, dist_exponential,
+            dist_mvg, exp_balance, exp_spread, exp_correlation, exp_clt]
 
 
 def main():
